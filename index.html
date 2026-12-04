@@ -595,7 +595,7 @@ async function initVoice(){
  $("voicePause").onclick=()=>{if(!activeVoiceRecorder)return;if(activeVoiceRecorder.state==="recording"){activeVoiceRecorder.pause();voicePaused=true;voiceElapsed=Date.now()-voiceStartedAt;$("voicePause").textContent="▶ 再開";$("voiceState").textContent="録音を一時停止中";$("voiceStatus").textContent="一時停止"}else if(activeVoiceRecorder.state==="paused"){activeVoiceRecorder.resume();voiceStartedAt=Date.now()-voiceElapsed;voicePaused=false;$("voicePause").textContent="Ⅱ 一時停止";$("voiceState").textContent="録音中です。";$("voiceStatus").textContent="録音中"}};
 }
 
-let cameraStream=null,cameraRecorder=null,cameraChunks=[],cameraFacing="user",cameraRecording=false;
+let cameraStream=null,cameraRecorder=null,cameraChunks=[],cameraFacing="user",cameraDeviceId="",cameraRecording=false;
 function cameraSetStatus(message){const el=$("cameraStatus");if(el)el.textContent=message}
 function cameraStopTracks(){
  if(cameraStream){cameraStream.getTracks().forEach(track=>track.stop());cameraStream=null}
@@ -612,7 +612,9 @@ async function cameraStart(){
  start.disabled=true;cameraSetStatus("カメラへの接続を待っています...");
  try{
   cameraStopTracks();
-  cameraStream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:cameraFacing,width:{ideal:1280},height:{ideal:720}}});
+  const videoConstraints={width:{ideal:1280},height:{ideal:720}};
+  if(cameraDeviceId)videoConstraints.deviceId={exact:cameraDeviceId};else videoConstraints.facingMode=cameraFacing;
+  cameraStream=await navigator.mediaDevices.getUserMedia({audio:false,video:videoConstraints});
   video.srcObject=cameraStream;video.hidden=false;placeholder.hidden=true;
   await video.play();
   capture.disabled=false;record.disabled=typeof MediaRecorder==="undefined";switcher.disabled=false;stop.disabled=false;
@@ -650,8 +652,14 @@ function cameraRecordToggle(){
  }catch(error){cameraSetStatus("録画を開始できませんでした: "+error.message)}
 }
 async function cameraSwitch(){
- cameraFacing=cameraFacing==="user"?"environment":"user";
- await cameraStart();
+ try{
+  const devices=(await navigator.mediaDevices.enumerateDevices()).filter(device=>device.kind==="videoinput");
+  if(devices.length<2){cameraSetStatus("切り替え可能なカメラが見つかりません。");return}
+  const current=cameraStream?.getVideoTracks()[0]?.getSettings().deviceId||cameraDeviceId;
+  const index=devices.findIndex(device=>device.deviceId===current);
+  cameraDeviceId=devices[(index+1+devices.length)%devices.length].deviceId;
+  await cameraStart();
+ }catch(error){cameraSetStatus("カメラを切り替えられませんでした: "+error.message)}
 }
 function cameraStop(){
  if(cameraRecorder&&cameraRecorder.state!=="inactive")cameraRecorder.stop();
