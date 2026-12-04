@@ -128,6 +128,14 @@
 const stages=["boot","lock","login","desktop"];let current=0,timer=null;const $=id=>document.getElementById(id);const spinner=document.querySelector(".spinner");
 for(let i=0;i<8;i++){const d=document.createElement("i");d.style.transform="rotate("+i*45+"deg)";d.style.setProperty("--o",String(.18+i*.1));spinner.appendChild(d)}
 const startupAudio=new Audio("./handows-10-startup.mp3");startupAudio.preload="auto";startupAudio.volume=.8;let startupPlayed=false;
+
+const notificationAudio=new Audio("./Windows%20Notify.wav");notificationAudio.preload="auto";notificationAudio.volume=.7;
+function playNotificationSound(){
+ const sound=notificationAudio.cloneNode();
+ sound.volume=notificationAudio.volume;
+ const result=sound.play();
+ if(result&&typeof result.catch==="function")result.catch(error=>console.warn("通知音を再生できませんでした",error));
+}
 function show(n){current=Math.max(0,Math.min(stages.length-1,n));stages.forEach((id,i)=>$(id).classList.toggle("active",i===current));clearTimeout(timer);if(current===0){startupPlayed=false;startupAudio.pause();startupAudio.currentTime=0}if(current===0)timer=setTimeout(()=>show(1),5200)}
 function playStartupSound(){
  if(startupPlayed)return;
