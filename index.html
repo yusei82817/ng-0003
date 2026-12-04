@@ -274,7 +274,7 @@ async function voiceStart(){
   const mime=["audio/webm;codecs=opus","audio/webm","audio/mp4"].find(t=>MediaRecorder.isTypeSupported(t));
   activeVoiceRecorder=mime?new MediaRecorder(stream,{mimeType:mime}):new MediaRecorder(stream);
   const chunks=[];activeVoiceRecorder.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
-  activeVoiceRecorder.onstop=()=>{
+  activeVoiceRecorder.onstop=async()=>{
    const blob=new Blob(chunks,{type:activeVoiceRecorder.mimeType||"audio/webm"});
    if(blob.size){const ext=blob.type.includes("mp4")?"m4a":"webm",name="録音_"+new Date().toLocaleString("ja-JP").replace(/[/: ]/g,"-")+"."+ext;try{await recordDBAdd({name,blob,duration:voiceElapsed,createdAt:Date.now()});await refreshExplorerRecordings();const saved=explorerRecordings.find(x=>x.name===name);if(saved){const url=URL.createObjectURL(blob);voiceClips.unshift({id:saved.id,name,url,duration:voiceElapsed})}voiceRenderList();$("voiceState").textContent="録音を保存しました。「ドキュメント > サウンド レコーディング」からも再生できます。"}catch(e){const url=URL.createObjectURL(blob);voiceClips.unshift({name,url,duration:voiceElapsed});voiceRenderList();$("voiceState").textContent="録音は一時保存されましたが、端末内データベースへの保存に失敗しました。"}}
    voiceStopTracks();activeVoiceRecorder=null;voicePaused=false;
