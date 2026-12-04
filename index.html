@@ -761,7 +761,7 @@ function snipPointerDown(event){
   const p=snipCanvasPoint(event);snipDrag={x:p.x,y:p.y};ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.strokeStyle=$("snipColor").value;ctx.lineWidth=Math.max(3,canvas.width/500*3);ctx.lineCap="round";ctx.lineJoin="round";canvas.setPointerCapture(event.pointerId);
   $("snipUndo").disabled=false;return;
  }
- const p=snipCanvasPoint(event);snipDrag={x:p.x,y:p.y};
+ const p=snipCanvasPoint(event);snipDrag={x:p.x,y:p.y};snipSelectionRect=null;
  const sel=$("snipSelection"),stage=$("snipStage").getBoundingClientRect(),canvas=$("snipInk");
  const x=(snipDrag.x*stage.width/canvas.width),y=(snipDrag.y*stage.height/canvas.height);
  sel.style.display="block";sel.style.left=x+"px";sel.style.top=y+"px";sel.style.width="0px";sel.style.height="0px";
@@ -789,7 +789,7 @@ function snipSave(){
  const w=rect?Math.min(img.naturalWidth-x,Math.ceil(rect.width)):img.naturalWidth,h=rect?Math.min(img.naturalHeight-y,Math.ceil(rect.height)):img.naturalHeight;
  if(w<1||h<1)return;
  const out=document.createElement("canvas");out.width=w;out.height=h;const ctx=out.getContext("2d");
- ctx.drawImage(img,x,y,w,h);ctx.drawImage(ink,x,y,w,h,0,0,w,h);
+ ctx.drawImage(img,x,y,w,h,0,0,w,h);ctx.drawImage(ink,x,y,w,h,0,0,w,h);
  out.toBlob(blob=>{if(!blob){snipStatus("保存できませんでした。");return}const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="Handows-Snip-"+new Date().toISOString().replace(/[:.]/g,"-")+".png";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);snipStatus("PNG画像を保存しました。");},"image/png");
 }
 function snipCleanup(){snipStopCapture();if(snipImageUrl){URL.revokeObjectURL(snipImageUrl);snipImageUrl=""}snipDrag=null;snipSelectionRect=null}
