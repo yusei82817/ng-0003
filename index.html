@@ -321,7 +321,7 @@ function vbRender(){
  const tabs=$("vbTabs"),tab=vbTabs[vbActive];if(!tabs||!tab)return;
  tabs.innerHTML=vbTabs.map((t,i)=>'<div class="vb-tab '+(i===vbActive?"active":"")+'" data-vb-tab="'+i+'" role="button" tabindex="0"><span>'+vbEscape(t.title||vbTitle(t.url))+'</span><button data-vb-close="'+i+'" aria-label="タブを閉じる">×</button></div>').join("")+'<button class="vb-newtab" id="vbNewTab" title="新しいタブ">＋</button>';
  tabs.querySelectorAll("[data-vb-tab]").forEach(b=>b.onclick=e=>{if(e.target.closest("[data-vb-close]"))return;vbActive=Number(b.dataset.vbTab);vbRender();vbShowCurrent()});
- tabs.querySelectorAll("[data-vb-close]").forEach(b=>b.onclick=e=>{e.stopPropagation();const n=Number(b.dataset.vbClose);const removed=vbTabs.splice(n,1)[0];if(removed&&removed.iframe&&removed.iframe!==$("vbFrame"))removed.iframe.remove();if(!vbTabs.length)vbNew();else{vbActive=Math.min(vbActive,vbTabs.length-1);if(n<vbActive)vbActive--}vbRender();vbShowCurrent()});
+ tabs.querySelectorAll("[data-vb-close]").forEach(b=>b.onclick=e=>{e.stopPropagation();const n=Number(b.dataset.vbClose);const removed=vbTabs.splice(n,1)[0];if(removed&&removed.scramFrame&&vbScramjetController){const fi=vbScramjetController.frames.indexOf(removed.scramFrame);if(fi>=0)vbScramjetController.frames.splice(fi,1)}if(removed&&removed.iframe&&removed.iframe!==$("vbFrame"))removed.iframe.remove();if(!vbTabs.length)vbNew();else{vbActive=Math.min(vbActive,vbTabs.length-1);if(n<vbActive)vbActive--}vbRender();vbShowCurrent()});
  $("vbNewTab").onclick=()=>vbNew();
  $("vbAddress").value=tab.url;$("vbBack").disabled=tab.index<=0;$("vbForward").disabled=tab.index>=tab.history.length-1;
  const bookmarks=vbStore.read("bookmarks");
@@ -451,6 +451,7 @@ function vbRenderProxySettings(){
  };
 }
 function initBrowser(){
+ if(vbScramjetKeepalive)clearInterval(vbScramjetKeepalive);vbScramjetKeepalive=null;
  vbTabs=[];vbActive=0;vbNextId=1;vbScramjetController=null;vbScramjetInitPromise=null;vbNew("https://example.com/");const frame=$("vbFrame");
  $("vbAddressForm").onsubmit=e=>{e.preventDefault();vbNavigate($("vbAddress").value)};
  $("vbBack").onclick=()=>{const t=vbTabs[vbActive];if(t&&t.index>0){t.index--;t.url=t.history[t.index];t.title=vbTitle(t.url);vbRender();if(vbScramjetController){vbCreateScramjetFrame(t);t.scramFrame.go(t.url)}else vbShowCurrent()}};
