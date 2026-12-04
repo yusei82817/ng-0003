@@ -15,6 +15,21 @@
 .taskbar{position:absolute;bottom:0;left:0;right:0;height:48px;background:#171717ed;display:flex;align-items:stretch;gap:0;padding:0 5px;z-index:20;backdrop-filter:blur(12px)}.task-button{height:48px;min-width:46px;border:0;background:transparent;color:#fff;display:grid;place-items:center;padding:0 10px}.task-button:hover,.task-button.selected{background:#ffffff22}.start-glyph{width:20px;height:20px;display:grid;grid-template-columns:1fr 1fr;gap:2px;transform:perspective(70px) rotateY(-8deg)}.start-glyph i{background:#fff}.search-box{align-self:center;height:36px;width:min(300px,27vw);background:#fff;color:#222;display:flex;align-items:center;gap:9px;padding:0 10px}.search-box input{border:0;outline:0;background:transparent;color:#222;width:100%;font-size:13px}.task-app{font-size:21px}.task-spacer{flex:1}.tray{display:flex;align-items:center;gap:11px;padding:0 10px;font-size:13px}.tray button{background:transparent;border:0;color:white;padding:5px}.tray button:hover{background:#ffffff22}.tray-clock{text-align:right;font-size:12px;line-height:1.35;min-width:72px}
 .start-menu{position:absolute;z-index:18;left:5px;bottom:48px;width:min(570px,calc(100vw - 10px));height:min(590px,calc(100vh - 70px));background:#202020f2;box-shadow:0 8px 35px #0008;display:none;backdrop-filter:blur(20px);border:1px solid #ffffff22}.start-menu.open{display:flex}.start-rail{width:48px;background:#171717;display:flex;flex-direction:column;align-items:center;padding:9px 0;gap:5px}.rail-btn{width:42px;height:42px;background:transparent;border:0;color:#fff;font-size:20px}.rail-btn:hover{background:#ffffff22}.start-main{flex:1;min-width:0;display:grid;grid-template-columns:minmax(150px,1fr) minmax(180px,1.15fr);gap:18px;padding:22px 18px;overflow:auto}.start-heading{font-size:13px;color:#ddd;margin:0 0 12px}.app-list{display:grid;gap:2px}.app-entry{display:flex;align-items:center;gap:10px;padding:8px 7px;border:0;background:transparent;color:#fff;text-align:left;font-size:13px}.app-entry:hover{background:#ffffff22}.app-entry span{font-size:20px;width:25px;text-align:center}.tile-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:80px;gap:5px}.tile{border:0;background:#0878c9;color:#fff;font-size:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}.tile:nth-child(3n+2){background:#1266a6}.tile:nth-child(3n){background:#4b5894}.tile:hover{filter:brightness(1.2)}.tile b{font-size:25px;font-weight:400}
 .window-layer{position:absolute;inset:0 0 48px;z-index:10;pointer-events:none}.app-window{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);width:min(720px,90vw);height:min(470px,78vh);min-height:230px;background:#f2f2f2;color:#222;box-shadow:0 10px 40px #0007;display:none;pointer-events:auto;border:1px solid #777}.app-window.open{display:flex;flex-direction:column}.window-title{height:36px;flex:none;background:#f5f5f5;display:flex;align-items:center;padding-left:12px;font-size:12px;user-select:none;cursor:move}.window-title strong{font-weight:500}.window-actions{margin-left:auto;display:flex;height:100%}.window-actions button{width:44px;border:0;background:transparent;color:#222}.window-actions button:hover{background:#ddd}.window-actions .close:hover{background:#e81123;color:#fff}.window-body{flex:1;overflow:auto;padding:22px;background:#fff}.window-body h2{font-size:22px;font-weight:400;margin:0 0 14px}.window-body p{font-size:14px;line-height:1.7}.file-row,.setting-row{padding:12px;border-bottom:1px solid #ddd;font-size:14px}.browser-bar{display:flex;gap:8px;margin-bottom:18px}
+/* Snip & Sketch */
+.snip-app{height:100%;min-height:0;display:flex;flex-direction:column;gap:9px;margin:-22px;padding:12px;background:#252525;color:#fff}
+.snip-toolbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.snip-toolbar button{border:1px solid #555;background:#383838;color:#fff;padding:7px 10px;border-radius:2px;font-size:12px}
+.snip-toolbar button.active,.snip-toolbar button.primary{background:#0878c9;border-color:#168bd5}
+.snip-toolbar button:disabled{opacity:.4;cursor:not-allowed}
+.snip-status{font-size:12px;color:#ccc;min-height:17px}
+.snip-workspace{flex:1;min-height:100px;overflow:auto;background:#151515;display:flex;align-items:center;justify-content:center;padding:8px}
+.snip-stage{position:relative;display:inline-block;max-width:100%;line-height:0;user-select:none;touch-action:none}
+.snip-stage img{display:block;max-width:100%;max-height:100%;object-fit:contain}
+.snip-stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.snip-selection{position:absolute;border:2px solid #39a9ff;background:#39a9ff22;pointer-events:none;display:none;box-sizing:border-box}
+.snip-empty{color:#bbb;text-align:center;font-size:13px;line-height:1.8;padding:20px}
+.snip-color{width:30px;height:30px;padding:2px!important}
+.snip-note{font-size:11px;color:#aaa;margin:0}
 /* Camera */
 .camera-app{height:100%;min-height:0;display:flex;flex-direction:column;gap:10px;margin:-22px;padding:16px;background:#171717;color:#fff}
 .camera-preview{position:relative;flex:1;min-height:120px;background:#080808;display:grid;place-items:center;overflow:hidden}
@@ -125,12 +140,12 @@
 <button class="desktop-shortcut" data-app="explorer"><span class="shortcut-icon">📁</span>エクスプローラー</button>
 <button class="desktop-shortcut" data-app="browser"><span class="shortcut-icon">🌐</span>ブラウザー</button>
 <button class="desktop-shortcut" data-app="settings"><span class="shortcut-icon">⚙️</span>設定</button>
-<button class="desktop-shortcut" data-app="voitube"><span class="shortcut-icon">▶️</span>VoiTube</button>\n<button class="desktop-shortcut" data-app="camera"><span class="shortcut-icon">📷</span>カメラ</button>
+<button class="desktop-shortcut" data-app="voitube"><span class="shortcut-icon">▶️</span>VoiTube</button>\n<button class="desktop-shortcut" data-app="camera"><span class="shortcut-icon">📷</span>カメラ</button><button class="desktop-shortcut" data-app="snip"><span class="shortcut-icon">✂️</span>切り取り＆スケッチ</button>
 </div>
 <div class="window-layer" id="windowLayer">
 <div class="app-window" id="appWindow"><div class="window-title" id="windowTitle"><strong id="windowName">アプリ</strong><div class="window-actions"><button id="minWindow" aria-label="最小化">－</button><button id="maxWindow" aria-label="最大化">□</button><button class="close" id="closeWindow" aria-label="閉じる">×</button></div></div><div class="window-body" id="windowBody"></div></div>
 </div>
-<div class="start-menu" id="startMenu"><div class="start-rail"><button class="rail-btn" title="メニュー">☰</button><button class="rail-btn" title="ユーザー">♟</button><button class="rail-btn" title="設定" data-app="settings">⚙</button><button class="rail-btn" title="電源" id="powerBtn">⏻</button></div><div class="start-main"><div><p class="start-heading">よく使うアプリ</p><div class="app-list"><button class="app-entry" data-app="browser"><span>🌐</span>ブラウザー</button><button class="app-entry" data-app="explorer"><span>📁</span>エクスプローラー</button><button class="app-entry" data-app="settings"><span>⚙️</span>設定</button><button class="app-entry" data-app="about"><span>ℹ️</span>このデモについて</button><button class="app-entry" data-app="calculator"><span>🧮</span>電卓</button><button class="app-entry" data-app="notepad"><span>📝</span>メモ帳</button><button class="app-entry" data-app="paint"><span>🎨</span>ペイント</button><button class="app-entry" data-app="taskmgr"><span>📊</span>タスク マネージャー</button><button class="app-entry" data-app="weather"><span>🌤️</span>天気</button><button class="app-entry" data-app="voice"><span>🎙️</span>ボイス レコーダー</button><button class="app-entry" data-app="camera"><span>📷</span>カメラ</button><button class="app-entry" data-app="voitube"><span>▶️</span>VoiTube</button></div></div><div><p class="start-heading">タイル</p><div class="tile-grid"><button class="tile" data-app="browser"><b>🌐</b>ブラウザー</button><button class="tile" data-app="mail"><b>✉</b>メール</button><button class="tile" data-app="photos"><b>▧</b>フォト</button><button class="tile" data-app="calendar"><b>▦</b>カレンダー</button><button class="tile" data-app="settings"><b>⚙</b>設定</button><button class="tile" data-app="store"><b>▣</b>ストア</button><button class="tile" data-app="calculator"><b>🧮</b>電卓</button><button class="tile" data-app="paint"><b>🎨</b>ペイント</button><button class="tile" data-app="weather"><b>☀</b>天気</button><button class="tile" data-app="voitube"><b>▶️</b>VoiTube</button><button class="tile" data-app="camera"><b>📷</b>カメラ</button></div></div></div></div>
+<div class="start-menu" id="startMenu"><div class="start-rail"><button class="rail-btn" title="メニュー">☰</button><button class="rail-btn" title="ユーザー">♟</button><button class="rail-btn" title="設定" data-app="settings">⚙</button><button class="rail-btn" title="電源" id="powerBtn">⏻</button></div><div class="start-main"><div><p class="start-heading">よく使うアプリ</p><div class="app-list"><button class="app-entry" data-app="browser"><span>🌐</span>ブラウザー</button><button class="app-entry" data-app="explorer"><span>📁</span>エクスプローラー</button><button class="app-entry" data-app="settings"><span>⚙️</span>設定</button><button class="app-entry" data-app="about"><span>ℹ️</span>このデモについて</button><button class="app-entry" data-app="calculator"><span>🧮</span>電卓</button><button class="app-entry" data-app="notepad"><span>📝</span>メモ帳</button><button class="app-entry" data-app="paint"><span>🎨</span>ペイント</button><button class="app-entry" data-app="taskmgr"><span>📊</span>タスク マネージャー</button><button class="app-entry" data-app="weather"><span>🌤️</span>天気</button><button class="app-entry" data-app="voice"><span>🎙️</span>ボイス レコーダー</button><button class="app-entry" data-app="camera"><span>📷</span>カメラ</button><button class="app-entry" data-app="snip"><span>✂️</span>切り取り＆スケッチ</button><button class="app-entry" data-app="voitube"><span>▶️</span>VoiTube</button></div></div><div><p class="start-heading">タイル</p><div class="tile-grid"><button class="tile" data-app="browser"><b>🌐</b>ブラウザー</button><button class="tile" data-app="mail"><b>✉</b>メール</button><button class="tile" data-app="photos"><b>▧</b>フォト</button><button class="tile" data-app="calendar"><b>▦</b>カレンダー</button><button class="tile" data-app="settings"><b>⚙</b>設定</button><button class="tile" data-app="store"><b>▣</b>ストア</button><button class="tile" data-app="calculator"><b>🧮</b>電卓</button><button class="tile" data-app="paint"><b>🎨</b>ペイント</button><button class="tile" data-app="weather"><b>☀</b>天気</button><button class="tile" data-app="voitube"><b>▶️</b>VoiTube</button><button class="tile" data-app="camera"><b>📷</b>カメラ</button><button class="tile" data-app="snip"><b>✂️</b>切り取り＆スケッチ</button></div></div></div></div>
 <div class="notification-panel" id="notificationPanel"><strong>アクションセンター</strong><p>通知はありません。</p><div class="quick-grid"><button class="active">◉ Wi-Fi</button><button>◐ Bluetooth</button><button>☾ 集中モード</button><button>✈ 機内モード</button></div></div>
 <div class="taskbar"><button class="task-button" id="startButton" aria-label="スタート"><span class="start-glyph"><i></i><i></i><i></i><i></i></span></button><label class="search-box">⌕<input id="searchInput" placeholder="ここに入力して検索" aria-label="検索"></label><button class="task-button" title="タスクビュー">▣</button><button class="task-button task-app" data-app="browser" title="ブラウザー">🌐</button><button class="task-button task-app" data-app="explorer" title="エクスプローラー">📁</button><div class="task-spacer"></div><div class="tray"><button title="隠れているインジケーター">⌃</button><button title="ネットワーク">◖</button><button title="音量">◖))</button><button title="バッテリー">▰</button><div class="tray-clock"><div id="taskClock">14:00</div><div id="taskDate">2026/12/04</div></div><button id="actionButton" title="アクションセンター">▤</button></div></div>
 </section>
@@ -172,7 +187,7 @@ browser:{name:"Void Browser",body:`<div class="vb-shell">
 settings:{name:"設定",body:'<h2>Windows の設定</h2><div class="setting-row">⚙ システム　ディスプレイ、サウンド、通知</div><div class="setting-row">▣ デバイス　Bluetooth、プリンター</div><div class="setting-row">🌐 ネットワークとインターネット</div><div class="setting-row">🎨 個人用設定　背景、ロック画面、色</div><div class="setting-row">🔒 更新とセキュリティ</div>'},
 about:{name:"このデモについて",body:'<h2>Windows 10 Boot Simulator</h2><p>起動ロゴからロック画面、サインイン、デスクトップまでをブラウザー上で再現する非公式デモです。</p><p>実際のWindows OSやMicrosoftのサービスには接続していません。</p>'},
 mail:{name:"メール",body:'<h2>メール</h2><p>受信トレイは空です。</p>'},photos:{name:"フォト",body:'<h2>フォト</h2><p>表示できる写真はありません。</p>'},calendar:{name:"カレンダー",body:'<h2>カレンダー</h2><p>'+new Date().toLocaleDateString("ja-JP",{dateStyle:"full"})+'</p>'},store:{name:"ストア",body:'<h2>Microsoft Store 風デモ</h2><p>アプリの一覧表示を模したサンプル画面です。</p>'},
-camera:{name:"カメラ",body:'<div class="camera-app"><div class="camera-preview"><video id="cameraPreview" autoplay playsinline muted hidden></video><div class="camera-placeholder" id="cameraPlaceholder">📷<br>カメラを起動すると、ここに映像が表示されます。</div></div><div class="camera-status" id="cameraStatus">カメラは停止中です。</div><div class="camera-controls"><button class="primary" id="cameraStart">カメラを開始</button><button id="cameraCapture" disabled>📸 写真を撮影</button><button id="cameraRecord" disabled>● 録画開始</button><button id="cameraSwitch" disabled>↻ カメラ切替</button><button id="cameraStop" disabled>停止</button></div><p class="camera-note">撮影・録画したファイルは、この端末にダウンロードされます。カメラへのアクセスはブラウザーの許可が必要です。</p></div>'},voitube:{name:"VoiTube",body:'<div class="voitube-app"><aside class="voi-sidebar"><div class="voi-brand">▶ <b>VoiTube</b></div><button class="active" data-voi-nav="home">⌂　ホーム</button><button data-voi-nav="library">▣　ライブラリ</button><div class="voi-side-label">マイチャンネル</div><p>このデバイスの動画</p></aside><section class="voi-main"><div class="voi-topbar"><input id="voiSearch" placeholder="動画を検索"><span>ローカル動画サービス</span></div><div id="voiContent"></div></section></div>'},
+snip:{name:"切り取り＆スケッチ",body:'<div class="snip-app"><div class="snip-toolbar"><button class="primary" id="snipCapture">＋ 新規</button><button id="snipSelect" class="active" disabled>▧ 範囲選択</button><button id="snipPen" disabled>✎ ペン</button><input class="snip-color" id="snipColor" type="color" value="#ff3030" title="ペンの色" disabled><button id="snipUndo" disabled>↶ 元に戻す</button><button id="snipSave" disabled>↓ 保存</button><button id="snipClear" disabled>クリア</button></div><div class="snip-status" id="snipStatus">「新規」を押して、共有する画面またはウィンドウを選択してください。</div><div class="snip-workspace"><div class="snip-empty" id="snipEmpty">✂️<br>画面を切り取って、メモや注釈を追加できます。</div><div class="snip-stage" id="snipStage" hidden><img id="snipImage" alt="キャプチャした画面"><canvas id="snipInk"></canvas><div class="snip-selection" id="snipSelection"></div></div></div><p class="snip-note">画面共有の選択画面が表示されます。共有するタブ・ウィンドウ・画面を自分で選択してください。</p></div>'},camera:{name:"カメラ",body:'<div class="camera-app"><div class="camera-preview"><video id="cameraPreview" autoplay playsinline muted hidden></video><div class="camera-placeholder" id="cameraPlaceholder">📷<br>カメラを起動すると、ここに映像が表示されます。</div></div><div class="camera-status" id="cameraStatus">カメラは停止中です。</div><div class="camera-controls"><button class="primary" id="cameraStart">カメラを開始</button><button id="cameraCapture" disabled>📸 写真を撮影</button><button id="cameraRecord" disabled>● 録画開始</button><button id="cameraSwitch" disabled>↻ カメラ切替</button><button id="cameraStop" disabled>停止</button></div><p class="camera-note">撮影・録画したファイルは、この端末にダウンロードされます。カメラへのアクセスはブラウザーの許可が必要です。</p></div>'},voitube:{name:"VoiTube",body:'<div class="voitube-app"><aside class="voi-sidebar"><div class="voi-brand">▶ <b>VoiTube</b></div><button class="active" data-voi-nav="home">⌂　ホーム</button><button data-voi-nav="library">▣　ライブラリ</button><div class="voi-side-label">マイチャンネル</div><p>このデバイスの動画</p></aside><section class="voi-main"><div class="voi-topbar"><input id="voiSearch" placeholder="動画を検索"><span>ローカル動画サービス</span></div><div id="voiContent"></div></section></div>'},
 calculator:{name:"電卓",body:'<div class="calc-app"><div class="calc-display" id="calcDisplay">0</div><div class="calc-grid">'+["％","CE","C","⌫","1/x","x²","√","÷","7","8","9","×","4","5","6","−","1","2","3","+","±","0",".","＝"].map(v=>'<button data-calc="'+v+'" class="'+(v==="＝"?"equals":"")+'">'+v+'</button>').join("")+'</div></div>'},
 notepad:{name:"メモ帳",body:'<div class="notepad-app"><div class="notepad-menu">ファイル　編集　書式　表示　ヘルプ</div><textarea id="notepadText" spellcheck="false" placeholder="ここに入力してください..."></textarea><div class="notepad-status">Windows 10 メモ帳風デモ</div></div>'},
 paint:{name:"ペイント",body:'<div class="paint-app"><div class="paint-tools"><label>色 <input id="paintColor" type="color" value="#000000"></label><label>太さ <input id="paintSize" type="range" min="1" max="30" value="4"></label><button id="paintClear">消去</button></div><canvas id="paintCanvas" width="900" height="500"></canvas></div>'},
@@ -680,6 +695,109 @@ async function initCamera(){
  $("cameraSwitch").onclick=cameraSwitch;
  $("cameraStop").onclick=cameraStop;
 }
+
+let snipImageUrl="",snipMode="select",snipDrag=null,snipSelectionRect=null,snipUndoStack=[];
+function snipStatus(message){if($("snipStatus"))$("snipStatus").textContent=message}
+function snipSetEnabled(enabled){
+ ["snipSelect","snipPen","snipColor","snipUndo","snipSave","snipClear"].forEach(id=>{if($(id))$(id).disabled=!enabled});
+}
+function snipSetMode(mode){
+ snipMode=mode;
+ $("snipSelect").classList.toggle("active",mode==="select");
+ $("snipPen").classList.toggle("active",mode==="pen");
+ $("snipInk").style.pointerEvents=mode==="pen"?"auto":"none";
+ $("snipStage").style.cursor=mode==="select"?"crosshair":"default";
+}
+function snipCanvasPoint(event){
+ const canvas=$("snipInk"),rect=canvas.getBoundingClientRect();
+ return {x:(event.clientX-rect.left)*canvas.width/rect.width,y:(event.clientY-rect.top)*canvas.height/rect.height};
+}
+function snipDraw(event){
+ if(!snipDrag||snipMode!=="pen")return;
+ const p=snipCanvasPoint(event),ctx=$("snipInk").getContext("2d");
+ ctx.strokeStyle=$("snipColor").value;ctx.lineWidth=Math.max(3,$("snipInk").width/500*3);ctx.lineCap="round";ctx.lineJoin="round";
+ ctx.lineTo(p.x,p.y);ctx.stroke();
+}
+function snipStopCapture(){
+ if(snipCaptureStream){snipCaptureStream.getTracks().forEach(track=>track.stop());snipCaptureStream=null}
+}
+let snipCaptureStream=null;
+async function snipNewCapture(){
+ if(!navigator.mediaDevices?.getDisplayMedia){snipStatus("このブラウザーでは画面キャプチャを利用できません。HTTPS接続か確認してください。");return}
+ $("snipCapture").disabled=true;snipStatus("共有する画面を選択してください...");
+ let video=null;
+ try{
+  snipCaptureStream=await navigator.mediaDevices.getDisplayMedia({video:{frameRate:{ideal:5,max:15}},audio:false});
+  video=document.createElement("video");video.srcObject=snipCaptureStream;video.muted=true;video.playsInline=true;
+  await video.play();
+  if(!video.videoWidth)await new Promise(resolve=>video.addEventListener("loadedmetadata",resolve,{once:true}));
+  await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+  const canvas=document.createElement("canvas");canvas.width=video.videoWidth;canvas.height=video.videoHeight;
+  canvas.getContext("2d").drawImage(video,0,0,canvas.width,canvas.height);
+  const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/png"));
+  if(!blob)throw new Error("画像を生成できませんでした");
+  if(snipImageUrl)URL.revokeObjectURL(snipImageUrl);
+  snipImageUrl=URL.createObjectURL(blob);
+  $("snipImage").src=snipImageUrl;
+  await new Promise((resolve,reject)=>{$("snipImage").onload=resolve;$("snipImage").onerror=reject});
+  const ink=$("snipInk");ink.width=canvas.width;ink.height=canvas.height;ink.getContext("2d").clearRect(0,0,ink.width,ink.height);
+  $("snipEmpty").hidden=true;$("snipStage").hidden=false;$("snipSelection").style.display="none";
+  snipSelectionRect=null;snipUndoStack=[];snipSetEnabled(true);snipSetMode("select");
+  snipStatus("ドラッグして範囲を選択。ペンで注釈を描くこともできます。");
+  const track=snipCaptureStream.getVideoTracks()[0];if(track)track.addEventListener("ended",()=>snipStopCapture(),{once:true});
+ }catch(error){
+  if(error.name==="NotAllowedError")snipStatus("画面共有がキャンセルされました。");
+  else snipStatus("画面をキャプチャできませんでした: "+error.message);
+ }finally{
+  snipStopCapture();if(video)video.srcObject=null;
+  if($("snipCapture"))$("snipCapture").disabled=false;
+ }
+}
+function snipPointerDown(event){
+ if(snipMode==="pen"){
+  const canvas=$("snipInk"),ctx=canvas.getContext("2d");
+  snipUndoStack.push(ctx.getImageData(0,0,canvas.width,canvas.height));
+  if(snipUndoStack.length>12)snipUndoStack.shift();
+  const p=snipCanvasPoint(event);snipDrag={x:p.x,y:p.y};ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.strokeStyle=$("snipColor").value;ctx.lineWidth=Math.max(3,canvas.width/500*3);ctx.lineCap="round";ctx.lineJoin="round";canvas.setPointerCapture(event.pointerId);
+  $("snipUndo").disabled=false;return;
+ }
+ const p=snipCanvasPoint(event);snipDrag={x:p.x,y:p.y};
+ const sel=$("snipSelection"),stage=$("snipStage").getBoundingClientRect(),canvas=$("snipInk");
+ const x=(event.clientX-stage.left),y=(event.clientY-stage.top);
+ sel.style.display="block";sel.style.left=x+"px";sel.style.top=y+"px";sel.style.width="0px";sel.style.height="0px";
+ canvas.setPointerCapture(event.pointerId);
+}
+function snipPointerMove(event){
+ if(!snipDrag)return;
+ if(snipMode==="pen"){snipDraw(event);return}
+ const stage=$("snipStage").getBoundingClientRect(),x=event.clientX-stage.left,y=event.clientY-stage.top;
+ const left=Math.min(snipDrag.x,x),top=Math.min(snipDrag.y,y),width=Math.abs(x-snipDrag.x),height=Math.abs(y-snipDrag.y);
+ const scaleX=stage.width/$("snipInk").width,scaleY=stage.height/$("snipInk").height;
+ const sel=$("snipSelection");sel.style.left=left+"px";sel.style.top=top+"px";sel.style.width=width+"px";sel.style.height=height+"px";
+ snipSelectionRect={x:left/scaleX,y:top/scaleY,width:width/scaleX,height:height/scaleY};
+}
+function snipPointerUp(){if(!snipDrag)return;snipDrag=null;if(snipMode==="pen"){const ctx=$("snipInk").getContext("2d");ctx.closePath();return}if(snipSelectionRect&&snipSelectionRect.width>8&&snipSelectionRect.height>8)snipStatus("範囲を選択しました。保存すると選択範囲だけを書き出します。");else{snipSelectionRect=null;$("snipSelection").style.display="none";snipStatus("範囲選択を解除しました。保存すると全体を保存します。")}}
+function snipUndo(){
+ const canvas=$("snipInk"),ctx=canvas.getContext("2d"),image=snipUndoStack.pop();
+ if(image)ctx.putImageData(image,0,0);
+ $("snipUndo").disabled=snipUndoStack.length===0;
+}
+function snipClear(){const canvas=$("snipInk");canvas.getContext("2d").clearRect(0,0,canvas.width,canvas.height);snipUndoStack=[];$("snipUndo").disabled=true;snipSelectionRect=null;$("snipSelection").style.display="none";snipStatus("注釈と範囲選択をクリアしました。")}
+function snipSave(){
+ const img=$("snipImage"),ink=$("snipInk"),rect=snipSelectionRect;
+ const x=rect?Math.max(0,Math.floor(rect.x)):0,y=rect?Math.max(0,Math.floor(rect.y)):0;
+ const w=rect?Math.min(img.naturalWidth-x,Math.ceil(rect.width)):img.naturalWidth,h=rect?Math.min(img.naturalHeight-y,Math.ceil(rect.height)):img.naturalHeight;
+ if(w<1||h<1)return;
+ const out=document.createElement("canvas");out.width=w;out.height=h;const ctx=out.getContext("2d");
+ ctx.drawImage(img,x,y,w,h);ctx.drawImage(ink,x,y,w,h,x,y,w,h);
+ out.toBlob(blob=>{if(!blob){snipStatus("保存できませんでした。");return}const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="Handows-Snip-"+new Date().toISOString().replace(/[:.]/g,"-")+".png";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);snipStatus("PNG画像を保存しました。");},"image/png");
+}
+function snipCleanup(){snipStopCapture();if(snipImageUrl){URL.revokeObjectURL(snipImageUrl);snipImageUrl=""}snipDrag=null;snipSelectionRect=null}
+function initSnip(){
+ snipCleanup();$("snipImage").removeAttribute("src");$("snipStage").hidden=true;$("snipEmpty").hidden=false;snipSetEnabled(false);snipStatus("「新規」を押して、共有する画面またはウィンドウを選択してください。");
+ $("snipCapture").onclick=snipNewCapture;$("snipSelect").onclick=()=>snipSetMode("select");$("snipPen").onclick=()=>snipSetMode("pen");$("snipUndo").onclick=snipUndo;$("snipClear").onclick=snipClear;$("snipSave").onclick=snipSave;
+ $("snipInk").onpointerdown=snipPointerDown;$("snipInk").onpointermove=snipPointerMove;$("snipInk").onpointerup=snipPointerUp;$("snipInk").onpointercancel=snipPointerUp;
+}
 async function initWeather(){
  const msg=$("weatherMessage"),button=$("weatherLocate"),result=$("weatherResult"),place=$("weatherPlace");
  const describe=code=>{const m={0:["快晴","☀️"],1:["おおむね晴れ","🌤️"],2:["一部曇り","⛅"],3:["曇り","☁️"],45:["霧","🌫️"],48:["着氷性の霧","🌫️"],51:["弱い霧雨","🌦️"],53:["霧雨","🌦️"],55:["強い霧雨","🌧️"],56:["弱い凍結性の霧雨","🌧️"],57:["凍結性の霧雨","🌧️"],61:["弱い雨","🌧️"],63:["雨","🌧️"],65:["強い雨","🌧️"],66:["弱い凍雨","🌧️"],67:["強い凍雨","🌧️"],71:["弱い雪","🌨️"],73:["雪","🌨️"],75:["強い雪","❄️"],77:["霧雪","🌨️"],80:["にわか雨","🌦️"],81:["強いにわか雨","🌧️"],82:["激しいにわか雨","⛈️"],85:["にわか雪","🌨️"],86:["強いにわか雪","❄️"],95:["雷雨","⛈️"],96:["ひょうを伴う雷雨","⛈️"],99:["強いひょうを伴う雷雨","⛈️"]};return m[code]||["天気情報","🌡️"]};
@@ -706,16 +824,16 @@ async function initWeather(){
 
 
 function closeStart(){$("startMenu").classList.remove("open");$("startButton").classList.remove("selected")}
-function openApp(key){if(key!=="camera")cameraStop();const a=apps[key]||apps.about;$("windowName").textContent=a.name;$("windowBody").innerHTML=a.body;if(key==="explorer")initExplorer();if(key==="calculator")initCalculator();if(key==="paint")initPaint();if(key==="voice")initVoice();if(key==="camera")initCamera();if(key==="weather")initWeather();if(key==="browser")initBrowser();if(key==="voitube")initVoiTube();$("appWindow").classList.add("open");$("appWindow").style.width="min(720px,90vw)";$("appWindow").style.height="min(470px,78vh)";$("appWindow").style.left="50%";$("appWindow").style.top="48%";$("appWindow").style.transform="translate(-50%,-50%)";closeStart();$("notificationPanel").classList.remove("open")}
+function openApp(key){if(key!=="camera")cameraStop();if(key!=="snip")snipCleanup();const a=apps[key]||apps.about;$("windowName").textContent=a.name;$("windowBody").innerHTML=a.body;if(key==="explorer")initExplorer();if(key==="calculator")initCalculator();if(key==="paint")initPaint();if(key==="voice")initVoice();if(key==="camera")initCamera();if(key==="snip")initSnip();if(key==="weather")initWeather();if(key==="browser")initBrowser();if(key==="voitube")initVoiTube();$("appWindow").classList.add("open");$("appWindow").style.width="min(720px,90vw)";$("appWindow").style.height="min(470px,78vh)";$("appWindow").style.left="50%";$("appWindow").style.top="48%";$("appWindow").style.transform="translate(-50%,-50%)";closeStart();$("notificationPanel").classList.remove("open")}
 $("startButton").addEventListener("click",()=>{$("startMenu").classList.toggle("open");$("startButton").classList.toggle("selected")});
 document.querySelectorAll("[data-app]").forEach(b=>b.addEventListener("click",()=>openApp(b.dataset.app)));
-$("closeWindow").addEventListener("click",()=>{voiceStop();cameraStop();$("appWindow").classList.remove("open")});$("minWindow").addEventListener("click",()=>{cameraStop();$("appWindow").classList.remove("open")});$("maxWindow").addEventListener("click",()=>{const w=$("appWindow");if(w.dataset.max==="1"){w.style.width="min(720px,90vw)";w.style.height="min(470px,78vh)";w.style.left="50%";w.style.top="48%";w.style.transform="translate(-50%,-50%)";w.dataset.max="0"}else{w.style.width="100%";w.style.height="100%";w.style.left="0";w.style.top="0";w.style.transform="none";w.dataset.max="1"}});
+$("closeWindow").addEventListener("click",()=>{voiceStop();cameraStop();snipCleanup();$("appWindow").classList.remove("open")});$("minWindow").addEventListener("click",()=>{cameraStop();snipCleanup();$("appWindow").classList.remove("open")});$("maxWindow").addEventListener("click",()=>{const w=$("appWindow");if(w.dataset.max==="1"){w.style.width="min(720px,90vw)";w.style.height="min(470px,78vh)";w.style.left="50%";w.style.top="48%";w.style.transform="translate(-50%,-50%)";w.dataset.max="0"}else{w.style.width="100%";w.style.height="100%";w.style.left="0";w.style.top="0";w.style.transform="none";w.dataset.max="1"}});
 $("actionButton").addEventListener("click",()=>$("notificationPanel").classList.toggle("open"));document.querySelectorAll(".quick-grid button").forEach(b=>b.addEventListener("click",()=>b.classList.toggle("active")));
 $("powerBtn").addEventListener("click",()=>{closeStart();show(0)});
 $("searchInput").addEventListener("keydown",e=>{if(e.key==="Enter"){const q=e.target.value.toLowerCase();const match=Object.keys(apps).find(k=>(apps[k].name+" "+k).toLowerCase().includes(q));openApp(match||"about")}});
-$("restart").addEventListener("click",()=>{closeStart();cameraStop();$("appWindow").classList.remove("open");show(0)});$("next").addEventListener("click",()=>{if(current===2)enterDesktop();else show(current+1)});$("signIn").addEventListener("click",enterDesktop);
+$("restart").addEventListener("click",()=>{closeStart();cameraStop();snipCleanup();$("appWindow").classList.remove("open");show(0)});$("next").addEventListener("click",()=>{if(current===2)enterDesktop();else show(current+1)});$("signIn").addEventListener("click",enterDesktop);
 $("lock").addEventListener("click",e=>{if(e.target.id==="lock"||e.target.classList.contains("lock-content"))show(2)});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeStart();$("notificationPanel").classList.remove("open");if($("appWindow").classList.contains("open")){cameraStop();$("appWindow").classList.remove("open");}else show(0)}else if(e.key==="Enter"&&current===1)show(2);else if(e.key==="Enter"&&current===2)enterDesktop();else if((e.metaKey||e.key==="Meta")&&current===3){e.preventDefault();$("startMenu").classList.toggle("open")}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeStart();$("notificationPanel").classList.remove("open");if($("appWindow").classList.contains("open")){cameraStop();snipCleanup();$("appWindow").classList.remove("open");}else show(0)}else if(e.key==="Enter"&&current===1)show(2);else if(e.key==="Enter"&&current===2)enterDesktop();else if((e.metaKey||e.key==="Meta")&&current===3){e.preventDefault();$("startMenu").classList.toggle("open")}});
 let drag=null;$("windowTitle").addEventListener("pointerdown",e=>{if(e.target.closest("button")||$("appWindow").dataset.max==="1")return;const w=$("appWindow");const r=w.getBoundingClientRect();drag={x:e.clientX-r.left,y:e.clientY-r.top};w.style.transform="none";$("windowTitle").setPointerCapture(e.pointerId)});$("windowTitle").addEventListener("pointermove",e=>{if(!drag)return;const w=$("appWindow");w.style.left=Math.max(0,Math.min(innerWidth-w.offsetWidth,e.clientX-drag.x))+"px";w.style.top=Math.max(0,Math.min(innerHeight-48-w.offsetHeight,e.clientY-drag.y))+"px"});$("windowTitle").addEventListener("pointerup",()=>drag=null);$("windowTitle").addEventListener("pointercancel",()=>drag=null);
 updateClock();setInterval(updateClock,1000);show(0);
 })();
