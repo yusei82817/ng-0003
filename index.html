@@ -312,7 +312,7 @@ function vbResolve(input){
 function vbTitle(url){try{return new URL(url).hostname.replace(/^www\./,"")||"新しいタブ"}catch{return "新しいタブ"}}
 function vbRender(){
  const tabs=$("vbTabs"),tab=vbTabs[vbActive];if(!tabs||!tab)return;
- tabs.innerHTML=vbTabs.map((t,i)=>'<button class="vb-tab '+(i===vbActive?"active":"")+'" data-vb-tab="'+i+'"><span>'+vbEscape(t.title||vbTitle(t.url))+'</span><button data-vb-close="'+i+'" aria-label="タブを閉じる">×</button></button>').join("")+'<button class="vb-newtab" id="vbNewTab" title="新しいタブ">＋</button>';
+ tabs.innerHTML=vbTabs.map((t,i)=>'<div class="vb-tab '+(i===vbActive?"active":"")+'" data-vb-tab="'+i+'" role="button" tabindex="0"><span>'+vbEscape(t.title||vbTitle(t.url))+'</span><button data-vb-close="'+i+'" aria-label="タブを閉じる">×</button></div>').join("")+'<button class="vb-newtab" id="vbNewTab" title="新しいタブ">＋</button>';
  tabs.querySelectorAll("[data-vb-tab]").forEach(b=>b.onclick=e=>{if(e.target.closest("[data-vb-close]"))return;vbActive=Number(b.dataset.vbTab);vbRender();vbShowCurrent()});
  tabs.querySelectorAll("[data-vb-close]").forEach(b=>b.onclick=e=>{e.stopPropagation();const n=Number(b.dataset.vbClose);vbTabs.splice(n,1);if(!vbTabs.length)vbNew();else{vbActive=Math.min(vbActive,vbTabs.length-1);if(n<vbActive)vbActive--}vbRender();vbShowCurrent()});
  $("vbNewTab").onclick=()=>vbNew();
