@@ -93,6 +93,7 @@
 .vb-page-wrap{position:relative;flex:1;min-height:0;background:#fff}.vb-page-wrap iframe{width:100%;height:100%;border:0;background:white}
 .vb-blocked{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:#f7f9fc;color:#34465a;padding:24px}.vb-blocked p{max-width:390px;color:#65758a;line-height:1.6}.vb-blocked button{border:0;border-radius:5px;background:#0878c9;color:white;padding:9px 14px}
 .vb-status{height:27px;display:flex;align-items:center;gap:5px;padding:0 9px;background:#edf1f5;border-top:1px solid #dce2e8;color:#65758a;flex:none}.vb-status span{flex:1}.vb-status button{border:0;background:transparent;color:#40546a;padding:4px 7px}
+.vb-proxy-settings{display:flex;gap:7px;margin:8px 0}.vb-proxy-settings input{flex:1;min-width:0;padding:7px;border:1px solid #cbd5e1;border-radius:5px}.vb-proxy-settings button{background:#0878c9;color:#fff;border-radius:5px;padding:7px 12px}.vb-page-wrap iframe[hidden]{display:none}
 .vb-drawer{max-height:145px;overflow:auto;background:#fff;border-top:1px solid #dce2e8;padding:8px 12px;color:#26384b}.vb-drawer button{border:0;background:transparent;color:#176da9;padding:5px 7px;text-align:left}.vb-drawer .vb-empty{color:#8290a0;padding:8px}
 .vb-note{padding:4px 9px;background:#edf1f5;color:#788697;font-size:10px;flex:none}
 @media(max-width:560px){.vb-tab{min-width:75px;padding:0 6px}.vb-toolbar{gap:2px;padding:4px}.vb-toolbar>button{min-width:27px}.vb-address-form button{padding:0 8px}}
@@ -136,8 +137,8 @@ browser:{name:"Void Browser",body:`<div class="vb-shell">
  <form id="vbAddressForm" class="vb-address-form"><input id="vbAddress" type="text" value="https://example.com" autocomplete="url" spellcheck="false" aria-label="アドレスまたは検索語"><button type="submit">移動</button></form><button id="vbBookmark" title="ブックマークに追加">☆</button></div>
  <div class="vb-bookmarkbar" id="vbBookmarkBar"></div>
  <div class="vb-page-wrap"><iframe id="vbFrame" title="Webページ" sandbox="allow-forms allow-scripts allow-popups" referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="vb-blocked" id="vbBlocked" hidden><b>このページを表示できません</b><p>サイト側がiframeでの表示を禁止している可能性があります。</p><button id="vbOpenExternal">新しいタブで開く</button></div></div>
- <div class="vb-status"><span id="vbStatus">準備完了</span><button id="vbHistory">履歴</button><button id="vbBookmarks">ブックマーク</button></div><div class="vb-drawer" id="vbDrawer" hidden></div>
- <div class="vb-note">一部サイトは埋め込み表示を拒否します。外部ブラウザーで開く機能も利用できます。</div></div>`},
+ <div class="vb-status"><span id="vbStatus">準備完了</span><button id="vbProxySettings">プロキシ設定</button><button id="vbHistory">履歴</button><button id="vbBookmarks">ブックマーク</button></div><div class="vb-drawer" id="vbDrawer" hidden></div>
+ <div class="vb-note">Scramjet 2.x対応。利用には接続可能なWispサーバーが必要です。</div></div>`},
 settings:{name:"設定",body:'<h2>Windows の設定</h2><div class="setting-row">⚙ システム　ディスプレイ、サウンド、通知</div><div class="setting-row">▣ デバイス　Bluetooth、プリンター</div><div class="setting-row">🌐 ネットワークとインターネット</div><div class="setting-row">🎨 個人用設定　背景、ロック画面、色</div><div class="setting-row">🔒 更新とセキュリティ</div>'},
 about:{name:"このデモについて",body:'<h2>Windows 10 Boot Simulator</h2><p>起動ロゴからロック画面、サインイン、デスクトップまでをブラウザー上で再現する非公式デモです。</p><p>実際のWindows OSやMicrosoftのサービスには接続していません。</p>'},
 mail:{name:"メール",body:'<h2>メール</h2><p>受信トレイは空です。</p>'},photos:{name:"フォト",body:'<h2>フォト</h2><p>表示できる写真はありません。</p>'},calendar:{name:"カレンダー",body:'<h2>カレンダー</h2><p>'+new Date().toLocaleDateString("ja-JP",{dateStyle:"full"})+'</p>'},store:{name:"ストア",body:'<h2>Microsoft Store 風デモ</h2><p>アプリの一覧表示を模したサンプル画面です。</p>'},
@@ -302,6 +303,12 @@ async function initVoiTube(){voiActiveId=null;await voiLoad();$("voiSearch").oni
 
 const vbStore={read(key){try{return JSON.parse(localStorage.getItem("voidBrowser_"+key)||"[]")}catch{return[]}},write(key,value){try{localStorage.setItem("voidBrowser_"+key,JSON.stringify(value))}catch{}}};
 let vbTabs=[],vbActive=0,vbNextId=1;
+let vbScramjetController=null,vbScramjetInitPromise=null,vbScramjetKeepalive=null;
+const VB_SJ_VERSION="2.0.67-alpha.2",VB_CONTROLLER_VERSION="0.0.14",VB_UTILS_VERSION="0.0.3";
+const VB_CDN="https://cdn.jsdelivr.net/npm/";
+const VB_SJ_BASE=VB_CDN+"@mercuryworkshop/scramjet@"+VB_SJ_VERSION+"/";
+const VB_CONTROLLER_BASE=VB_CDN+"@mercuryworkshop/scramjet-controller@"+VB_CONTROLLER_VERSION+"/";
+const VB_UTILS_BASE=VB_CDN+"@mercuryworkshop/scramjet-utils@"+VB_UTILS_VERSION+"/";
 function vbEscape(value){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function vbResolve(input){
  const value=input.trim();if(!value)return "https://www.google.com/";
@@ -314,42 +321,152 @@ function vbRender(){
  const tabs=$("vbTabs"),tab=vbTabs[vbActive];if(!tabs||!tab)return;
  tabs.innerHTML=vbTabs.map((t,i)=>'<div class="vb-tab '+(i===vbActive?"active":"")+'" data-vb-tab="'+i+'" role="button" tabindex="0"><span>'+vbEscape(t.title||vbTitle(t.url))+'</span><button data-vb-close="'+i+'" aria-label="タブを閉じる">×</button></div>').join("")+'<button class="vb-newtab" id="vbNewTab" title="新しいタブ">＋</button>';
  tabs.querySelectorAll("[data-vb-tab]").forEach(b=>b.onclick=e=>{if(e.target.closest("[data-vb-close]"))return;vbActive=Number(b.dataset.vbTab);vbRender();vbShowCurrent()});
- tabs.querySelectorAll("[data-vb-close]").forEach(b=>b.onclick=e=>{e.stopPropagation();const n=Number(b.dataset.vbClose);vbTabs.splice(n,1);if(!vbTabs.length)vbNew();else{vbActive=Math.min(vbActive,vbTabs.length-1);if(n<vbActive)vbActive--}vbRender();vbShowCurrent()});
+ tabs.querySelectorAll("[data-vb-close]").forEach(b=>b.onclick=e=>{e.stopPropagation();const n=Number(b.dataset.vbClose);const removed=vbTabs.splice(n,1)[0];if(removed&&removed.iframe&&removed.iframe!==$("vbFrame"))removed.iframe.remove();if(!vbTabs.length)vbNew();else{vbActive=Math.min(vbActive,vbTabs.length-1);if(n<vbActive)vbActive--}vbRender();vbShowCurrent()});
  $("vbNewTab").onclick=()=>vbNew();
  $("vbAddress").value=tab.url;$("vbBack").disabled=tab.index<=0;$("vbForward").disabled=tab.index>=tab.history.length-1;
  const bookmarks=vbStore.read("bookmarks");
  $("vbBookmarkBar").innerHTML=bookmarks.slice(0,12).map((b,i)=>'<button data-vb-bm="'+i+'">☆ '+vbEscape(b.title||vbTitle(b.url))+'</button>').join("")||'<span class="vb-empty">ブックマークはありません</span>';
  $("vbBookmarkBar").querySelectorAll("[data-vb-bm]").forEach(b=>b.onclick=()=>vbNavigate(bookmarks[Number(b.dataset.vbBm)].url,false));
 }
-function vbNew(url="https://www.google.com/"){vbTabs.push({id:vbNextId++,title:"新しいタブ",url,history:[url],index:0});vbActive=vbTabs.length-1;vbRender();vbShowCurrent()}
-function vbShowCurrent(){const tab=vbTabs[vbActive];if(!tab)return;$("vbAddress").value=tab.url;$("vbBlocked").hidden=true;$("vbStatus").textContent="読み込み中: "+vbTitle(tab.url);$("vbFrame").src=tab.url}
+function vbLoadScript(src){
+ return new Promise((resolve,reject)=>{
+  const existing=[...document.scripts].find(x=>x.dataset.vbScramjet===src);
+  if(existing){if(existing.dataset.loaded==="1")return resolve();existing.addEventListener("load",resolve,{once:true});existing.addEventListener("error",()=>reject(new Error("スクリプト読込失敗: "+src)),{once:true});return}
+  const script=document.createElement("script");script.src=src;script.async=false;script.dataset.vbScramjet=src;
+  script.onload=()=>{script.dataset.loaded="1";resolve()};script.onerror=()=>reject(new Error("スクリプト読込失敗: "+src));document.head.appendChild(script);
+ });
+}
+function vbGetWispUrl(){
+ const raw=localStorage.getItem("voidBrowser_wisp")||"";
+ if(!raw)throw new Error("先にWispサーバーのWSS URLを設定してください");
+ const url=new URL(raw);
+ if(url.protocol!=="wss:")throw new Error("Wisp URLは wss:// で始まる必要があります");
+ if(!url.pathname.endsWith("/"))url.pathname+="/";
+ if(!url.pathname.endsWith("/wisp/"))url.pathname+="wisp/";
+ return url.href;
+}
+async function vbInitScramjet(){
+ if(vbScramjetController)return vbScramjetController;
+ if(vbScramjetInitPromise)return vbScramjetInitPromise;
+ vbScramjetInitPromise=(async()=>{
+  if(!("serviceWorker" in navigator))throw new Error("このブラウザーはService Workerに対応していません");
+  if(!window.isSecureContext)throw new Error("HTTPS環境で開いてください");
+  const wisp=vbGetWispUrl();
+  $("vbStatus").textContent="Scramjetランタイムを読み込み中…";
+  const swUrl=new URL("./sw.js",location.href);
+  const swScope=new URL("./",location.href).pathname;
+  const registration=await navigator.serviceWorker.register(swUrl.href,{scope:swScope,updateViaCache:"none"});
+  await navigator.serviceWorker.ready;
+  const serviceworker=navigator.serviceWorker.controller||registration.active;
+  if(!serviceworker)throw new Error("Service Workerが起動しませんでした。ページを再読み込みしてください");
+  await vbLoadScript(VB_SJ_BASE+"scramjet.js");
+  await vbLoadScript(VB_CONTROLLER_BASE+"controller.api.js");
+  await vbLoadScript(VB_UTILS_BASE+"scramjet-utils.js");
+  const api=window.$scramjetController,utils=window.$scramjetUtils;
+  if(!api||!api.Controller||!utils||!utils.UrlWatcherPlugin)throw new Error("ScramjetのAPIを確認できません。CDNの配布ファイルを確認してください");
+  const transportModule=await import(VB_CDN+"@mercuryworkshop/libcurl-transport@2.0.5/index.mjs");
+  const LibcurlClient=transportModule.default;
+  const transport=new LibcurlClient({wisp});
+  const controller=new api.Controller({
+   serviceworker,transport,
+   config:{
+    scramjetPath:VB_SJ_BASE+"scramjet.js",
+    wasmPath:VB_SJ_BASE+"scramjet.wasm",
+    injectPath:VB_CONTROLLER_BASE+"controller.inject.js"
+   }
+  });
+  await controller.wait();
+  vbScramjetController=controller;
+  for(const tab of vbTabs)vbCreateScramjetFrame(tab);
+  if(vbScramjetKeepalive)clearInterval(vbScramjetKeepalive);
+  vbScramjetKeepalive=setInterval(()=>navigator.serviceWorker.controller?.postMessage("keepalive"),15000);
+  $("vbStatus").textContent="Scramjet接続準備完了";
+  vbShowCurrent();
+  return controller;
+ })().catch(error=>{vbScramjetInitPromise=null;throw error});
+ return vbScramjetInitPromise;
+}
+function vbCreateScramjetFrame(tab){
+ if(!vbScramjetController||tab.scramFrame)return;
+ const wrap=document.querySelector(".vb-page-wrap");
+ let iframe=tab.iframe;
+ if(!iframe){
+  iframe=document.createElement("iframe");iframe.title="Webページ - "+(tab.title||"新しいタブ");iframe.referrerPolicy="strict-origin-when-cross-origin";iframe.className="vb-frame";tab.iframe=iframe;
+  wrap.appendChild(iframe);
+ }
+ iframe.removeAttribute("sandbox");
+ iframe.hidden=true;
+ const utils=window.$scramjetUtils;
+ const plugin=new utils.UrlWatcherPlugin(url=>{
+  tab.url=String(url);tab.title=vbTitle(tab.url);
+  if(vbTabs[vbActive]===tab){$("vbAddress").value=tab.url;vbRender()}
+ });
+ tab.scramFrame=vbScramjetController.createFrame(iframe,{plugins:[plugin]});
+ tab.scramFrame.go(tab.url);
+}
+function vbNew(url="https://www.google.com/"){
+ const tab={id:vbNextId++,title:"新しいタブ",url,history:[url],index:0,iframe:null,scramFrame:null};
+ if(!vbTabs.length)tab.iframe=$("vbFrame");
+ vbTabs.push(tab);vbActive=vbTabs.length-1;
+ if(vbScramjetController)vbCreateScramjetFrame(tab);
+ vbRender();vbShowCurrent();
+}
+function vbShowCurrent(){
+ const tab=vbTabs[vbActive];if(!tab)return;
+ $("vbAddress").value=tab.url;$("vbBlocked").hidden=true;
+ if(vbScramjetController){
+  vbCreateScramjetFrame(tab);
+  vbTabs.forEach(t=>{if(t.iframe)t.iframe.hidden=t!==tab});
+  if(tab.iframe&&tab.iframe.parentElement!==document.querySelector(".vb-page-wrap"))document.querySelector(".vb-page-wrap").appendChild(tab.iframe);
+  $("vbStatus").textContent="Scramjet: "+vbTitle(tab.url);
+ }else{
+  const frame=$("vbFrame");frame.hidden=false;frame.src=tab.url;
+  $("vbStatus").textContent="通常表示: "+vbTitle(tab.url);
+ }
+}
 function vbNavigate(url,record=true){
  const tab=vbTabs[vbActive];if(!tab)return;const target=vbResolve(url);
  if(record){tab.history=tab.history.slice(0,tab.index+1);tab.history.push(target);tab.index=tab.history.length-1}
- tab.url=target;tab.title=vbTitle(target);vbRender();vbShowCurrent();
+ tab.url=target;tab.title=vbTitle(target);vbRender();
+ if(vbScramjetController){vbCreateScramjetFrame(tab);tab.scramFrame.go(target);$("vbStatus").textContent="移動中: "+tab.title}else vbShowCurrent();
  const history=vbStore.read("history");history.unshift({url:target,title:tab.title,time:Date.now()});vbStore.write("history",history.slice(0,100));
 }
-function initBrowser(){
- vbTabs=[];vbActive=0;vbNextId=1;vbNew("https://example.com/");const frame=$("vbFrame");
- $("vbAddressForm").onsubmit=e=>{e.preventDefault();vbNavigate($("vbAddress").value)};
- $("vbBack").onclick=()=>{const t=vbTabs[vbActive];if(t&&t.index>0){t.index--;t.url=t.history[t.index];t.title=vbTitle(t.url);vbRender();vbShowCurrent()}};
- $("vbForward").onclick=()=>{const t=vbTabs[vbActive];if(t&&t.index<t.history.length-1){t.index++;t.url=t.history[t.index];t.title=vbTitle(t.url);vbRender();vbShowCurrent()}};
- $("vbReload").onclick=()=>vbShowCurrent();$("vbHome").onclick=()=>vbNavigate("https://www.google.com/");$("vbExternalTop").onclick=()=>window.open(vbTabs[vbActive].url,"_blank","noopener");
- $("vbBookmark").onclick=()=>{const t=vbTabs[vbActive],items=vbStore.read("bookmarks");if(!items.some(x=>x.url===t.url)){items.unshift({url:t.url,title:t.title});vbStore.write("bookmarks",items.slice(0,100));$("vbStatus").textContent="ブックマークに追加しました"}else $("vbStatus").textContent="登録済みのブックマークです";vbRender()};
- $("vbHistory").onclick=()=>{const d=$("vbDrawer"),items=vbStore.read("history");d.hidden=!d.hidden;if(!d.hidden)d.innerHTML='<b>閲覧履歴</b>'+(items.length?items.slice(0,20).map((x,i)=>'<div><button data-vb-hist="'+i+'">'+vbEscape(x.title||x.url)+'</button><small> '+new Date(x.time).toLocaleString("ja-JP")+'</small></div>').join(""):'<div class="vb-empty">履歴はありません</div>');d.querySelectorAll("[data-vb-hist]").forEach(b=>b.onclick=()=>{vbNavigate(items[Number(b.dataset.vbHist)].url);d.hidden=true})};
 function vbRenderBookmarkDrawer(){
  const d=$("vbDrawer"),items=vbStore.read("bookmarks");
  d.innerHTML='<b>ブックマーク</b>'+(items.length?items.map((x,i)=>'<div><button data-vb-openbm="'+i+'">'+vbEscape(x.title||x.url)+'</button><button data-vb-delbm="'+i+'">削除</button></div>').join(""):'<div class="vb-empty">ブックマークはありません</div>');
  d.querySelectorAll("[data-vb-openbm]").forEach(b=>b.onclick=()=>{const item=items[Number(b.dataset.vbOpenbm)];if(item){vbNavigate(item.url);d.hidden=true}});
  d.querySelectorAll("[data-vb-delbm]").forEach(b=>b.onclick=()=>{const index=Number(b.dataset.vbDelbm);const latest=vbStore.read("bookmarks");latest.splice(index,1);vbStore.write("bookmarks",latest);vbRender();vbRenderBookmarkDrawer()});
 }
+function vbRenderProxySettings(){
+ const d=$("vbDrawer"),saved=localStorage.getItem("voidBrowser_wisp")||"";
+ d.innerHTML='<b>Scramjet / Wisp 接続設定</b><p>自分で管理しているWispサーバーのWSS URLを入力してください。例: wss://your-host.example/wisp/</p><div class="vb-proxy-settings"><input id="vbWispInput" type="url" placeholder="wss://ホスト名/wisp/" value="'+vbEscape(saved)+'"><button id="vbConnectProxy">接続</button></div><small>接続先はこのブラウザーのlocalStorageに保存されます。サーバーの秘密鍵や認証情報は入力しないでください。</small>';
+ $("vbConnectProxy").onclick=async()=>{
+  const value=$("vbWispInput").value.trim();
+  try{
+   const parsed=new URL(value);if(parsed.protocol!=="wss:")throw new Error("HTTPSサイトでは wss:// の接続先が必要です");
+   localStorage.setItem("voidBrowser_wisp",parsed.href);
+   $("vbConnectProxy").disabled=true;$("vbConnectProxy").textContent="接続中…";
+   await vbInitScramjet();d.hidden=true;
+  }catch(error){$("vbStatus").textContent="Scramjetエラー: "+error.message;$("vbConnectProxy").disabled=false;$("vbConnectProxy").textContent="再試行"}
+ };
+}
+function initBrowser(){
+ vbTabs=[];vbActive=0;vbNextId=1;vbScramjetController=null;vbScramjetInitPromise=null;vbNew("https://example.com/");const frame=$("vbFrame");
+ $("vbAddressForm").onsubmit=e=>{e.preventDefault();vbNavigate($("vbAddress").value)};
+ $("vbBack").onclick=()=>{const t=vbTabs[vbActive];if(t&&t.index>0){t.index--;t.url=t.history[t.index];t.title=vbTitle(t.url);vbRender();if(vbScramjetController){vbCreateScramjetFrame(t);t.scramFrame.go(t.url)}else vbShowCurrent()}};
+ $("vbForward").onclick=()=>{const t=vbTabs[vbActive];if(t&&t.index<t.history.length-1){t.index++;t.url=t.history[t.index];t.title=vbTitle(t.url);vbRender();if(vbScramjetController){vbCreateScramjetFrame(t);t.scramFrame.go(t.url)}else vbShowCurrent()}};
+ $("vbReload").onclick=()=>{const t=vbTabs[vbActive];if(t&&t.scramFrame)t.scramFrame.go(t.url);else vbShowCurrent()};
+ $("vbHome").onclick=()=>vbNavigate("https://www.google.com/");
+ $("vbExternalTop").onclick=()=>window.open(vbTabs[vbActive].url,"_blank","noopener");
+ $("vbBookmark").onclick=()=>{const t=vbTabs[vbActive],items=vbStore.read("bookmarks");if(!items.some(x=>x.url===t.url)){items.unshift({url:t.url,title:t.title});vbStore.write("bookmarks",items.slice(0,100));$("vbStatus").textContent="ブックマークに追加しました"}else $("vbStatus").textContent="登録済みのブックマークです";vbRender()};
+ $("vbHistory").onclick=()=>{const d=$("vbDrawer"),items=vbStore.read("history");d.hidden=!d.hidden;if(!d.hidden)d.innerHTML='<b>閲覧履歴</b>'+(items.length?items.slice(0,20).map((x,i)=>'<div><button data-vb-hist="'+i+'">'+vbEscape(x.title||x.url)+'</button><small> '+new Date(x.time).toLocaleString("ja-JP")+'</small></div>').join(""):'<div class="vb-empty">履歴はありません</div>');d.querySelectorAll("[data-vb-hist]").forEach(b=>b.onclick=()=>{vbNavigate(items[Number(b.dataset.vbHist)].url);d.hidden=true})};
  $("vbBookmarks").onclick=()=>{const d=$("vbDrawer");d.hidden=!d.hidden;if(!d.hidden)vbRenderBookmarkDrawer()};
+ $("vbProxySettings").onclick=()=>{const d=$("vbDrawer");d.hidden=!d.hidden;if(!d.hidden)vbRenderProxySettings()};
  $("vbOpenExternal").onclick=()=>window.open(vbTabs[vbActive].url,"_blank","noopener");
- frame.onload=()=>{$("vbStatus").textContent="表示中: "+vbTitle(vbTabs[vbActive]?.url||"")};
- frame.onerror=()=>{$("vbBlocked").hidden=false;$("vbStatus").textContent="ページを読み込めません"};
+ frame.onload=()=>{if(!vbScramjetController)$("vbStatus").textContent="通常表示: "+vbTitle(vbTabs[vbActive]?.url||"")};
+ frame.onerror=()=>{if(!vbScramjetController){$("vbBlocked").hidden=false;$("vbStatus").textContent="ページを読み込めません"}};
  $("vbAddress").addEventListener("keydown",e=>{if(e.key==="Escape")$("vbAddress").value=vbTabs[vbActive].url});
 }
-
 function initCalculator(){
  let current="0",stored=null,op=null,reset=false;const display=$("calcDisplay");
  const render=()=>display.textContent=current.length>13?Number(current).toPrecision(8):current;
