@@ -1,120 +1,73 @@
 <!doctype html>
 <html lang="ja">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#000000">
-  <title>Windows 10 Boot Simulator</title>
-  <style>
-    :root { color-scheme: dark; font-family: "Segoe UI", "Yu Gothic UI", Meiryo, sans-serif; }
-    * { box-sizing: border-box; }
-    html, body { width:100%; height:100%; margin:0; overflow:hidden; background:#000; }
-    button { font:inherit; }
-    #screen { position:relative; width:100%; height:100%; min-height:320px; overflow:hidden; background:#000; color:#fff; }
-    .stage { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; opacity:0; visibility:hidden; transition:opacity .8s ease; }
-    .stage.active { opacity:1; visibility:visible; }
-    #boot { background:#000; flex-direction:column; gap:42px; }
-    .windows-logo { width:66px; height:66px; display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr; gap:4px; transform:perspective(120px) rotateY(-8deg); }
-    .windows-logo span { background:#fff; }
-    .spinner { width:28px; height:28px; position:relative; animation:spin 1.15s linear infinite; }
-    .spinner i { position:absolute; left:12px; top:0; width:4px; height:4px; border-radius:50%; background:#fff; transform-origin:2px 14px; opacity:var(--o); }
-    @keyframes spin { to { transform:rotate(360deg); } }
-    #lock { align-items:flex-end; justify-content:flex-start; padding:0 0 8vh 7vw; background:linear-gradient(145deg,#172d48 0%,#315b7a 35%,#71899a 62%,#172b3b 100%); }
-    #lock:before { content:""; position:absolute; inset:0; background:radial-gradient(ellipse at 72% 30%,#d8e5e8aa,transparent 24%),linear-gradient(0deg,#071321dd,transparent 60%); }
-    .lock-content { position:relative; text-shadow:0 2px 12px #0008; }
-    .clock { font-size:clamp(64px,12vw,124px); font-weight:300; letter-spacing:-5px; line-height:1; }
-    .date { font-size:clamp(18px,2.5vw,25px); margin-top:12px; }
-    #login { background:linear-gradient(135deg,#1267a5,#174b83 55%,#173a63); flex-direction:column; }
-    .user-icon { width:112px;height:112px;border-radius:50%;background:#d8e5ef;display:grid;place-items:center;color:#54728b;margin-bottom:18px; }
-    .user-icon svg { width:70px;height:70px; }
-    .username { font-size:26px; margin-bottom:22px; }
-    .login-button { border:1px solid #ffffff99;background:#ffffff20;color:#fff;padding:9px 30px;cursor:pointer; }
-    .login-button:hover { background:#ffffff35; }
-    #desktop { background:#0876b9; align-items:stretch; justify-content:stretch; }
-    .wallpaper { position:absolute; inset:0; background:radial-gradient(ellipse at 52% 48%,#44b5e8 0,#0876b9 35%,#064477 100%); }
-    .desktop-logo { position:absolute; left:50%;top:50%;transform:translate(-50%,-50%);width:min(34vw,280px);opacity:.9;filter:drop-shadow(0 8px 25px #002b4c88); }
-    .taskbar { position:absolute;bottom:0;left:0;right:0;height:48px;background:#171717eF;display:flex;align-items:center;gap:18px;padding:0 16px; }
-    .start-icon { width:20px;height:20px;display:grid;grid-template-columns:1fr 1fr;gap:2px; }
-    .start-icon span { background:#fff; }
-    .task-label { font-size:13px;color:#ddd; }
-    .tray { margin-left:auto;font-size:12px;display:flex;gap:12px;align-items:center; }
-    .hint { position:absolute;bottom:24px;left:0;right:0;text-align:center;color:#ffffffb8;font-size:12px; }
-    #desktop .hint { bottom:58px; }
-    #controls { position:absolute;top:16px;right:16px;display:flex;gap:8px;z-index:5;opacity:.7;transition:opacity .2s; }
-    #controls:hover { opacity:1; }
-    #controls button { border:1px solid #ffffff55;background:#1118;color:#fff;padding:7px 11px;border-radius:3px;font-size:12px;cursor:pointer; }
-    #controls button:hover { background:#ffffff28; }
-    #disclaimer { position:absolute;left:12px;bottom:10px;font-size:10px;color:#ffffff70;z-index:6; }
-    @media (prefers-reduced-motion:reduce) { *,*:before,*:after { animation-duration:.01ms!important;transition-duration:.01ms!important; } }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0078d7">
+<title>Windows 10 Boot Simulator</title>
+<style>
+:root{font-family:"Segoe UI","Yu Gothic UI",Meiryo,sans-serif;color-scheme:dark}*{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#000}button,input{font:inherit}button{cursor:pointer}#screen{position:relative;width:100%;height:100%;min-height:320px;overflow:hidden;background:#000;color:#fff}.stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .65s ease}.stage.active{opacity:1;visibility:visible}
+#boot{background:#000;flex-direction:column;gap:42px}.windows-logo{width:66px;height:66px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:4px;transform:perspective(120px) rotateY(-8deg)}.windows-logo span{background:#fff}.spinner{width:28px;height:28px;position:relative;animation:spin 1.15s linear infinite}.spinner i{position:absolute;left:12px;top:0;width:4px;height:4px;border-radius:50%;background:#fff;transform-origin:2px 14px;opacity:var(--o)}@keyframes spin{to{transform:rotate(360deg)}}
+#lock{align-items:flex-end;justify-content:flex-start;padding:0 0 8vh 7vw;background:linear-gradient(145deg,#192d48 0%,#315c7b 38%,#9aabb1 68%,#142b40 100%)}#lock:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 72% 28%,#e8f2edaa,transparent 23%),linear-gradient(0deg,#071321e8,transparent 66%)}.lock-content{position:relative;text-shadow:0 2px 12px #0008}.clock{font-size:clamp(64px,12vw,124px);font-weight:300;letter-spacing:-5px;line-height:1}.date{font-size:clamp(18px,2.5vw,25px);margin-top:12px}
+#login{background:linear-gradient(135deg,#1267a5,#174b83 55%,#173a63);flex-direction:column}.user-icon{width:112px;height:112px;border-radius:50%;background:#d8e5ef;display:grid;place-items:center;color:#54728b;margin-bottom:18px}.user-icon svg{width:70px;height:70px}.username{font-size:26px;margin-bottom:22px}.login-button{border:1px solid #ffffff99;background:#ffffff20;color:#fff;padding:9px 30px}.login-button:hover{background:#ffffff35}
+#desktop{align-items:stretch;justify-content:stretch;background:#0876b9}.wallpaper{position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse at 65% 45%,#1d9cda 0,#0877bd 30%,#064477 75%,#052e52 100%)}.wallpaper:before{content:"";position:absolute;width:min(60vw,760px);height:min(72vh,650px);right:8%;top:12%;border:clamp(9px,1.4vw,18px) solid #d8f5ff;box-shadow:0 0 28px #a5e8ff,0 0 90px #41baff;transform:perspective(900px) rotateY(-13deg) skewY(-4deg);opacity:.85}.wallpaper:after{content:"";position:absolute;width:min(46vw,570px);height:min(58vh,510px);right:15%;top:19%;background:linear-gradient(135deg,#bceeff55,#0874b8aa 58%,#003c70aa);transform:perspective(900px) rotateY(-13deg) skewY(-4deg);clip-path:polygon(0 0,100% 0,100% 100%,0 100%);box-shadow:inset 0 0 90px #c7f3ff}
+.desktop-shortcuts{position:absolute;left:12px;top:16px;display:grid;gap:16px}.desktop-shortcut{width:76px;min-height:78px;border:1px solid transparent;background:transparent;color:white;text-shadow:0 1px 3px #000;text-align:center;padding:5px 3px;font-size:11px}.desktop-shortcut:hover,.desktop-shortcut:focus{background:#ffffff25;border-color:#ffffff35}.shortcut-icon{display:block;font-size:30px;margin-bottom:4px}
+.taskbar{position:absolute;bottom:0;left:0;right:0;height:48px;background:#171717ed;display:flex;align-items:stretch;gap:0;padding:0 5px;z-index:20;backdrop-filter:blur(12px)}.task-button{height:48px;min-width:46px;border:0;background:transparent;color:#fff;display:grid;place-items:center;padding:0 10px}.task-button:hover,.task-button.selected{background:#ffffff22}.start-glyph{width:20px;height:20px;display:grid;grid-template-columns:1fr 1fr;gap:2px;transform:perspective(70px) rotateY(-8deg)}.start-glyph i{background:#fff}.search-box{align-self:center;height:36px;width:min(300px,27vw);background:#fff;color:#222;display:flex;align-items:center;gap:9px;padding:0 10px}.search-box input{border:0;outline:0;background:transparent;color:#222;width:100%;font-size:13px}.task-app{font-size:21px}.task-spacer{flex:1}.tray{display:flex;align-items:center;gap:11px;padding:0 10px;font-size:13px}.tray button{background:transparent;border:0;color:white;padding:5px}.tray button:hover{background:#ffffff22}.tray-clock{text-align:right;font-size:12px;line-height:1.35;min-width:72px}
+.start-menu{position:absolute;z-index:18;left:5px;bottom:48px;width:min(570px,calc(100vw - 10px));height:min(590px,calc(100vh - 70px));background:#202020f2;box-shadow:0 8px 35px #0008;display:none;backdrop-filter:blur(20px);border:1px solid #ffffff22}.start-menu.open{display:flex}.start-rail{width:48px;background:#171717;display:flex;flex-direction:column;align-items:center;padding:9px 0;gap:5px}.rail-btn{width:42px;height:42px;background:transparent;border:0;color:#fff;font-size:20px}.rail-btn:hover{background:#ffffff22}.start-main{flex:1;min-width:0;display:grid;grid-template-columns:minmax(150px,1fr) minmax(180px,1.15fr);gap:18px;padding:22px 18px;overflow:auto}.start-heading{font-size:13px;color:#ddd;margin:0 0 12px}.app-list{display:grid;gap:2px}.app-entry{display:flex;align-items:center;gap:10px;padding:8px 7px;border:0;background:transparent;color:#fff;text-align:left;font-size:13px}.app-entry:hover{background:#ffffff22}.app-entry span{font-size:20px;width:25px;text-align:center}.tile-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:80px;gap:5px}.tile{border:0;background:#0878c9;color:#fff;font-size:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}.tile:nth-child(3n+2){background:#1266a6}.tile:nth-child(3n){background:#4b5894}.tile:hover{filter:brightness(1.2)}.tile b{font-size:25px;font-weight:400}
+.window-layer{position:absolute;inset:0 0 48px;z-index:10;pointer-events:none}.app-window{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);width:min(720px,90vw);height:min(470px,78vh);min-height:230px;background:#f2f2f2;color:#222;box-shadow:0 10px 40px #0007;display:none;pointer-events:auto;border:1px solid #777}.app-window.open{display:flex;flex-direction:column}.window-title{height:36px;flex:none;background:#f5f5f5;display:flex;align-items:center;padding-left:12px;font-size:12px;user-select:none;cursor:move}.window-title strong{font-weight:500}.window-actions{margin-left:auto;display:flex;height:100%}.window-actions button{width:44px;border:0;background:transparent;color:#222}.window-actions button:hover{background:#ddd}.window-actions .close:hover{background:#e81123;color:#fff}.window-body{flex:1;overflow:auto;padding:22px;background:#fff}.window-body h2{font-size:22px;font-weight:400;margin:0 0 14px}.window-body p{font-size:14px;line-height:1.7}.file-row,.setting-row{padding:12px;border-bottom:1px solid #ddd;font-size:14px}.browser-bar{display:flex;gap:8px;margin-bottom:18px}.browser-bar input{flex:1;padding:8px;border:1px solid #aaa;color:#222;background:#fff}.browser-bar button,.demo-action{border:0;background:#0078d7;color:#fff;padding:8px 14px}.notification-panel{position:absolute;right:0;bottom:48px;width:min(360px,95vw);height:360px;background:#202020f2;z-index:19;padding:20px;display:none;box-shadow:0 0 30px #0008}.notification-panel.open{display:block}.quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}.quick-grid button{height:64px;background:#333;border:1px solid #555;color:#fff}.quick-grid button.active{background:#075b9a;border-color:#168bd5}.notification-panel p{font-size:13px;color:#ddd}
+.hint{position:absolute;bottom:24px;left:0;right:0;text-align:center;color:#ffffffb8;font-size:12px;pointer-events:none}#desktop .hint{bottom:58px;z-index:1}#controls{position:absolute;top:16px;right:16px;display:flex;gap:8px;z-index:50;opacity:.7;transition:opacity .2s}#controls:hover{opacity:1}#controls button{border:1px solid #ffffff55;background:#1118;color:#fff;padding:7px 11px;border-radius:3px;font-size:12px}#controls button:hover{background:#ffffff28}#disclaimer{position:absolute;left:12px;bottom:10px;font-size:10px;color:#ffffff70;z-index:60;pointer-events:none}
+@media(max-width:560px){.start-main{grid-template-columns:1fr;padding:15px 12px}.tile-grid{grid-auto-rows:65px}.start-menu{height:min(560px,calc(100vh - 65px))}.search-box{width:38vw}.taskbar{padding:0}.task-button{min-width:40px;padding:0 7px}.tray{gap:6px;padding:0 5px}.desktop-shortcuts{left:4px;top:5px}.desktop-shortcut{min-height:68px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
 </head>
 <body>
 <main id="screen" aria-label="Windows 10起動シミュレーター">
-  <div id="controls">
-    <button id="restart" type="button">↻ 再起動</button>
-    <button id="next" type="button">次の画面へ ›</button>
-  </div>
-  <section id="boot" class="stage active" aria-label="起動中">
-    <div class="windows-logo" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-    <div class="spinner" aria-hidden="true"></div>
-    <div class="hint">起動しています…</div>
-  </section>
-  <section id="lock" class="stage" aria-label="ロック画面">
-    <div class="lock-content"><div class="clock" id="clock">08:00</div><div class="date" id="date">12月4日 金曜日</div></div>
-    <div class="hint">クリックまたは Enter キーでサインイン画面へ</div>
-  </section>
-  <section id="login" class="stage" aria-label="サインイン画面">
-    <div class="user-icon" aria-hidden="true"><svg viewBox="0 0 64 64" fill="currentColor"><circle cx="32" cy="22" r="13"/><path d="M8 59c1-14 10-22 24-22s23 8 24 22z"/></svg></div>
-    <div class="username">User</div>
-    <button class="login-button" id="signIn" type="button">サインイン</button>
-    <div class="hint">サインインをクリックしてデスクトップを表示</div>
-  </section>
-  <section id="desktop" class="stage" aria-label="デスクトップ">
-    <div class="wallpaper"></div>
-    <svg class="desktop-logo" viewBox="0 0 220 220" aria-hidden="true"><path fill="#ffffff" d="M10 28 101 15v88H10zm101-15 99-14v104h-99zM10 115h91v88l-91-13zm101 0h99v104l-99-14z"/></svg>
-    <div class="taskbar"><div class="start-icon"><span></span><span></span><span></span><span></span></div><span class="task-label">検索するには、ここに入力します</span><div class="tray"><span>⌃</span><span>◖</span><span>◧</span><span id="taskClock">14:00</span></div></div>
-    <div class="hint">デスクトップ表示完了</div>
-  </section>
-  <div id="disclaimer">非公式のブラウザ上の再現デモです。実際のWindows OSではありません。</div>
+<div id="controls"><button id="restart" type="button">↻ 再起動</button><button id="next" type="button">次の画面へ ›</button></div>
+<section id="boot" class="stage active" aria-label="起動中"><div class="windows-logo" aria-hidden="true"><span></span><span></span><span></span><span></span></div><div class="spinner" aria-hidden="true"></div><div class="hint">起動しています…</div></section>
+<section id="lock" class="stage" aria-label="ロック画面"><div class="lock-content"><div class="clock" id="clock">08:00</div><div class="date" id="date">12月4日 金曜日</div></div><div class="hint">クリックまたは Enter キーでサインイン画面へ</div></section>
+<section id="login" class="stage" aria-label="サインイン画面"><div class="user-icon" aria-hidden="true"><svg viewBox="0 0 64 64" fill="currentColor"><circle cx="32" cy="22" r="13"/><path d="M8 59c1-14 10-22 24-22s23 8 24 22z"/></svg></div><div class="username">User</div><button class="login-button" id="signIn" type="button">サインイン</button><div class="hint">サインインをクリックしてデスクトップを表示</div></section>
+<section id="desktop" class="stage" aria-label="デスクトップ">
+<div class="wallpaper"></div>
+<div class="desktop-shortcuts">
+<button class="desktop-shortcut" data-app="explorer"><span class="shortcut-icon">📁</span>エクスプローラー</button>
+<button class="desktop-shortcut" data-app="browser"><span class="shortcut-icon">🌐</span>ブラウザー</button>
+<button class="desktop-shortcut" data-app="settings"><span class="shortcut-icon">⚙️</span>設定</button>
+</div>
+<div class="window-layer" id="windowLayer">
+<div class="app-window" id="appWindow"><div class="window-title" id="windowTitle"><strong id="windowName">アプリ</strong><div class="window-actions"><button id="minWindow" aria-label="最小化">－</button><button id="maxWindow" aria-label="最大化">□</button><button class="close" id="closeWindow" aria-label="閉じる">×</button></div></div><div class="window-body" id="windowBody"></div></div>
+</div>
+<div class="start-menu" id="startMenu"><div class="start-rail"><button class="rail-btn" title="メニュー">☰</button><button class="rail-btn" title="ユーザー">♟</button><button class="rail-btn" title="設定" data-app="settings">⚙</button><button class="rail-btn" title="電源" id="powerBtn">⏻</button></div><div class="start-main"><div><p class="start-heading">よく使うアプリ</p><div class="app-list"><button class="app-entry" data-app="browser"><span>🌐</span>ブラウザー</button><button class="app-entry" data-app="explorer"><span>📁</span>エクスプローラー</button><button class="app-entry" data-app="settings"><span>⚙️</span>設定</button><button class="app-entry" data-app="about"><span>ℹ️</span>このデモについて</button></div></div><div><p class="start-heading">タイル</p><div class="tile-grid"><button class="tile" data-app="browser"><b>🌐</b>ブラウザー</button><button class="tile" data-app="mail"><b>✉</b>メール</button><button class="tile" data-app="photos"><b>▧</b>フォト</button><button class="tile" data-app="calendar"><b>▦</b>カレンダー</button><button class="tile" data-app="settings"><b>⚙</b>設定</button><button class="tile" data-app="store"><b>▣</b>ストア</button></div></div></div></div>
+<div class="notification-panel" id="notificationPanel"><strong>アクションセンター</strong><p>通知はありません。</p><div class="quick-grid"><button class="active">◉ Wi-Fi</button><button>◐ Bluetooth</button><button>☾ 集中モード</button><button>✈ 機内モード</button></div></div>
+<div class="taskbar"><button class="task-button" id="startButton" aria-label="スタート"><span class="start-glyph"><i></i><i></i><i></i><i></i></span></button><label class="search-box">⌕<input id="searchInput" placeholder="ここに入力して検索" aria-label="検索"></label><button class="task-button" title="タスクビュー">▣</button><button class="task-button task-app" data-app="browser" title="ブラウザー">🌐</button><button class="task-button task-app" data-app="explorer" title="エクスプローラー">📁</button><div class="task-spacer"></div><div class="tray"><button title="隠れているインジケーター">⌃</button><button title="ネットワーク">◖</button><button title="音量">◖))</button><button title="バッテリー">▰</button><div class="tray-clock"><div id="taskClock">14:00</div><div id="taskDate">2026/12/04</div></div><button id="actionButton" title="アクションセンター">▤</button></div></div>
+</section>
+<div id="disclaimer">非公式のブラウザ上の再現デモです。実際のWindows OSではありません。</div>
 </main>
 <script>
-(() => {
-  const stages = ["boot","lock","login","desktop"];
-  let current = 0, timer = null;
-  const $ = id => document.getElementById(id);
-  const spinner = document.querySelector(".spinner");
-  for (let i=0;i<8;i++) {
-    const dot=document.createElement("i");
-    dot.style.transform = `rotate(${i*45}deg)`;
-    dot.style.setProperty("--o", String(.18+i*.1));
-    spinner.appendChild(dot);
-  }
-  function show(index) {
-    current = Math.max(0,Math.min(stages.length-1,index));
-    stages.forEach((id,i)=>$(id).classList.toggle("active",i===current));
-    clearTimeout(timer);
-    if(current===0) timer=setTimeout(()=>show(1),5200);
-  }
-  function updateClock() {
-    const now=new Date();
-    $("clock").textContent=now.toLocaleTimeString("ja-JP",{hour:"2-digit",minute:"2-digit",hour12:false});
-    $("taskClock").textContent=$("clock").textContent;
-    $("date").textContent=now.toLocaleDateString("ja-JP",{month:"long",day:"numeric",weekday:"long"});
-  }
-  $("restart").addEventListener("click",()=>show(0));
-  $("next").addEventListener("click",()=>show(current+1));
-  $("signIn").addEventListener("click",()=>show(3));
-  $("lock").addEventListener("click",e=>{if(e.target.id==="lock"||e.target.classList.contains("lock-content"))show(2);});
-  document.addEventListener("keydown",e=>{
-    if(e.key==="Enter"||e.key===" ") {
-      if(current===1) show(2);
-      else if(current===2) show(3);
-    }
-    if(e.key==="Escape") show(0);
-  });
-  updateClock(); setInterval(updateClock,1000);
-  show(0);
+(()=>{
+const stages=["boot","lock","login","desktop"];let current=0,timer=null;const $=id=>document.getElementById(id);const spinner=document.querySelector(".spinner");
+for(let i=0;i<8;i++){const d=document.createElement("i");d.style.transform="rotate("+i*45+"deg)";d.style.setProperty("--o",String(.18+i*.1));spinner.appendChild(d)}
+function show(n){current=Math.max(0,Math.min(stages.length-1,n));stages.forEach((id,i)=>$(id).classList.toggle("active",i===current));clearTimeout(timer);if(current===0)timer=setTimeout(()=>show(1),5200)}
+function updateClock(){const n=new Date();const t=n.toLocaleTimeString("ja-JP",{hour:"2-digit",minute:"2-digit",hour12:false});$("clock").textContent=t;$("taskClock").textContent=t;$("date").textContent=n.toLocaleDateString("ja-JP",{month:"long",day:"numeric",weekday:"long"});$("taskDate").textContent=n.toLocaleDateString("ja-JP",{year:"numeric",month:"2-digit",day:"2-digit"})}
+const apps={
+explorer:{name:"エクスプローラー",body:'<h2>クイック アクセス</h2><div class="file-row">📁 デスクトップ</div><div class="file-row">📁 ドキュメント</div><div class="file-row">📁 ダウンロード</div><div class="file-row">🖼 ピクチャ</div><p>この画面は操作イメージを再現したサンプルです。</p>'},
+browser:{name:"ブラウザー",body:'<div class="browser-bar"><input value="https://example.com" aria-label="アドレス"><button class="demo-action">移動</button></div><h2>Web を検索</h2><p>これはブラウザー画面のデモです。外部サイトへの通信や実際のページ表示は行いません。</p>'},
+settings:{name:"設定",body:'<h2>Windows の設定</h2><div class="setting-row">⚙ システム　ディスプレイ、サウンド、通知</div><div class="setting-row">▣ デバイス　Bluetooth、プリンター</div><div class="setting-row">🌐 ネットワークとインターネット</div><div class="setting-row">🎨 個人用設定　背景、ロック画面、色</div><div class="setting-row">🔒 更新とセキュリティ</div>'},
+about:{name:"このデモについて",body:'<h2>Windows 10 Boot Simulator</h2><p>起動ロゴからロック画面、サインイン、デスクトップまでをブラウザー上で再現する非公式デモです。</p><p>実際のWindows OSやMicrosoftのサービスには接続していません。</p>'},
+mail:{name:"メール",body:'<h2>メール</h2><p>受信トレイは空です。</p>'},photos:{name:"フォト",body:'<h2>フォト</h2><p>表示できる写真はありません。</p>'},calendar:{name:"カレンダー",body:'<h2>カレンダー</h2><p>'+new Date().toLocaleDateString("ja-JP",{dateStyle:"full"})+'</p>'},store:{name:"ストア",body:'<h2>Microsoft Store 風デモ</h2><p>アプリの一覧表示を模したサンプル画面です。</p>'}
+};
+function closeStart(){$("startMenu").classList.remove("open");$("startButton").classList.remove("selected")}
+function openApp(key){const a=apps[key]||apps.about;$("windowName").textContent=a.name;$("windowBody").innerHTML=a.body;$("appWindow").classList.add("open");$("appWindow").style.width="min(720px,90vw)";$("appWindow").style.height="min(470px,78vh)";$("appWindow").style.left="50%";$("appWindow").style.top="48%";$("appWindow").style.transform="translate(-50%,-50%)";closeStart();$("notificationPanel").classList.remove("open")}
+$("startButton").addEventListener("click",()=>{$("startMenu").classList.toggle("open");$("startButton").classList.toggle("selected")});
+document.querySelectorAll("[data-app]").forEach(b=>b.addEventListener("click",()=>openApp(b.dataset.app)));
+$("closeWindow").addEventListener("click",()=>$("appWindow").classList.remove("open"));$("minWindow").addEventListener("click",()=>$("appWindow").classList.remove("open"));$("maxWindow").addEventListener("click",()=>{const w=$("appWindow");if(w.dataset.max==="1"){w.style.width="min(720px,90vw)";w.style.height="min(470px,78vh)";w.style.left="50%";w.style.top="48%";w.style.transform="translate(-50%,-50%)";w.dataset.max="0"}else{w.style.width="100%";w.style.height="100%";w.style.left="0";w.style.top="0";w.style.transform="none";w.dataset.max="1"}});
+$("actionButton").addEventListener("click",()=>$("notificationPanel").classList.toggle("open"));document.querySelectorAll(".quick-grid button").forEach(b=>b.addEventListener("click",()=>b.classList.toggle("active")));
+$("powerBtn").addEventListener("click",()=>{closeStart();show(0)});
+$("searchInput").addEventListener("keydown",e=>{if(e.key==="Enter"){const q=e.target.value.toLowerCase();const match=Object.keys(apps).find(k=>(apps[k].name+" "+k).toLowerCase().includes(q));openApp(match||"about")}});
+$("restart").addEventListener("click",()=>{closeStart();$("appWindow").classList.remove("open");show(0)});$("next").addEventListener("click",()=>show(current+1));$("signIn").addEventListener("click",()=>show(3));
+$("lock").addEventListener("click",e=>{if(e.target.id==="lock"||e.target.classList.contains("lock-content"))show(2)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeStart();$("notificationPanel").classList.remove("open");if($("appWindow").classList.contains("open"))$("appWindow").classList.remove("open");else show(0)}else if(e.key==="Enter"&&current===1)show(2);else if(e.key==="Enter"&&current===2)show(3);else if((e.metaKey||e.key==="Meta")&&current===3){e.preventDefault();$("startMenu").classList.toggle("open")}});
+let drag=null;$("windowTitle").addEventListener("pointerdown",e=>{if(e.target.closest("button")||$("appWindow").dataset.max==="1")return;const w=$("appWindow");const r=w.getBoundingClientRect();drag={x:e.clientX-r.left,y:e.clientY-r.top};w.style.transform="none";$("windowTitle").setPointerCapture(e.pointerId)});$("windowTitle").addEventListener("pointermove",e=>{if(!drag)return;const w=$("appWindow");w.style.left=Math.max(0,Math.min(innerWidth-w.offsetWidth,e.clientX-drag.x))+"px";w.style.top=Math.max(0,Math.min(innerHeight-48-w.offsetHeight,e.clientY-drag.y))+"px"});$("windowTitle").addEventListener("pointerup",()=>drag=null);$("windowTitle").addEventListener("pointercancel",()=>drag=null);
+updateClock();setInterval(updateClock,1000);show(0);
 })();
 </script>
-</body>
-</html>
+</body></html>
