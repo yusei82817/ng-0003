@@ -19,6 +19,7 @@ Void Browser now has a Scramjet 2.x client initialization path:
 - Registers the local `./sw.js` under the GitHub Pages project path.
 - Creates one Scramjet Frame per browser tab and synchronizes the address bar with `UrlWatcherPlugin`.
 - Allows the user to configure a Wisp WebSocket endpoint in Void Browser settings.
+- Checks whether the configured WSS endpoint accepts a WebSocket connection before saving it and starting Scramjet; this is a reachability check, not a complete Wisp protocol or browsing test.
 - Removes closed frames from the controller's frame list to avoid accumulating stale tabs.
 
 The original browser view remains available until the user configures a Wisp endpoint and presses Connect.
@@ -63,7 +64,7 @@ These paths and CDN availability still need a browser-side smoke test on the pub
 ## Important limitations and verification status
 
 - Scramjet 2.x still uses an iframe as its browsing context. It rewrites and routes requests through the configured transport; it is not a replacement browser engine.
-- No Wisp server has been deployed or configured by this repository.
+- No Wisp server has been deployed or configured by this repository; an operator-managed endpoint is still required.
 - The CDN package URLs have not yet been tested in the actual Chromebook browser.
 - Some sites may still fail because of their own authentication, anti-automation, DRM, compatibility, or security restrictions. This project does not attempt to bypass those controls.
 - Cross-origin isolation headers (COOP/COEP) are not configurable through ordinary GitHub Pages static files. Sites requiring `SharedArrayBuffer` may therefore remain incompatible.
