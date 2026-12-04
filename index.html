@@ -24,7 +24,7 @@
 .snip-status{font-size:12px;color:#ccc;min-height:17px}
 .snip-workspace{flex:1;min-height:100px;overflow:auto;background:#151515;display:flex;align-items:center;justify-content:center;padding:8px}
 .snip-stage{position:relative;display:inline-block;max-width:100%;line-height:0;user-select:none;touch-action:none}
-.snip-stage img{display:block;max-width:100%;max-height:100%;object-fit:contain}
+.snip-stage img{display:block;max-width:100%;max-height:calc(100vh - 260px);object-fit:contain}
 .snip-stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
 .snip-selection{position:absolute;border:2px solid #39a9ff;background:#39a9ff22;pointer-events:none;display:none;box-sizing:border-box}
 .snip-empty{color:#bbb;text-align:center;font-size:13px;line-height:1.8;padding:20px}
@@ -705,7 +705,7 @@ function snipSetMode(mode){
  snipMode=mode;
  $("snipSelect").classList.toggle("active",mode==="select");
  $("snipPen").classList.toggle("active",mode==="pen");
- $("snipInk").style.pointerEvents=mode==="pen"?"auto":"none";
+ $("snipInk").style.pointerEvents="auto";
  $("snipStage").style.cursor=mode==="select"?"crosshair":"default";
 }
 function snipCanvasPoint(event){
@@ -763,18 +763,18 @@ function snipPointerDown(event){
  }
  const p=snipCanvasPoint(event);snipDrag={x:p.x,y:p.y};
  const sel=$("snipSelection"),stage=$("snipStage").getBoundingClientRect(),canvas=$("snipInk");
- const x=(event.clientX-stage.left),y=(event.clientY-stage.top);
+ const x=(snipDrag.x*stage.width/canvas.width),y=(snipDrag.y*stage.height/canvas.height);
  sel.style.display="block";sel.style.left=x+"px";sel.style.top=y+"px";sel.style.width="0px";sel.style.height="0px";
  canvas.setPointerCapture(event.pointerId);
 }
 function snipPointerMove(event){
  if(!snipDrag)return;
  if(snipMode==="pen"){snipDraw(event);return}
- const stage=$("snipStage").getBoundingClientRect(),x=event.clientX-stage.left,y=event.clientY-stage.top;
- const left=Math.min(snipDrag.x,x),top=Math.min(snipDrag.y,y),width=Math.abs(x-snipDrag.x),height=Math.abs(y-snipDrag.y);
+ const stage=$("snipStage").getBoundingClientRect(),p=snipCanvasPoint(event);
+ const left=Math.min(snipDrag.x,p.x),top=Math.min(snipDrag.y,p.y),width=Math.abs(p.x-snipDrag.x),height=Math.abs(p.y-snipDrag.y);
  const scaleX=stage.width/$("snipInk").width,scaleY=stage.height/$("snipInk").height;
- const sel=$("snipSelection");sel.style.left=left+"px";sel.style.top=top+"px";sel.style.width=width+"px";sel.style.height=height+"px";
- snipSelectionRect={x:left/scaleX,y:top/scaleY,width:width/scaleX,height:height/scaleY};
+ const sel=$("snipSelection");sel.style.left=(left*scaleX)+"px";sel.style.top=(top*scaleY)+"px";sel.style.width=(width*scaleX)+"px";sel.style.height=(height*scaleY)+"px";
+ snipSelectionRect={x:left,y:top,width,height};
 }
 function snipPointerUp(){if(!snipDrag)return;snipDrag=null;if(snipMode==="pen"){const ctx=$("snipInk").getContext("2d");ctx.closePath();return}if(snipSelectionRect&&snipSelectionRect.width>8&&snipSelectionRect.height>8)snipStatus("範囲を選択しました。保存すると選択範囲だけを書き出します。");else{snipSelectionRect=null;$("snipSelection").style.display="none";snipStatus("範囲選択を解除しました。保存すると全体を保存します。")}}
 function snipUndo(){
@@ -789,7 +789,7 @@ function snipSave(){
  const w=rect?Math.min(img.naturalWidth-x,Math.ceil(rect.width)):img.naturalWidth,h=rect?Math.min(img.naturalHeight-y,Math.ceil(rect.height)):img.naturalHeight;
  if(w<1||h<1)return;
  const out=document.createElement("canvas");out.width=w;out.height=h;const ctx=out.getContext("2d");
- ctx.drawImage(img,x,y,w,h);ctx.drawImage(ink,x,y,w,h,x,y,w,h);
+ ctx.drawImage(img,x,y,w,h);ctx.drawImage(ink,x,y,w,h,0,0,w,h);
  out.toBlob(blob=>{if(!blob){snipStatus("保存できませんでした。");return}const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="Handows-Snip-"+new Date().toISOString().replace(/[:.]/g,"-")+".png";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);snipStatus("PNG画像を保存しました。");},"image/png");
 }
 function snipCleanup(){snipStopCapture();if(snipImageUrl){URL.revokeObjectURL(snipImageUrl);snipImageUrl=""}snipDrag=null;snipSelectionRect=null}
