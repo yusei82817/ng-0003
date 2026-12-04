@@ -337,7 +337,13 @@ function initBrowser(){
  $("vbReload").onclick=()=>vbShowCurrent();$("vbHome").onclick=()=>vbNavigate("https://www.google.com/");$("vbExternalTop").onclick=()=>window.open(vbTabs[vbActive].url,"_blank","noopener");
  $("vbBookmark").onclick=()=>{const t=vbTabs[vbActive],items=vbStore.read("bookmarks");if(!items.some(x=>x.url===t.url)){items.unshift({url:t.url,title:t.title});vbStore.write("bookmarks",items.slice(0,100));$("vbStatus").textContent="ブックマークに追加しました"}else $("vbStatus").textContent="登録済みのブックマークです";vbRender()};
  $("vbHistory").onclick=()=>{const d=$("vbDrawer"),items=vbStore.read("history");d.hidden=!d.hidden;if(!d.hidden)d.innerHTML='<b>閲覧履歴</b>'+(items.length?items.slice(0,20).map((x,i)=>'<div><button data-vb-hist="'+i+'">'+vbEscape(x.title||x.url)+'</button><small> '+new Date(x.time).toLocaleString("ja-JP")+'</small></div>').join(""):'<div class="vb-empty">履歴はありません</div>');d.querySelectorAll("[data-vb-hist]").forEach(b=>b.onclick=()=>{vbNavigate(items[Number(b.dataset.vbHist)].url);d.hidden=true})};
- $("vbBookmarks").onclick=()=>{const d=$("vbDrawer"),items=vbStore.read("bookmarks");d.hidden=!d.hidden;if(!d.hidden)d.innerHTML='<b>ブックマーク</b>'+(items.length?items.map((x,i)=>'<div><button data-vb-openbm="'+i+'">'+vbEscape(x.title||x.url)+'</button><button data-vb-delbm="'+i+'">削除</button></div>').join(""):'<div class="vb-empty">ブックマークはありません</div>');d.querySelectorAll("[data-vb-openbm]").forEach(b=>b.onclick=()=>{vbNavigate(items[Number(b.dataset.vbOpenbm)].url);d.hidden=true});d.querySelectorAll("[data-vb-delbm]").forEach(b=>b.onclick=()=>{items.splice(Number(b.dataset.vbDelbm),1);vbStore.write("bookmarks",items);$("vbBookmarks").click();$("vbBookmarks").click()})};
+function vbRenderBookmarkDrawer(){
+ const d=$("vbDrawer"),items=vbStore.read("bookmarks");
+ d.innerHTML='<b>ブックマーク</b>'+(items.length?items.map((x,i)=>'<div><button data-vb-openbm="'+i+'">'+vbEscape(x.title||x.url)+'</button><button data-vb-delbm="'+i+'">削除</button></div>').join(""):'<div class="vb-empty">ブックマークはありません</div>');
+ d.querySelectorAll("[data-vb-openbm]").forEach(b=>b.onclick=()=>{const item=items[Number(b.dataset.vbOpenbm)];if(item){vbNavigate(item.url);d.hidden=true}});
+ d.querySelectorAll("[data-vb-delbm]").forEach(b=>b.onclick=()=>{const index=Number(b.dataset.vbDelbm);const latest=vbStore.read("bookmarks");latest.splice(index,1);vbStore.write("bookmarks",latest);vbRender();vbRenderBookmarkDrawer()});
+}
+ $("vbBookmarks").onclick=()=>{const d=$("vbDrawer");d.hidden=!d.hidden;if(!d.hidden)vbRenderBookmarkDrawer()};
  $("vbOpenExternal").onclick=()=>window.open(vbTabs[vbActive].url,"_blank","noopener");
  frame.onload=()=>{$("vbStatus").textContent="表示中: "+vbTitle(vbTabs[vbActive]?.url||"")};
  frame.onerror=()=>{$("vbBlocked").hidden=false;$("vbStatus").textContent="ページを読み込めません"};
