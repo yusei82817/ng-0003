@@ -345,6 +345,23 @@ function vbGetWispUrl(){
  if(!url.pathname.endsWith("/wisp/"))url.pathname+="wisp/";
  return url.href;
 }
+async function vbProbeWisp(endpoint){
+ return new Promise((resolve,reject)=>{
+  let socket,settled=false;
+  const finish=(error)=>{
+   if(settled)return;settled=true;clearTimeout(timer);
+   try{if(socket&&socket.readyState<2)socket.close()}catch(_){}
+   error?reject(error):resolve();
+  };
+  const timer=setTimeout(()=>finish(new Error("Wispサーバーへの接続がタイムアウトしました")),7000);
+  try{
+   socket=new WebSocket(endpoint,["wisp"]);
+   socket.onopen=()=>finish();
+   socket.onerror=()=>finish(new Error("WSS接続に失敗しました。URL、サーバー稼働状況、証明書を確認してください"));
+   socket.onclose=()=>{if(!settled)finish(new Error("サーバーが接続を閉じました。Wisp対応エンドポイントか確認してください"))};
+  }catch(error){finish(new Error("接続先を開けません: "+error.message))}
+ });
+}
 async function vbInitScramjet(){
  if(vbScramjetController)return vbScramjetController;
  if(vbScramjetInitPromise)return vbScramjetInitPromise;
@@ -439,15 +456,24 @@ function vbRenderBookmarkDrawer(){
 }
 function vbRenderProxySettings(){
  const d=$("vbDrawer"),saved=localStorage.getItem("voidBrowser_wisp")||"";
- d.innerHTML='<b>Scramjet / Wisp 接続設定</b><p>自分で管理しているWispサーバーのWSS URLを入力してください。例: wss://your-host.example/wisp/</p><div class="vb-proxy-settings"><input id="vbWispInput" type="url" placeholder="wss://ホスト名/wisp/" value="'+vbEscape(saved)+'"><button id="vbConnectProxy">接続</button></div><small>接続先はこのブラウザーのlocalStorageに保存されます。サーバーの秘密鍵や認証情報は入力しないでください。</small>';
+ d.innerHTML='<b>Scramjet / Wisp 接続設定</b><p>自分で管理しているWispサーバーのWSS URLを入力してください。例: wss://your-host.example/wisp/</p><div class="vb-proxy-settings"><input id="vbWispInput" type="url" placeholder="wss://ホスト名/wisp/" value="'+vbEscape(saved)+'"><button id="vbConnectProxy">接続</button></div><small>接続先はこのブラウザーのlocalStorageに保存されます。サーバーの秘密鍵や認証情報は入力しないでください。</small><small>接続確認はWSSの到達性を確認するものです。Wispプロトコル全体の動作やWebページの表示までは保証しません。自分で管理するサーバー、または利用許可のある接続先を使用してください。</small>';
  $("vbConnectProxy").onclick=async()=>{
-  const value=$("vbWispInput").value.trim();
+  const value=$("vbWispInput").value.trim(),button=$("vbConnectProxy"),previous=localStorage.getItem("voidBrowser_wisp")||"";
   try{
    const parsed=new URL(value);if(parsed.protocol!=="wss:")throw new Error("HTTPSサイトでは wss:// の接続先が必要です");
+   if(parsed.username||parsed.password||parsed.search||parsed.hash)throw new Error("認証情報・クエリ・ハッシュを含めず、WSSエンドポイントだけを入力してください");
+   if(!parsed.pathname.endsWith("/"))parsed.pathname+="/";
+   if(!parsed.pathname.endsWith("/wisp/"))parsed.pathname+="wisp/";
+   button.disabled=true;button.textContent="WSS確認中…";$("vbStatus").textContent="WispサーバーのWebSocket接続を確認しています…";
+   await vbProbeWisp(parsed.href);
    localStorage.setItem("voidBrowser_wisp",parsed.href);
-   $("vbConnectProxy").disabled=true;$("vbConnectProxy").textContent="接続中…";
+   button.textContent="Scramjet起動中…";
    await vbInitScramjet();d.hidden=true;
-  }catch(error){$("vbStatus").textContent="Scramjetエラー: "+error.message;$("vbConnectProxy").disabled=false;$("vbConnectProxy").textContent="再試行"}
+  }catch(error){
+   if(previous)localStorage.setItem("voidBrowser_wisp",previous);else localStorage.removeItem("voidBrowser_wisp");
+   $("vbStatus").textContent="Scramjet / Wispエラー: "+error.message;
+   button.disabled=false;button.textContent="再試行";
+  }
  };
 }
 function initBrowser(){
