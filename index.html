@@ -14,7 +14,20 @@
 .desktop-shortcuts{position:absolute;left:12px;top:16px;display:grid;gap:16px}.desktop-shortcut{width:76px;min-height:78px;border:1px solid transparent;background:transparent;color:white;text-shadow:0 1px 3px #000;text-align:center;padding:5px 3px;font-size:11px}.desktop-shortcut:hover,.desktop-shortcut:focus{background:#ffffff25;border-color:#ffffff35}.shortcut-icon{display:block;font-size:30px;margin-bottom:4px}
 .taskbar{position:absolute;bottom:0;left:0;right:0;height:48px;background:#171717ed;display:flex;align-items:stretch;gap:0;padding:0 5px;z-index:20;backdrop-filter:blur(12px)}.task-button{height:48px;min-width:46px;border:0;background:transparent;color:#fff;display:grid;place-items:center;padding:0 10px}.task-button:hover,.task-button.selected{background:#ffffff22}.start-glyph{width:20px;height:20px;display:grid;grid-template-columns:1fr 1fr;gap:2px;transform:perspective(70px) rotateY(-8deg)}.start-glyph i{background:#fff}.search-box{align-self:center;height:36px;width:min(300px,27vw);background:#fff;color:#222;display:flex;align-items:center;gap:9px;padding:0 10px}.search-box input{border:0;outline:0;background:transparent;color:#222;width:100%;font-size:13px}.task-app{font-size:21px}.task-spacer{flex:1}.tray{display:flex;align-items:center;gap:11px;padding:0 10px;font-size:13px}.tray button{background:transparent;border:0;color:white;padding:5px}.tray button:hover{background:#ffffff22}.tray-clock{text-align:right;font-size:12px;line-height:1.35;min-width:72px}
 .start-menu{position:absolute;z-index:18;left:5px;bottom:48px;width:min(570px,calc(100vw - 10px));height:min(590px,calc(100vh - 70px));background:#202020f2;box-shadow:0 8px 35px #0008;display:none;backdrop-filter:blur(20px);border:1px solid #ffffff22}.start-menu.open{display:flex}.start-rail{width:48px;background:#171717;display:flex;flex-direction:column;align-items:center;padding:9px 0;gap:5px}.rail-btn{width:42px;height:42px;background:transparent;border:0;color:#fff;font-size:20px}.rail-btn:hover{background:#ffffff22}.start-main{flex:1;min-width:0;display:grid;grid-template-columns:minmax(150px,1fr) minmax(180px,1.15fr);gap:18px;padding:22px 18px;overflow:auto}.start-heading{font-size:13px;color:#ddd;margin:0 0 12px}.app-list{display:grid;gap:2px}.app-entry{display:flex;align-items:center;gap:10px;padding:8px 7px;border:0;background:transparent;color:#fff;text-align:left;font-size:13px}.app-entry:hover{background:#ffffff22}.app-entry span{font-size:20px;width:25px;text-align:center}.tile-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:80px;gap:5px}.tile{border:0;background:#0878c9;color:#fff;font-size:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}.tile:nth-child(3n+2){background:#1266a6}.tile:nth-child(3n){background:#4b5894}.tile:hover{filter:brightness(1.2)}.tile b{font-size:25px;font-weight:400}
-.window-layer{position:absolute;inset:0 0 48px;z-index:10;pointer-events:none}.app-window{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);width:min(720px,90vw);height:min(470px,78vh);min-height:230px;background:#f2f2f2;color:#222;box-shadow:0 10px 40px #0007;display:none;pointer-events:auto;border:1px solid #777}.app-window.open{display:flex;flex-direction:column}.window-title{height:36px;flex:none;background:#f5f5f5;display:flex;align-items:center;padding-left:12px;font-size:12px;user-select:none;cursor:move}.window-title strong{font-weight:500}.window-actions{margin-left:auto;display:flex;height:100%}.window-actions button{width:44px;border:0;background:transparent;color:#222}.window-actions button:hover{background:#ddd}.window-actions .close:hover{background:#e81123;color:#fff}.window-body{flex:1;overflow:auto;padding:22px;background:#fff}.window-body h2{font-size:22px;font-weight:400;margin:0 0 14px}.window-body p{font-size:14px;line-height:1.7}.file-row,.setting-row{padding:12px;border-bottom:1px solid #ddd;font-size:14px}.browser-bar{display:flex;gap:8px;margin-bottom:18px}.browser-bar input{flex:1;padding:8px;border:1px solid #aaa;color:#222;background:#fff}.browser-bar button,.demo-action{border:0;background:#0078d7;color:#fff;padding:8px 14px}.notification-panel{position:absolute;right:0;bottom:48px;width:min(360px,95vw);height:360px;background:#202020f2;z-index:19;padding:20px;display:none;box-shadow:0 0 30px #0008}.notification-panel.open{display:block}.quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}.quick-grid button{height:64px;background:#333;border:1px solid #555;color:#fff}.quick-grid button.active{background:#075b9a;border-color:#168bd5}.notification-panel p{font-size:13px;color:#ddd}
+.window-layer{position:absolute;inset:0 0 48px;z-index:10;pointer-events:none}.app-window{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);width:min(720px,90vw);height:min(470px,78vh);min-height:230px;background:#f2f2f2;color:#222;box-shadow:0 10px 40px #0007;display:none;pointer-events:auto;border:1px solid #777}.app-window.open{display:flex;flex-direction:column}.window-title{height:36px;flex:none;background:#f5f5f5;display:flex;align-items:center;padding-left:12px;font-size:12px;user-select:none;cursor:move}.window-title strong{font-weight:500}.window-actions{margin-left:auto;display:flex;height:100%}.window-actions button{width:44px;border:0;background:transparent;color:#222}.window-actions button:hover{background:#ddd}.window-actions .close:hover{background:#e81123;color:#fff}.window-body{flex:1;overflow:auto;padding:22px;background:#fff}.window-body h2{font-size:22px;font-weight:400;margin:0 0 14px}.window-body p{font-size:14px;line-height:1.7}.file-row,.setting-row{padding:12px;border-bottom:1px solid #ddd;font-size:14px}.browser-bar{display:flex;gap:8px;margin-bottom:18px}
+/* Camera */
+.camera-app{height:100%;min-height:0;display:flex;flex-direction:column;gap:10px;margin:-22px;padding:16px;background:#171717;color:#fff}
+.camera-preview{position:relative;flex:1;min-height:120px;background:#080808;display:grid;place-items:center;overflow:hidden}
+.camera-preview video{width:100%;height:100%;object-fit:contain;background:#080808}
+.camera-placeholder{color:#bbb;text-align:center;padding:20px;font-size:13px;line-height:1.7}
+.camera-status{font-size:12px;color:#ccc;min-height:18px}
+.camera-controls{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+.camera-controls button{border:1px solid #555;background:#303030;color:#fff;padding:9px 13px;border-radius:3px;font-size:13px}
+.camera-controls button.primary{background:#0078d7;border-color:#168bd5}
+.camera-controls button:disabled{opacity:.45;cursor:not-allowed}
+.camera-controls button.recording{background:#b3261e;border-color:#d44}
+.camera-app .camera-note{font-size:11px;color:#aaa;margin:0}
+.browser-bar input{flex:1;padding:8px;border:1px solid #aaa;color:#222;background:#fff}.browser-bar button,.demo-action{border:0;background:#0078d7;color:#fff;padding:8px 14px}.notification-panel{position:absolute;right:0;bottom:48px;width:min(360px,95vw);height:360px;background:#202020f2;z-index:19;padding:20px;display:none;box-shadow:0 0 30px #0008}.notification-panel.open{display:block}.quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}.quick-grid button{height:64px;background:#333;border:1px solid #555;color:#fff}.quick-grid button.active{background:#075b9a;border-color:#168bd5}.notification-panel p{font-size:13px;color:#ddd}
 .hint{position:absolute;bottom:24px;left:0;right:0;text-align:center;color:#ffffffb8;font-size:12px;pointer-events:none}#desktop .hint{bottom:58px;z-index:1}#controls{position:absolute;top:16px;right:16px;display:flex;gap:8px;z-index:50;opacity:.7;transition:opacity .2s}#controls:hover{opacity:1}#controls button{border:1px solid #ffffff55;background:#1118;color:#fff;padding:7px 11px;border-radius:3px;font-size:12px}#controls button:hover{background:#ffffff28}#disclaimer{position:absolute;left:12px;bottom:10px;font-size:10px;color:#ffffff70;z-index:60;pointer-events:none}
 
 /* Explorer */
@@ -112,12 +125,12 @@
 <button class="desktop-shortcut" data-app="explorer"><span class="shortcut-icon">📁</span>エクスプローラー</button>
 <button class="desktop-shortcut" data-app="browser"><span class="shortcut-icon">🌐</span>ブラウザー</button>
 <button class="desktop-shortcut" data-app="settings"><span class="shortcut-icon">⚙️</span>設定</button>
-<button class="desktop-shortcut" data-app="voitube"><span class="shortcut-icon">▶️</span>VoiTube</button>
+<button class="desktop-shortcut" data-app="voitube"><span class="shortcut-icon">▶️</span>VoiTube</button>\n<button class="desktop-shortcut" data-app="camera"><span class="shortcut-icon">📷</span>カメラ</button>
 </div>
 <div class="window-layer" id="windowLayer">
 <div class="app-window" id="appWindow"><div class="window-title" id="windowTitle"><strong id="windowName">アプリ</strong><div class="window-actions"><button id="minWindow" aria-label="最小化">－</button><button id="maxWindow" aria-label="最大化">□</button><button class="close" id="closeWindow" aria-label="閉じる">×</button></div></div><div class="window-body" id="windowBody"></div></div>
 </div>
-<div class="start-menu" id="startMenu"><div class="start-rail"><button class="rail-btn" title="メニュー">☰</button><button class="rail-btn" title="ユーザー">♟</button><button class="rail-btn" title="設定" data-app="settings">⚙</button><button class="rail-btn" title="電源" id="powerBtn">⏻</button></div><div class="start-main"><div><p class="start-heading">よく使うアプリ</p><div class="app-list"><button class="app-entry" data-app="browser"><span>🌐</span>ブラウザー</button><button class="app-entry" data-app="explorer"><span>📁</span>エクスプローラー</button><button class="app-entry" data-app="settings"><span>⚙️</span>設定</button><button class="app-entry" data-app="about"><span>ℹ️</span>このデモについて</button><button class="app-entry" data-app="calculator"><span>🧮</span>電卓</button><button class="app-entry" data-app="notepad"><span>📝</span>メモ帳</button><button class="app-entry" data-app="paint"><span>🎨</span>ペイント</button><button class="app-entry" data-app="taskmgr"><span>📊</span>タスク マネージャー</button><button class="app-entry" data-app="weather"><span>🌤️</span>天気</button><button class="app-entry" data-app="voice"><span>🎙️</span>ボイス レコーダー</button><button class="app-entry" data-app="voitube"><span>▶️</span>VoiTube</button></div></div><div><p class="start-heading">タイル</p><div class="tile-grid"><button class="tile" data-app="browser"><b>🌐</b>ブラウザー</button><button class="tile" data-app="mail"><b>✉</b>メール</button><button class="tile" data-app="photos"><b>▧</b>フォト</button><button class="tile" data-app="calendar"><b>▦</b>カレンダー</button><button class="tile" data-app="settings"><b>⚙</b>設定</button><button class="tile" data-app="store"><b>▣</b>ストア</button><button class="tile" data-app="calculator"><b>🧮</b>電卓</button><button class="tile" data-app="paint"><b>🎨</b>ペイント</button><button class="tile" data-app="weather"><b>☀</b>天気</button><button class="tile" data-app="voitube"><b>▶️</b>VoiTube</button></div></div></div></div>
+<div class="start-menu" id="startMenu"><div class="start-rail"><button class="rail-btn" title="メニュー">☰</button><button class="rail-btn" title="ユーザー">♟</button><button class="rail-btn" title="設定" data-app="settings">⚙</button><button class="rail-btn" title="電源" id="powerBtn">⏻</button></div><div class="start-main"><div><p class="start-heading">よく使うアプリ</p><div class="app-list"><button class="app-entry" data-app="browser"><span>🌐</span>ブラウザー</button><button class="app-entry" data-app="explorer"><span>📁</span>エクスプローラー</button><button class="app-entry" data-app="settings"><span>⚙️</span>設定</button><button class="app-entry" data-app="about"><span>ℹ️</span>このデモについて</button><button class="app-entry" data-app="calculator"><span>🧮</span>電卓</button><button class="app-entry" data-app="notepad"><span>📝</span>メモ帳</button><button class="app-entry" data-app="paint"><span>🎨</span>ペイント</button><button class="app-entry" data-app="taskmgr"><span>📊</span>タスク マネージャー</button><button class="app-entry" data-app="weather"><span>🌤️</span>天気</button><button class="app-entry" data-app="voice"><span>🎙️</span>ボイス レコーダー</button><button class="app-entry" data-app="camera"><span>📷</span>カメラ</button><button class="app-entry" data-app="voitube"><span>▶️</span>VoiTube</button></div></div><div><p class="start-heading">タイル</p><div class="tile-grid"><button class="tile" data-app="browser"><b>🌐</b>ブラウザー</button><button class="tile" data-app="mail"><b>✉</b>メール</button><button class="tile" data-app="photos"><b>▧</b>フォト</button><button class="tile" data-app="calendar"><b>▦</b>カレンダー</button><button class="tile" data-app="settings"><b>⚙</b>設定</button><button class="tile" data-app="store"><b>▣</b>ストア</button><button class="tile" data-app="calculator"><b>🧮</b>電卓</button><button class="tile" data-app="paint"><b>🎨</b>ペイント</button><button class="tile" data-app="weather"><b>☀</b>天気</button><button class="tile" data-app="voitube"><b>▶️</b>VoiTube</button><button class="tile" data-app="camera"><b>📷</b>カメラ</button></div></div></div></div>
 <div class="notification-panel" id="notificationPanel"><strong>アクションセンター</strong><p>通知はありません。</p><div class="quick-grid"><button class="active">◉ Wi-Fi</button><button>◐ Bluetooth</button><button>☾ 集中モード</button><button>✈ 機内モード</button></div></div>
 <div class="taskbar"><button class="task-button" id="startButton" aria-label="スタート"><span class="start-glyph"><i></i><i></i><i></i><i></i></span></button><label class="search-box">⌕<input id="searchInput" placeholder="ここに入力して検索" aria-label="検索"></label><button class="task-button" title="タスクビュー">▣</button><button class="task-button task-app" data-app="browser" title="ブラウザー">🌐</button><button class="task-button task-app" data-app="explorer" title="エクスプローラー">📁</button><div class="task-spacer"></div><div class="tray"><button title="隠れているインジケーター">⌃</button><button title="ネットワーク">◖</button><button title="音量">◖))</button><button title="バッテリー">▰</button><div class="tray-clock"><div id="taskClock">14:00</div><div id="taskDate">2026/12/04</div></div><button id="actionButton" title="アクションセンター">▤</button></div></div>
 </section>
@@ -159,7 +172,7 @@ browser:{name:"Void Browser",body:`<div class="vb-shell">
 settings:{name:"設定",body:'<h2>Windows の設定</h2><div class="setting-row">⚙ システム　ディスプレイ、サウンド、通知</div><div class="setting-row">▣ デバイス　Bluetooth、プリンター</div><div class="setting-row">🌐 ネットワークとインターネット</div><div class="setting-row">🎨 個人用設定　背景、ロック画面、色</div><div class="setting-row">🔒 更新とセキュリティ</div>'},
 about:{name:"このデモについて",body:'<h2>Windows 10 Boot Simulator</h2><p>起動ロゴからロック画面、サインイン、デスクトップまでをブラウザー上で再現する非公式デモです。</p><p>実際のWindows OSやMicrosoftのサービスには接続していません。</p>'},
 mail:{name:"メール",body:'<h2>メール</h2><p>受信トレイは空です。</p>'},photos:{name:"フォト",body:'<h2>フォト</h2><p>表示できる写真はありません。</p>'},calendar:{name:"カレンダー",body:'<h2>カレンダー</h2><p>'+new Date().toLocaleDateString("ja-JP",{dateStyle:"full"})+'</p>'},store:{name:"ストア",body:'<h2>Microsoft Store 風デモ</h2><p>アプリの一覧表示を模したサンプル画面です。</p>'},
-voitube:{name:"VoiTube",body:'<div class="voitube-app"><aside class="voi-sidebar"><div class="voi-brand">▶ <b>VoiTube</b></div><button class="active" data-voi-nav="home">⌂　ホーム</button><button data-voi-nav="library">▣　ライブラリ</button><div class="voi-side-label">マイチャンネル</div><p>このデバイスの動画</p></aside><section class="voi-main"><div class="voi-topbar"><input id="voiSearch" placeholder="動画を検索"><span>ローカル動画サービス</span></div><div id="voiContent"></div></section></div>'},
+camera:{name:"カメラ",body:'<div class="camera-app"><div class="camera-preview"><video id="cameraPreview" autoplay playsinline muted hidden></video><div class="camera-placeholder" id="cameraPlaceholder">📷<br>カメラを起動すると、ここに映像が表示されます。</div></div><div class="camera-status" id="cameraStatus">カメラは停止中です。</div><div class="camera-controls"><button class="primary" id="cameraStart">カメラを開始</button><button id="cameraCapture" disabled>📸 写真を撮影</button><button id="cameraRecord" disabled>● 録画開始</button><button id="cameraSwitch" disabled>↻ カメラ切替</button><button id="cameraStop" disabled>停止</button></div><p class="camera-note">撮影・録画したファイルは、この端末にダウンロードされます。カメラへのアクセスはブラウザーの許可が必要です。</p></div>'},voitube:{name:"VoiTube",body:'<div class="voitube-app"><aside class="voi-sidebar"><div class="voi-brand">▶ <b>VoiTube</b></div><button class="active" data-voi-nav="home">⌂　ホーム</button><button data-voi-nav="library">▣　ライブラリ</button><div class="voi-side-label">マイチャンネル</div><p>このデバイスの動画</p></aside><section class="voi-main"><div class="voi-topbar"><input id="voiSearch" placeholder="動画を検索"><span>ローカル動画サービス</span></div><div id="voiContent"></div></section></div>'},
 calculator:{name:"電卓",body:'<div class="calc-app"><div class="calc-display" id="calcDisplay">0</div><div class="calc-grid">'+["％","CE","C","⌫","1/x","x²","√","÷","7","8","9","×","4","5","6","−","1","2","3","+","±","0",".","＝"].map(v=>'<button data-calc="'+v+'" class="'+(v==="＝"?"equals":"")+'">'+v+'</button>').join("")+'</div></div>'},
 notepad:{name:"メモ帳",body:'<div class="notepad-app"><div class="notepad-menu">ファイル　編集　書式　表示　ヘルプ</div><textarea id="notepadText" spellcheck="false" placeholder="ここに入力してください..."></textarea><div class="notepad-status">Windows 10 メモ帳風デモ</div></div>'},
 paint:{name:"ペイント",body:'<div class="paint-app"><div class="paint-tools"><label>色 <input id="paintColor" type="color" value="#000000"></label><label>太さ <input id="paintSize" type="range" min="1" max="30" value="4"></label><button id="paintClear">消去</button></div><canvas id="paintCanvas" width="900" height="500"></canvas></div>'},
@@ -581,6 +594,84 @@ async function initVoice(){
  $("voiceToggle").onclick=()=>{if(activeVoiceRecorder&&activeVoiceRecorder.state!=="inactive")voiceStop();else voiceStart()};
  $("voicePause").onclick=()=>{if(!activeVoiceRecorder)return;if(activeVoiceRecorder.state==="recording"){activeVoiceRecorder.pause();voicePaused=true;voiceElapsed=Date.now()-voiceStartedAt;$("voicePause").textContent="▶ 再開";$("voiceState").textContent="録音を一時停止中";$("voiceStatus").textContent="一時停止"}else if(activeVoiceRecorder.state==="paused"){activeVoiceRecorder.resume();voiceStartedAt=Date.now()-voiceElapsed;voicePaused=false;$("voicePause").textContent="Ⅱ 一時停止";$("voiceState").textContent="録音中です。";$("voiceStatus").textContent="録音中"}};
 }
+
+let cameraStream=null,cameraRecorder=null,cameraChunks=[],cameraFacing="user",cameraRecording=false;
+function cameraSetStatus(message){const el=$("cameraStatus");if(el)el.textContent=message}
+function cameraStopTracks(){
+ if(cameraStream){cameraStream.getTracks().forEach(track=>track.stop());cameraStream=null}
+ const video=$("cameraPreview");if(video)video.srcObject=null;
+}
+function cameraDownload(blob,name){
+ const url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+async function cameraStart(){
+ const start=$("cameraStart"),capture=$("cameraCapture"),record=$("cameraRecord"),switcher=$("cameraSwitch"),stop=$("cameraStop"),video=$("cameraPreview"),placeholder=$("cameraPlaceholder");
+ if(!navigator.mediaDevices?.getUserMedia){cameraSetStatus("この環境ではカメラAPIを利用できません。HTTPS接続か確認してください。");return}
+ start.disabled=true;cameraSetStatus("カメラへの接続を待っています...");
+ try{
+  cameraStopTracks();
+  cameraStream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:cameraFacing,width:{ideal:1280},height:{ideal:720}}});
+  video.srcObject=cameraStream;video.hidden=false;placeholder.hidden=true;
+  await video.play();
+  capture.disabled=false;record.disabled=typeof MediaRecorder==="undefined";switcher.disabled=false;stop.disabled=false;
+  cameraSetStatus("カメラ動作中 · "+(video.videoWidth||"")+"×"+(video.videoHeight||""));
+ }catch(error){
+  cameraStopTracks();video.hidden=true;placeholder.hidden=false;
+  const messages={NotAllowedError:"カメラの使用が拒否されました。アドレスバー付近のサイト設定で許可してください。",NotFoundError:"利用できるカメラが見つかりません。",NotReadableError:"カメラをほかのアプリが使用している可能性があります。"};
+  cameraSetStatus(messages[error.name]||("カメラを起動できませんでした: "+error.message));
+ }finally{if($("cameraStart"))$("cameraStart").disabled=false}
+}
+function cameraCapture(){
+ const video=$("cameraPreview");if(!cameraStream||!video.videoWidth)return;
+ const canvas=document.createElement("canvas");canvas.width=video.videoWidth;canvas.height=video.videoHeight;
+ canvas.getContext("2d").drawImage(video,0,0,canvas.width,canvas.height);
+ canvas.toBlob(blob=>{if(blob){cameraDownload(blob,"Handows-Camera-"+new Date().toISOString().replace(/[:.]/g,"-")+".jpg");cameraSetStatus("写真を保存しました。")}},"image/jpeg",.92);
+}
+function cameraRecordToggle(){
+ const button=$("cameraRecord");
+ if(cameraRecorder&&cameraRecorder.state==="recording"){cameraRecorder.stop();return}
+ if(!cameraStream||typeof MediaRecorder==="undefined")return;
+ cameraChunks=[];let options={};
+ if(MediaRecorder.isTypeSupported("video/webm;codecs=vp9"))options.mimeType="video/webm;codecs=vp9";
+ else if(MediaRecorder.isTypeSupported("video/webm"))options.mimeType="video/webm";
+ try{
+  cameraRecorder=new MediaRecorder(cameraStream,options);
+  cameraRecorder.ondataavailable=e=>{if(e.data&&e.data.size)cameraChunks.push(e.data)};
+  cameraRecorder.onstop=()=>{
+   const blob=new Blob(cameraChunks,{type:cameraRecorder.mimeType||"video/webm"});
+   if(blob.size)cameraDownload(blob,"Handows-Camera-"+new Date().toISOString().replace(/[:.]/g,"-")+".webm");
+   cameraChunks=[];cameraRecording=false;
+   if($("cameraRecord")){$("cameraRecord").textContent="● 録画開始";$("cameraRecord").classList.remove("recording");$("cameraRecord").disabled=!cameraStream}
+   cameraSetStatus("録画を保存しました。");
+  };
+  cameraRecorder.start(250);cameraRecording=true;button.textContent="■ 録画停止";button.classList.add("recording");cameraSetStatus("録画中です...");
+ }catch(error){cameraSetStatus("録画を開始できませんでした: "+error.message)}
+}
+async function cameraSwitch(){
+ cameraFacing=cameraFacing==="user"?"environment":"user";
+ await cameraStart();
+}
+function cameraStop(){
+ if(cameraRecorder&&cameraRecorder.state!=="inactive")cameraRecorder.stop();
+ cameraStopTracks();cameraRecording=false;
+ const video=$("cameraPreview"),placeholder=$("cameraPlaceholder");
+ if(video){video.hidden=true;video.srcObject=null}
+ if(placeholder)placeholder.hidden=false;
+ ["cameraCapture","cameraRecord","cameraSwitch","cameraStop"].forEach(id=>{if($(id))$(id).disabled=true});
+ if($("cameraRecord")){$("cameraRecord").textContent="● 録画開始";$("cameraRecord").classList.remove("recording")}
+ if($("cameraStart"))$("cameraStart").disabled=false;
+ if($("cameraStatus"))cameraSetStatus("カメラは停止中です。");
+}
+async function initCamera(){
+ cameraStop();
+ $("cameraStart").onclick=cameraStart;
+ $("cameraCapture").onclick=cameraCapture;
+ $("cameraRecord").onclick=cameraRecordToggle;
+ $("cameraSwitch").onclick=cameraSwitch;
+ $("cameraStop").onclick=cameraStop;
+}
 async function initWeather(){
  const msg=$("weatherMessage"),button=$("weatherLocate"),result=$("weatherResult"),place=$("weatherPlace");
  const describe=code=>{const m={0:["快晴","☀️"],1:["おおむね晴れ","🌤️"],2:["一部曇り","⛅"],3:["曇り","☁️"],45:["霧","🌫️"],48:["着氷性の霧","🌫️"],51:["弱い霧雨","🌦️"],53:["霧雨","🌦️"],55:["強い霧雨","🌧️"],56:["弱い凍結性の霧雨","🌧️"],57:["凍結性の霧雨","🌧️"],61:["弱い雨","🌧️"],63:["雨","🌧️"],65:["強い雨","🌧️"],66:["弱い凍雨","🌧️"],67:["強い凍雨","🌧️"],71:["弱い雪","🌨️"],73:["雪","🌨️"],75:["強い雪","❄️"],77:["霧雪","🌨️"],80:["にわか雨","🌦️"],81:["強いにわか雨","🌧️"],82:["激しいにわか雨","⛈️"],85:["にわか雪","🌨️"],86:["強いにわか雪","❄️"],95:["雷雨","⛈️"],96:["ひょうを伴う雷雨","⛈️"],99:["強いひょうを伴う雷雨","⛈️"]};return m[code]||["天気情報","🌡️"]};
@@ -607,16 +698,16 @@ async function initWeather(){
 
 
 function closeStart(){$("startMenu").classList.remove("open");$("startButton").classList.remove("selected")}
-function openApp(key){const a=apps[key]||apps.about;$("windowName").textContent=a.name;$("windowBody").innerHTML=a.body;if(key==="explorer")initExplorer();if(key==="calculator")initCalculator();if(key==="paint")initPaint();if(key==="voice")initVoice();if(key==="weather")initWeather();if(key==="browser")initBrowser();if(key==="voitube")initVoiTube();$("appWindow").classList.add("open");$("appWindow").style.width="min(720px,90vw)";$("appWindow").style.height="min(470px,78vh)";$("appWindow").style.left="50%";$("appWindow").style.top="48%";$("appWindow").style.transform="translate(-50%,-50%)";closeStart();$("notificationPanel").classList.remove("open")}
+function openApp(key){if(key!=="camera")cameraStop();const a=apps[key]||apps.about;$("windowName").textContent=a.name;$("windowBody").innerHTML=a.body;if(key==="explorer")initExplorer();if(key==="calculator")initCalculator();if(key==="paint")initPaint();if(key==="voice")initVoice();if(key==="camera")initCamera();if(key==="weather")initWeather();if(key==="browser")initBrowser();if(key==="voitube")initVoiTube();$("appWindow").classList.add("open");$("appWindow").style.width="min(720px,90vw)";$("appWindow").style.height="min(470px,78vh)";$("appWindow").style.left="50%";$("appWindow").style.top="48%";$("appWindow").style.transform="translate(-50%,-50%)";closeStart();$("notificationPanel").classList.remove("open")}
 $("startButton").addEventListener("click",()=>{$("startMenu").classList.toggle("open");$("startButton").classList.toggle("selected")});
 document.querySelectorAll("[data-app]").forEach(b=>b.addEventListener("click",()=>openApp(b.dataset.app)));
-$("closeWindow").addEventListener("click",()=>{voiceStop();$("appWindow").classList.remove("open")});$("minWindow").addEventListener("click",()=>$("appWindow").classList.remove("open"));$("maxWindow").addEventListener("click",()=>{const w=$("appWindow");if(w.dataset.max==="1"){w.style.width="min(720px,90vw)";w.style.height="min(470px,78vh)";w.style.left="50%";w.style.top="48%";w.style.transform="translate(-50%,-50%)";w.dataset.max="0"}else{w.style.width="100%";w.style.height="100%";w.style.left="0";w.style.top="0";w.style.transform="none";w.dataset.max="1"}});
+$("closeWindow").addEventListener("click",()=>{voiceStop();cameraStop();$("appWindow").classList.remove("open")});$("minWindow").addEventListener("click",()=>{cameraStop();$("appWindow").classList.remove("open")});$("maxWindow").addEventListener("click",()=>{const w=$("appWindow");if(w.dataset.max==="1"){w.style.width="min(720px,90vw)";w.style.height="min(470px,78vh)";w.style.left="50%";w.style.top="48%";w.style.transform="translate(-50%,-50%)";w.dataset.max="0"}else{w.style.width="100%";w.style.height="100%";w.style.left="0";w.style.top="0";w.style.transform="none";w.dataset.max="1"}});
 $("actionButton").addEventListener("click",()=>$("notificationPanel").classList.toggle("open"));document.querySelectorAll(".quick-grid button").forEach(b=>b.addEventListener("click",()=>b.classList.toggle("active")));
 $("powerBtn").addEventListener("click",()=>{closeStart();show(0)});
 $("searchInput").addEventListener("keydown",e=>{if(e.key==="Enter"){const q=e.target.value.toLowerCase();const match=Object.keys(apps).find(k=>(apps[k].name+" "+k).toLowerCase().includes(q));openApp(match||"about")}});
-$("restart").addEventListener("click",()=>{closeStart();$("appWindow").classList.remove("open");show(0)});$("next").addEventListener("click",()=>{if(current===2)enterDesktop();else show(current+1)});$("signIn").addEventListener("click",enterDesktop);
+$("restart").addEventListener("click",()=>{closeStart();cameraStop();$("appWindow").classList.remove("open");show(0)});$("next").addEventListener("click",()=>{if(current===2)enterDesktop();else show(current+1)});$("signIn").addEventListener("click",enterDesktop);
 $("lock").addEventListener("click",e=>{if(e.target.id==="lock"||e.target.classList.contains("lock-content"))show(2)});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeStart();$("notificationPanel").classList.remove("open");if($("appWindow").classList.contains("open"))$("appWindow").classList.remove("open");else show(0)}else if(e.key==="Enter"&&current===1)show(2);else if(e.key==="Enter"&&current===2)enterDesktop();else if((e.metaKey||e.key==="Meta")&&current===3){e.preventDefault();$("startMenu").classList.toggle("open")}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeStart();$("notificationPanel").classList.remove("open");if($("appWindow").classList.contains("open")){cameraStop();$("appWindow").classList.remove("open");}else show(0)}else if(e.key==="Enter"&&current===1)show(2);else if(e.key==="Enter"&&current===2)enterDesktop();else if((e.metaKey||e.key==="Meta")&&current===3){e.preventDefault();$("startMenu").classList.toggle("open")}});
 let drag=null;$("windowTitle").addEventListener("pointerdown",e=>{if(e.target.closest("button")||$("appWindow").dataset.max==="1")return;const w=$("appWindow");const r=w.getBoundingClientRect();drag={x:e.clientX-r.left,y:e.clientY-r.top};w.style.transform="none";$("windowTitle").setPointerCapture(e.pointerId)});$("windowTitle").addEventListener("pointermove",e=>{if(!drag)return;const w=$("appWindow");w.style.left=Math.max(0,Math.min(innerWidth-w.offsetWidth,e.clientX-drag.x))+"px";w.style.top=Math.max(0,Math.min(innerHeight-48-w.offsetHeight,e.clientY-drag.y))+"px"});$("windowTitle").addEventListener("pointerup",()=>drag=null);$("windowTitle").addEventListener("pointercancel",()=>drag=null);
 updateClock();setInterval(updateClock,1000);show(0);
 })();
