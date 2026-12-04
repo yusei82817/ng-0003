@@ -127,7 +127,38 @@
 (()=>{
 const stages=["boot","lock","login","desktop"];let current=0,timer=null;const $=id=>document.getElementById(id);const spinner=document.querySelector(".spinner");
 for(let i=0;i<8;i++){const d=document.createElement("i");d.style.transform="rotate("+i*45+"deg)";d.style.setProperty("--o",String(.18+i*.1));spinner.appendChild(d)}
-function show(n){current=Math.max(0,Math.min(stages.length-1,n));stages.forEach((id,i)=>$(id).classList.toggle("active",i===current));clearTimeout(timer);if(current===0)timer=setTimeout(()=>show(1),5200)}
+let startupAudioContext=null,startupPlayed=false;
+function show(n){current=Math.max(0,Math.min(stages.length-1,n));stages.forEach((id,i)=>$(id).classList.toggle("active",i===current));clearTimeout(timer);if(current===0)startupPlayed=false;if(current===0)timer=setTimeout(()=>show(1),5200)}
+function playStartupSound(){
+ if(startupPlayed)return;
+ startupPlayed=true;
+ const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+ if(!AudioContextClass)return;
+ try{
+  if(!startupAudioContext)startupAudioContext=new AudioContextClass();
+  const ctx=startupAudioContext;
+  const play=()=>{
+   const start=ctx.currentTime;
+   const master=ctx.createGain();
+   master.gain.setValueAtTime(0.0001,start);
+   master.gain.exponentialRampToValueAtTime(0.14,start+0.12);
+   master.gain.exponentialRampToValueAtTime(0.0001,start+2.35);
+   master.connect(ctx.destination);
+   const notes=[{f:523.25,t:0,d:.72},{f:659.25,t:.2,d:.82},{f:783.99,t:.43,d:.95},{f:1046.5,t:.72,d:1.45}];
+   notes.forEach(note=>{
+    const osc=ctx.createOscillator(),gain=ctx.createGain();
+    osc.type="sine";osc.frequency.setValueAtTime(note.f,start+note.t);
+    gain.gain.setValueAtTime(0.0001,start+note.t);
+    gain.gain.linearRampToValueAtTime(.42,start+note.t+.07);
+    gain.gain.exponentialRampToValueAtTime(.0001,start+note.t+note.d);
+    osc.connect(gain);gain.connect(master);
+    osc.start(start+note.t);osc.stop(start+note.t+note.d+.03);
+   });
+  };
+  if(ctx.state==="suspended")ctx.resume().then(play).catch(()=>{});else play();
+ }catch(error){console.warn("起動音を再生できませんでした",error)}
+}
+function enterDesktop(){show(3);playStartupSound()}
 function updateClock(){const n=new Date();const t=n.toLocaleTimeString("ja-JP",{hour:"2-digit",minute:"2-digit",hour12:false});$("clock").textContent=t;$("taskClock").textContent=t;$("date").textContent=n.toLocaleDateString("ja-JP",{month:"long",day:"numeric",weekday:"long"});$("taskDate").textContent=n.toLocaleDateString("ja-JP",{year:"numeric",month:"2-digit",day:"2-digit"})}
 const apps={
 explorer:{name:"エクスプローラー",body:'<h2>クイック アクセス</h2><div class="file-row">📁 デスクトップ</div><div class="file-row">📁 ドキュメント</div><div class="file-row">📁 ダウンロード</div><div class="file-row">🖼 ピクチャ</div><p>この画面は操作イメージを再現したサンプルです。</p>'},
@@ -597,9 +628,9 @@ $("closeWindow").addEventListener("click",()=>{voiceStop();$("appWindow").classL
 $("actionButton").addEventListener("click",()=>$("notificationPanel").classList.toggle("open"));document.querySelectorAll(".quick-grid button").forEach(b=>b.addEventListener("click",()=>b.classList.toggle("active")));
 $("powerBtn").addEventListener("click",()=>{closeStart();show(0)});
 $("searchInput").addEventListener("keydown",e=>{if(e.key==="Enter"){const q=e.target.value.toLowerCase();const match=Object.keys(apps).find(k=>(apps[k].name+" "+k).toLowerCase().includes(q));openApp(match||"about")}});
-$("restart").addEventListener("click",()=>{closeStart();$("appWindow").classList.remove("open");show(0)});$("next").addEventListener("click",()=>show(current+1));$("signIn").addEventListener("click",()=>show(3));
+$("restart").addEventListener("click",()=>{closeStart();$("appWindow").classList.remove("open");show(0)});$("next").addEventListener("click",()=>{if(current===2)enterDesktop();else show(current+1)});$("signIn").addEventListener("click",enterDesktop);
 $("lock").addEventListener("click",e=>{if(e.target.id==="lock"||e.target.classList.contains("lock-content"))show(2)});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeStart();$("notificationPanel").classList.remove("open");if($("appWindow").classList.contains("open"))$("appWindow").classList.remove("open");else show(0)}else if(e.key==="Enter"&&current===1)show(2);else if(e.key==="Enter"&&current===2)show(3);else if((e.metaKey||e.key==="Meta")&&current===3){e.preventDefault();$("startMenu").classList.toggle("open")}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeStart();$("notificationPanel").classList.remove("open");if($("appWindow").classList.contains("open"))$("appWindow").classList.remove("open");else show(0)}else if(e.key==="Enter"&&current===1)show(2);else if(e.key==="Enter"&&current===2)enterDesktop();else if((e.metaKey||e.key==="Meta")&&current===3){e.preventDefault();$("startMenu").classList.toggle("open")}});
 let drag=null;$("windowTitle").addEventListener("pointerdown",e=>{if(e.target.closest("button")||$("appWindow").dataset.max==="1")return;const w=$("appWindow");const r=w.getBoundingClientRect();drag={x:e.clientX-r.left,y:e.clientY-r.top};w.style.transform="none";$("windowTitle").setPointerCapture(e.pointerId)});$("windowTitle").addEventListener("pointermove",e=>{if(!drag)return;const w=$("appWindow");w.style.left=Math.max(0,Math.min(innerWidth-w.offsetWidth,e.clientX-drag.x))+"px";w.style.top=Math.max(0,Math.min(innerHeight-48-w.offsetHeight,e.clientY-drag.y))+"px"});$("windowTitle").addEventListener("pointerup",()=>drag=null);$("windowTitle").addEventListener("pointercancel",()=>drag=null);
 updateClock();setInterval(updateClock,1000);show(0);
 })();
