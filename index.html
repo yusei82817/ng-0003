@@ -51,6 +51,10 @@
 
 
 
+
+/* Explorer audio playback */
+.ex-audio-overlay{position:absolute;inset:0;z-index:50;background:#0008;display:grid;place-items:center;padding:18px}.ex-audio-dialog{position:relative;width:min(420px,100%);background:#fff;color:#222;padding:28px 22px 22px;text-align:center;box-shadow:0 8px 30px #0004;border-radius:3px}.ex-audio-dialog h3{font-size:16px;overflow-wrap:anywhere;margin:8px 0}.ex-audio-dialog p{font-size:12px;color:#667;margin:4px 0 18px}.ex-audio-dialog audio{width:100%;margin:4px 0 15px}.ex-audio-dialog button{border:1px solid #bbb;background:#f5f5f5;color:#222;padding:7px 14px;cursor:pointer}.ex-audio-dialog .ex-audio-close{position:absolute;right:8px;top:7px;border:0;background:transparent;font-size:22px;padding:0 8px}.ex-audio-icon{font-size:42px}
+
 /* Weather and Voice Recorder */
 .weather-app{height:100%;overflow:auto;margin:-22px;padding:24px 28px;background:#f2f6fa;color:#182b3b}
 .weather-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.weather-eyebrow,.voice-eyebrow{font-size:10px;letter-spacing:2px;color:#65829a;font-weight:700}.weather-head h2,.voice-header h2{font-size:25px;margin:3px 0 5px}.weather-refresh{border:1px solid #b8cbd9;background:#fff;color:#1e5f91;border-radius:4px;padding:9px 12px;cursor:pointer}.weather-refresh:hover{background:#e6f2fa}.weather-message{margin:20px 0;padding:12px 14px;background:#fff;border-left:3px solid #4b9bd0;color:#466174}.weather-message.error{border-left-color:#c65b5b;color:#873b3b}.weather-main{display:flex;align-items:center;gap:20px;padding:20px 0 16px}.weather-icon{font-size:68px}.weather-temperature{font-size:62px;font-weight:300;line-height:1}.weather-description{font-size:16px;margin-top:7px}.weather-feels{color:#62798a;font-size:13px;margin-top:5px}.weather-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.weather-stat{background:#fff;border:1px solid #e0e8ee;border-radius:6px;padding:12px}.weather-stat small{display:block;color:#73889a;font-size:11px}.weather-stat strong{display:block;font-size:19px;margin-top:5px}.weather-section{margin-top:22px}.weather-section h3{font-size:14px;margin:0 0 10px}.weather-hours{display:flex;gap:8px;overflow:auto;padding-bottom:6px}.weather-hour{min-width:70px;background:#fff;border:1px solid #e0e8ee;border-radius:6px;padding:10px 7px;text-align:center}.weather-hour small{display:block;color:#6b8294}.weather-hour b{display:block;margin-top:5px}.weather-days{display:grid;gap:5px}.weather-day{display:grid;grid-template-columns:1fr 35px 70px;align-items:center;background:#fff;padding:9px 12px;border-radius:5px}.weather-credit{margin-top:18px;font-size:10px;color:#788d9e}
@@ -110,6 +114,25 @@ voice:{name:"ボイス レコーダー",body:'<div class="voice-app"><header cla
 
 };
 
+
+const RECORD_DB="Win10DemoMedia",RECORD_STORE="recordings";
+function recordDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(RECORD_DB,1);req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains(RECORD_STORE))db.createObjectStore(RECORD_STORE,{keyPath:"id",autoIncrement:true})};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
+async function recordDBAdd(record){const db=await recordDB();return new Promise((resolve,reject)=>{const tx=db.transaction(RECORD_STORE,"readwrite"),req=tx.objectStore(RECORD_STORE).add(record);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);tx.oncomplete=()=>db.close()})}
+async function recordDBAll(){const db=await recordDB();return new Promise((resolve,reject)=>{const tx=db.transaction(RECORD_STORE,"readonly"),req=tx.objectStore(RECORD_STORE).getAll();req.onsuccess=()=>resolve(req.result||[]);req.onerror=()=>reject(req.error);tx.oncomplete=()=>db.close()})}
+async function recordDBDelete(id){const db=await recordDB();return new Promise((resolve,reject)=>{const tx=db.transaction(RECORD_STORE,"readwrite");tx.objectStore(RECORD_STORE).delete(Number(id));tx.oncomplete=()=>{db.close();resolve()};tx.onerror=()=>reject(tx.error)})}
+let explorerRecordings=[];
+async function refreshExplorerRecordings(){try{explorerRecordings=await recordDBAll()}catch(e){console.warn("録音データを読み込めません",e);explorerRecordings=[]}}
+function exPlayRecording(id){
+ const item=explorerRecordings.find(x=>String(x.id)===String(id));if(!item)return;
+ let url=URL.createObjectURL(item.blob);
+ const old=$("exAudioOverlay");if(old)old.remove();
+ const overlay=document.createElement("div");overlay.id="exAudioOverlay";overlay.className="ex-audio-overlay";
+ overlay.innerHTML='<div class="ex-audio-dialog"><button class="ex-audio-close" id="exAudioClose">×</button><div class="ex-audio-icon">🎙️</div><h3>'+item.name.replace(/[&<>"]/g,"")+'</h3><p>サウンド レコーディング</p><audio controls autoplay src="'+url+'"></audio><div><button id="exAudioDownload">ダウンロード</button></div></div>';
+ $("windowBody").appendChild(overlay);
+ $("exAudioClose").onclick=()=>{URL.revokeObjectURL(url);overlay.remove()};
+ $("exAudioDownload").onclick=()=>{const a=document.createElement("a");a.href=url;a.download=item.name;a.click()};
+}
+
 const explorerData={
  "クイック アクセス":[
   {name:"デスクトップ",type:"folder",icon:"🖥️",path:"デスクトップ"},
@@ -140,6 +163,7 @@ const explorerData={
   {name:"メモ.txt",type:"file",icon:"📃",size:"1 KB"}
  ],
  "ドキュメント":[
+  {name:"サウンド レコーディング",type:"folder",icon:"🎙️",path:"ドキュメント/サウンド レコーディング"},
   {name:"新しいフォルダー",type:"folder",icon:"📁",path:"ドキュメント/新しいフォルダー"},
   {name:"企画書.docx",type:"file",icon:"📘",size:"36 KB"},
   {name:"メモ.txt",type:"file",icon:"📃",size:"2 KB"}
@@ -150,6 +174,7 @@ const explorerData={
  ],
  "ミュージック":[{name:"サンプル音楽.mp3",type:"file",icon:"🎵",size:"5.1 MB"}],
  "ビデオ":[{name:"サンプル動画.mp4",type:"file",icon:"🎞️",size:"24.8 MB"}],
+ "ドキュメント/サウンド レコーディング":[],
  "この PC/3D オブジェクト":[],
  "この PC/デスクトップ":[],
  "この PC/ドキュメント":[],
@@ -180,20 +205,20 @@ function initExplorer(){
  $("exNew").onclick=()=>{const name="新しいフォルダー";const a=explorerData[explorerPath]||(explorerData[explorerPath]=[]);let n=name,i=2;while(a.some(x=>x.name===n))n=name+" ("+(i++)+")";a.unshift({name:n,type:"folder",icon:"📁",path:explorerPath+"/"+n});exRender()};
  $("exProps").onclick=()=>{const item=(explorerData[explorerPath]||[]).find(x=>x.name===explorerSelected);alert(item?("名前: "+item.name+"\n種類: "+(item.type==="folder"?"ファイル フォルダー":"ファイル")+"\n場所: "+explorerPath+(item.size?"\nサイズ: "+item.size:"")):"項目を選択してください。")};
  $("exSearch").addEventListener("input",exRender);
- exRender();
+ exRender();refreshExplorerRecordings().then(exRender);
 }
 function exNavigate(path,history=true){if(history&&path!==explorerPath){explorerBack.push(explorerPath);explorerForward=[]}explorerPath=path;explorerSelected=null;exRender()}
 function exHistory(dir){const from=dir<0?explorerBack:explorerForward,to=dir<0?explorerForward:explorerBack;if(!from.length)return;to.push(explorerPath);explorerPath=from.pop();explorerSelected=null;exRender()}
 function exUp(){if(explorerPath==="クイック アクセス")return;if(explorerPath.startsWith("C:/")){const p=explorerPath.split("/");p.pop();exNavigate(p.length===1?"ローカル ディスク (C:)":p.join("/"));return}if(explorerPath.includes("/"))exNavigate(explorerPath.split("/").slice(0,-1).join("/"));else exNavigate("この PC")}
 function exRender(){
- const all=explorerData[explorerPath]||[],q=($("exSearch")?.value||"").toLowerCase(),items=all.filter(x=>x.name.toLowerCase().includes(q));
+ const all=[...(explorerData[explorerPath]||[])];if(explorerPath==="ドキュメント/サウンド レコーディング"){explorerRecordings.forEach(r=>all.push({name:r.name,type:"audio",icon:"🎵",size:(r.blob.size/1024).toFixed(1)+" KB",recordingId:r.id}))}const q=($("exSearch")?.value||"").toLowerCase(),items=all.filter(x=>x.name.toLowerCase().includes(q));
  $("exAddress").innerHTML=explorerPath.split("/").map((p,i,a)=>'<span data-crumb="'+a.slice(0,i+1).join("/")+'">'+(i?"› ":"")+p+'</span>').join("");
  $("exAddress").querySelectorAll("[data-crumb]").forEach(b=>b.onclick=()=>exNavigate(b.dataset.crumb));
  $("exHeading").textContent=explorerPath;
  $("exSearch").placeholder="検索: "+explorerPath;
  $("exItems").classList.toggle("details",explorerView==="details");
  $("exItems").innerHTML=items.length?items.map(x=>'<button class="explorer-item '+(explorerSelected===x.name?'selected':'')+'" data-exitem="'+x.name.replace(/&/g,"&amp;").replace(/"/g,"&quot;")+'"><span class="file-icon">'+x.icon+'</span><span class="file-name">'+x.name+'</span><span class="file-type">'+(x.type==="folder"?"ファイル フォルダー":x.type==="drive"?"ドライブ":"ファイル")+'</span><span class="file-size">'+(x.size||"")+'</span></button>').join(""):'<div class="explorer-empty">このフォルダーは空です。</div>';
- $("exItems").querySelectorAll("[data-exitem]").forEach(b=>{const name=b.dataset.exitem,item=items.find(x=>x.name===name);b.onclick=()=>{explorerSelected=name;exRender()};b.ondblclick=()=>{if(item.type==="folder"||item.type==="drive")exNavigate(item.path);else alert(name+"\n\nこれは操作デモ用のサンプルファイルです。")};});
+ $("exItems").querySelectorAll("[data-exitem]").forEach(b=>{const name=b.dataset.exitem,item=items.find(x=>x.name===name);b.onclick=()=>{explorerSelected=name;exRender()};b.ondblclick=()=>{if(item.type==="folder"||item.type==="drive")exNavigate(item.path);else if(item.type==="audio")exPlayRecording(item.recordingId);else alert(name+"\n\nこれは操作デモ用のサンプルファイルです。")};});
  $("exStatus").innerHTML='<span>'+items.length+' 個の項目'+(explorerSelected?'　|　1 個選択':'')+'</span><span>'+(explorerView==="details"?"詳細":"アイコン")+' 表示</span>';
  $("exBack").disabled=!explorerBack.length;$("exForward").disabled=!explorerForward.length;
 }
@@ -237,7 +262,7 @@ function voiceRenderList(){
  if(!voiceClips.length){list.innerHTML='<p class="voice-empty">録音はまだありません。</p>';return}
  list.innerHTML=voiceClips.map((clip,i)=>'<div class="voice-clip"><div class="voice-clip-name">🎵 '+clip.name+'　('+voiceFormatTime(clip.duration)+')</div><div class="voice-clip-actions"><button data-play="'+i+'">再生</button><button data-save="'+i+'">保存</button><button data-delete="'+i+'">削除</button></div><audio controls preload="none" src="'+clip.url+'"></audio></div>').join("");
  list.querySelectorAll("[data-save]").forEach(b=>b.onclick=()=>{const c=voiceClips[Number(b.dataset.save)],a=document.createElement("a");a.href=c.url;a.download=c.name;a.click()});
- list.querySelectorAll("[data-delete]").forEach(b=>b.onclick=()=>{const c=voiceClips.splice(Number(b.dataset.delete),1)[0];URL.revokeObjectURL(c.url);voiceRenderList()});
+ list.querySelectorAll("[data-delete]").forEach(b=>b.onclick=async()=>{const c=voiceClips.splice(Number(b.dataset.delete),1)[0];if(c.id)await recordDBDelete(c.id);URL.revokeObjectURL(c.url);await refreshExplorerRecordings();voiceRenderList()});
  list.querySelectorAll("[data-play]").forEach(b=>b.onclick=()=>{const audio=list.querySelectorAll("audio")[Number(b.dataset.play)];audio.play()});
 }
 async function voiceStart(){
@@ -251,7 +276,7 @@ async function voiceStart(){
   const chunks=[];activeVoiceRecorder.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
   activeVoiceRecorder.onstop=()=>{
    const blob=new Blob(chunks,{type:activeVoiceRecorder.mimeType||"audio/webm"});
-   if(blob.size){const url=URL.createObjectURL(blob),ext=blob.type.includes("mp4")?"m4a":"webm";voiceClips.unshift({name:"録音_"+new Date().toLocaleString("ja-JP").replace(/[/: ]/g,"-")+"."+ext,url,duration:voiceElapsed});voiceRenderList()}
+   if(blob.size){const ext=blob.type.includes("mp4")?"m4a":"webm",name="録音_"+new Date().toLocaleString("ja-JP").replace(/[/: ]/g,"-")+"."+ext;try{await recordDBAdd({name,blob,duration:voiceElapsed,createdAt:Date.now()});await refreshExplorerRecordings();const saved=explorerRecordings.find(x=>x.name===name);if(saved){const url=URL.createObjectURL(blob);voiceClips.unshift({id:saved.id,name,url,duration:voiceElapsed})}voiceRenderList();$("voiceState").textContent="録音を保存しました。「ドキュメント > サウンド レコーディング」からも再生できます。"}catch(e){const url=URL.createObjectURL(blob);voiceClips.unshift({name,url,duration:voiceElapsed});voiceRenderList();$("voiceState").textContent="録音は一時保存されましたが、端末内データベースへの保存に失敗しました。"}}
    voiceStopTracks();activeVoiceRecorder=null;voicePaused=false;
    const toggle=$("voiceToggle"),pause=$("voicePause"),state=$("voiceState"),status=$("voiceStatus"),orb=$("voiceOrb");
    if(toggle){toggle.disabled=false;toggle.textContent="● 録音開始"}if(pause){pause.disabled=true;pause.textContent="Ⅱ 一時停止"}if(state)state.textContent="録音を保存しました。再生または保存できます。";if(status){status.textContent="待機中";status.classList.remove("live")}if(orb)orb.classList.remove("recording");if($("voiceTime"))$("voiceTime").textContent=voiceFormatTime(voiceElapsed);voiceDrawIdle();
@@ -264,8 +289,8 @@ async function voiceStart(){
  }catch(e){voiceStopTracks();$("voiceToggle").disabled=false;$("voiceState").textContent=e.name==="NotAllowedError"?"マイクの使用が許可されませんでした。ブラウザーのサイト設定を確認してください。":e.name==="NotFoundError"?"利用できるマイクが見つかりません。":"マイクを開始できませんでした: "+e.message;$("voiceStatus").textContent="エラー"}
 }
 function voiceStop(){if(activeVoiceRecorder&&activeVoiceRecorder.state!=="inactive"){activeVoiceRecorder.stop();return}voiceStopTracks()}
-function initVoice(){
- voiceDrawIdle();voiceRenderList();
+async function initVoice(){
+ await refreshExplorerRecordings();voiceClips.forEach(c=>URL.revokeObjectURL(c.url));voiceClips=explorerRecordings.map(r=>({id:r.id,name:r.name,url:URL.createObjectURL(r.blob),duration:r.duration}));voiceDrawIdle();voiceRenderList();
  $("voiceToggle").onclick=()=>{if(activeVoiceRecorder&&activeVoiceRecorder.state!=="inactive")voiceStop();else voiceStart()};
  $("voicePause").onclick=()=>{if(!activeVoiceRecorder)return;if(activeVoiceRecorder.state==="recording"){activeVoiceRecorder.pause();voicePaused=true;voiceElapsed=Date.now()-voiceStartedAt;$("voicePause").textContent="▶ 再開";$("voiceState").textContent="録音を一時停止中";$("voiceStatus").textContent="一時停止"}else if(activeVoiceRecorder.state==="paused"){activeVoiceRecorder.resume();voiceStartedAt=Date.now()-voiceElapsed;voicePaused=false;$("voicePause").textContent="Ⅱ 一時停止";$("voiceState").textContent="録音中です。";$("voiceStatus").textContent="録音中"}};
 }
