@@ -127,36 +127,14 @@
 (()=>{
 const stages=["boot","lock","login","desktop"];let current=0,timer=null;const $=id=>document.getElementById(id);const spinner=document.querySelector(".spinner");
 for(let i=0;i<8;i++){const d=document.createElement("i");d.style.transform="rotate("+i*45+"deg)";d.style.setProperty("--o",String(.18+i*.1));spinner.appendChild(d)}
-let startupAudioContext=null,startupPlayed=false;
-function show(n){current=Math.max(0,Math.min(stages.length-1,n));stages.forEach((id,i)=>$(id).classList.toggle("active",i===current));clearTimeout(timer);if(current===0)startupPlayed=false;if(current===0)timer=setTimeout(()=>show(1),5200)}
+const startupAudio=new Audio("./handows-10-startup.mp3");startupAudio.preload="auto";startupAudio.volume=.8;let startupPlayed=false;
+function show(n){current=Math.max(0,Math.min(stages.length-1,n));stages.forEach((id,i)=>$(id).classList.toggle("active",i===current));clearTimeout(timer);if(current===0){startupPlayed=false;startupAudio.pause();startupAudio.currentTime=0}if(current===0)timer=setTimeout(()=>show(1),5200)}
 function playStartupSound(){
  if(startupPlayed)return;
  startupPlayed=true;
- const AudioContextClass=window.AudioContext||window.webkitAudioContext;
- if(!AudioContextClass)return;
- try{
-  if(!startupAudioContext)startupAudioContext=new AudioContextClass();
-  const ctx=startupAudioContext;
-  const play=()=>{
-   const start=ctx.currentTime;
-   const master=ctx.createGain();
-   master.gain.setValueAtTime(0.0001,start);
-   master.gain.exponentialRampToValueAtTime(0.14,start+0.12);
-   master.gain.exponentialRampToValueAtTime(0.0001,start+2.35);
-   master.connect(ctx.destination);
-   const notes=[{f:523.25,t:0,d:.72},{f:659.25,t:.2,d:.82},{f:783.99,t:.43,d:.95},{f:1046.5,t:.72,d:1.45}];
-   notes.forEach(note=>{
-    const osc=ctx.createOscillator(),gain=ctx.createGain();
-    osc.type="sine";osc.frequency.setValueAtTime(note.f,start+note.t);
-    gain.gain.setValueAtTime(0.0001,start+note.t);
-    gain.gain.linearRampToValueAtTime(.42,start+note.t+.07);
-    gain.gain.exponentialRampToValueAtTime(.0001,start+note.t+note.d);
-    osc.connect(gain);gain.connect(master);
-    osc.start(start+note.t);osc.stop(start+note.t+note.d+.03);
-   });
-  };
-  if(ctx.state==="suspended")ctx.resume().then(play).catch(()=>{});else play();
- }catch(error){console.warn("起動音を再生できませんでした",error)}
+ startupAudio.currentTime=0;
+ const attempt=startupAudio.play();
+ if(attempt&&typeof attempt.catch==="function")attempt.catch(error=>{startupPlayed=false;console.warn("起動音を再生できませんでした",error)});
 }
 function enterDesktop(){show(3);playStartupSound()}
 function updateClock(){const n=new Date();const t=n.toLocaleTimeString("ja-JP",{hour:"2-digit",minute:"2-digit",hour12:false});$("clock").textContent=t;$("taskClock").textContent=t;$("date").textContent=n.toLocaleDateString("ja-JP",{month:"long",day:"numeric",weekday:"long"});$("taskDate").textContent=n.toLocaleDateString("ja-JP",{year:"numeric",month:"2-digit",day:"2-digit"})}
