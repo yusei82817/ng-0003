@@ -49,6 +49,13 @@
 .explorer-empty{padding:28px;color:#777}
 @media(max-width:600px){.explorer-nav{width:135px}.explorer-search{width:32%}.explorer-items{grid-template-columns:repeat(auto-fill,minmax(90px,1fr))}.explorer-items.details .explorer-item{grid-template-columns:28px minmax(70px,1fr) 65px}.explorer-items.details .file-size{display:none}}
 
+
+/* Built-in apps */
+.calc-app{max-width:360px;margin:0 auto;color:#222}.calc-display{height:95px;display:flex;align-items:end;justify-content:flex-end;padding:12px;font-size:38px;overflow:hidden;background:#f7f7f7}.calc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;margin-top:5px}.calc-grid button{height:55px;border:0;background:#f0f0f0;color:#222;font-size:18px}.calc-grid button:hover{background:#ddd}.calc-grid button.equals{background:#0078d7;color:white}
+.notepad-app{height:100%;display:flex;flex-direction:column;margin:-22px}.notepad-menu{padding:8px 10px;border-bottom:1px solid #ddd;font-size:12px}.notepad-app textarea{flex:1;resize:none;border:0;outline:0;padding:10px;font:14px Consolas,monospace;color:#222;background:#fff}.notepad-status{height:23px;border-top:1px solid #ddd;padding:4px 9px;font-size:11px;color:#555}
+.paint-app{height:100%;display:flex;flex-direction:column;margin:-22px;background:#eee}.paint-tools{height:42px;display:flex;align-items:center;gap:16px;padding:5px 10px;background:#f7f7f7;border-bottom:1px solid #ccc;font-size:12px}.paint-tools button{border:1px solid #aaa;background:#fff;padding:4px 12px;color:#222}.paint-app canvas{width:100%;height:calc(100% - 42px);background:#fff;touch-action:none;cursor:crosshair}
+.weather-temp{font-size:56px;margin:25px 0}.voice-app{text-align:center;padding:20px}.voice-circle{font-size:70px;margin:24px}.voice-app button{min-width:140px}
+
 @media(max-width:560px){.start-main{grid-template-columns:1fr;padding:15px 12px}.tile-grid{grid-auto-rows:65px}.start-menu{height:min(560px,calc(100vh - 65px))}.search-box{width:38vw}.taskbar{padding:0}.task-button{min-width:40px;padding:0 7px}.tray{gap:6px;padding:0 5px}.desktop-shortcuts{left:4px;top:5px}.desktop-shortcut{min-height:68px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
@@ -69,7 +76,7 @@
 <div class="window-layer" id="windowLayer">
 <div class="app-window" id="appWindow"><div class="window-title" id="windowTitle"><strong id="windowName">アプリ</strong><div class="window-actions"><button id="minWindow" aria-label="最小化">－</button><button id="maxWindow" aria-label="最大化">□</button><button class="close" id="closeWindow" aria-label="閉じる">×</button></div></div><div class="window-body" id="windowBody"></div></div>
 </div>
-<div class="start-menu" id="startMenu"><div class="start-rail"><button class="rail-btn" title="メニュー">☰</button><button class="rail-btn" title="ユーザー">♟</button><button class="rail-btn" title="設定" data-app="settings">⚙</button><button class="rail-btn" title="電源" id="powerBtn">⏻</button></div><div class="start-main"><div><p class="start-heading">よく使うアプリ</p><div class="app-list"><button class="app-entry" data-app="browser"><span>🌐</span>ブラウザー</button><button class="app-entry" data-app="explorer"><span>📁</span>エクスプローラー</button><button class="app-entry" data-app="settings"><span>⚙️</span>設定</button><button class="app-entry" data-app="about"><span>ℹ️</span>このデモについて</button></div></div><div><p class="start-heading">タイル</p><div class="tile-grid"><button class="tile" data-app="browser"><b>🌐</b>ブラウザー</button><button class="tile" data-app="mail"><b>✉</b>メール</button><button class="tile" data-app="photos"><b>▧</b>フォト</button><button class="tile" data-app="calendar"><b>▦</b>カレンダー</button><button class="tile" data-app="settings"><b>⚙</b>設定</button><button class="tile" data-app="store"><b>▣</b>ストア</button></div></div></div></div>
+<div class="start-menu" id="startMenu"><div class="start-rail"><button class="rail-btn" title="メニュー">☰</button><button class="rail-btn" title="ユーザー">♟</button><button class="rail-btn" title="設定" data-app="settings">⚙</button><button class="rail-btn" title="電源" id="powerBtn">⏻</button></div><div class="start-main"><div><p class="start-heading">よく使うアプリ</p><div class="app-list"><button class="app-entry" data-app="browser"><span>🌐</span>ブラウザー</button><button class="app-entry" data-app="explorer"><span>📁</span>エクスプローラー</button><button class="app-entry" data-app="settings"><span>⚙️</span>設定</button><button class="app-entry" data-app="about"><span>ℹ️</span>このデモについて</button><button class="app-entry" data-app="calculator"><span>🧮</span>電卓</button><button class="app-entry" data-app="notepad"><span>📝</span>メモ帳</button><button class="app-entry" data-app="paint"><span>🎨</span>ペイント</button><button class="app-entry" data-app="taskmgr"><span>📊</span>タスク マネージャー</button><button class="app-entry" data-app="weather"><span>🌤️</span>天気</button><button class="app-entry" data-app="voice"><span>🎙️</span>ボイス レコーダー</button></div></div><div><p class="start-heading">タイル</p><div class="tile-grid"><button class="tile" data-app="browser"><b>🌐</b>ブラウザー</button><button class="tile" data-app="mail"><b>✉</b>メール</button><button class="tile" data-app="photos"><b>▧</b>フォト</button><button class="tile" data-app="calendar"><b>▦</b>カレンダー</button><button class="tile" data-app="settings"><b>⚙</b>設定</button><button class="tile" data-app="store"><b>▣</b>ストア</button><button class="tile" data-app="calculator"><b>🧮</b>電卓</button><button class="tile" data-app="paint"><b>🎨</b>ペイント</button><button class="tile" data-app="weather"><b>☀</b>天気</button></div></div></div></div>
 <div class="notification-panel" id="notificationPanel"><strong>アクションセンター</strong><p>通知はありません。</p><div class="quick-grid"><button class="active">◉ Wi-Fi</button><button>◐ Bluetooth</button><button>☾ 集中モード</button><button>✈ 機内モード</button></div></div>
 <div class="taskbar"><button class="task-button" id="startButton" aria-label="スタート"><span class="start-glyph"><i></i><i></i><i></i><i></i></span></button><label class="search-box">⌕<input id="searchInput" placeholder="ここに入力して検索" aria-label="検索"></label><button class="task-button" title="タスクビュー">▣</button><button class="task-button task-app" data-app="browser" title="ブラウザー">🌐</button><button class="task-button task-app" data-app="explorer" title="エクスプローラー">📁</button><div class="task-spacer"></div><div class="tray"><button title="隠れているインジケーター">⌃</button><button title="ネットワーク">◖</button><button title="音量">◖))</button><button title="バッテリー">▰</button><div class="tray-clock"><div id="taskClock">14:00</div><div id="taskDate">2026/12/04</div></div><button id="actionButton" title="アクションセンター">▤</button></div></div>
 </section>
@@ -86,7 +93,14 @@ explorer:{name:"エクスプローラー",body:'<h2>クイック アクセス</h
 browser:{name:"ブラウザー",body:'<div class="browser-bar"><input value="https://example.com" aria-label="アドレス"><button class="demo-action">移動</button></div><h2>Web を検索</h2><p>これはブラウザー画面のデモです。外部サイトへの通信や実際のページ表示は行いません。</p>'},
 settings:{name:"設定",body:'<h2>Windows の設定</h2><div class="setting-row">⚙ システム　ディスプレイ、サウンド、通知</div><div class="setting-row">▣ デバイス　Bluetooth、プリンター</div><div class="setting-row">🌐 ネットワークとインターネット</div><div class="setting-row">🎨 個人用設定　背景、ロック画面、色</div><div class="setting-row">🔒 更新とセキュリティ</div>'},
 about:{name:"このデモについて",body:'<h2>Windows 10 Boot Simulator</h2><p>起動ロゴからロック画面、サインイン、デスクトップまでをブラウザー上で再現する非公式デモです。</p><p>実際のWindows OSやMicrosoftのサービスには接続していません。</p>'},
-mail:{name:"メール",body:'<h2>メール</h2><p>受信トレイは空です。</p>'},photos:{name:"フォト",body:'<h2>フォト</h2><p>表示できる写真はありません。</p>'},calendar:{name:"カレンダー",body:'<h2>カレンダー</h2><p>'+new Date().toLocaleDateString("ja-JP",{dateStyle:"full"})+'</p>'},store:{name:"ストア",body:'<h2>Microsoft Store 風デモ</h2><p>アプリの一覧表示を模したサンプル画面です。</p>'}
+mail:{name:"メール",body:'<h2>メール</h2><p>受信トレイは空です。</p>'},photos:{name:"フォト",body:'<h2>フォト</h2><p>表示できる写真はありません。</p>'},calendar:{name:"カレンダー",body:'<h2>カレンダー</h2><p>'+new Date().toLocaleDateString("ja-JP",{dateStyle:"full"})+'</p>'},store:{name:"ストア",body:'<h2>Microsoft Store 風デモ</h2><p>アプリの一覧表示を模したサンプル画面です。</p>'},
+calculator:{name:"電卓",body:'<div class="calc-app"><div class="calc-display" id="calcDisplay">0</div><div class="calc-grid">'+["％","CE","C","⌫","1/x","x²","√","÷","7","8","9","×","4","5","6","−","1","2","3","+","±","0",".","＝"].map(v=>'<button data-calc="'+v+'" class="'+(v==="＝"?"equals":"")+'">'+v+'</button>').join("")+'</div></div>'},
+notepad:{name:"メモ帳",body:'<div class="notepad-app"><div class="notepad-menu">ファイル　編集　書式　表示　ヘルプ</div><textarea id="notepadText" spellcheck="false" placeholder="ここに入力してください..."></textarea><div class="notepad-status">Windows 10 メモ帳風デモ</div></div>'},
+paint:{name:"ペイント",body:'<div class="paint-app"><div class="paint-tools"><label>色 <input id="paintColor" type="color" value="#000000"></label><label>太さ <input id="paintSize" type="range" min="1" max="30" value="4"></label><button id="paintClear">消去</button></div><canvas id="paintCanvas" width="900" height="500"></canvas></div>'},
+taskmgr:{name:"タスク マネージャー",body:'<h2>タスク マネージャー</h2><div class="setting-row">プロセス　パフォーマンス　アプリの履歴　スタートアップ　ユーザー　詳細　サービス</div><div class="file-row">アプリ　　CPU　　メモリ　　ディスク　　ネットワーク</div><div class="file-row">🖥️ Windows 10 Boot Simulator　　2.1%　　184 MB　　0 MB/秒　　0 Mbps</div><div class="file-row">🌐 Browser　　0.4%　　62 MB　　0 MB/秒　　0 Mbps</div><div class="file-row">📁 エクスプローラー　　0.2%　　38 MB　　0 MB/秒　　0 Mbps</div><p>数値はデモ用の架空データです。</p>'},
+weather:{name:"天気",body:'<div class="weather-app"><h2>天気</h2><p>東京　・　現在の天気（デモ表示）</p><div class="weather-temp">☀️ 18°</div><p>晴れ　　最高 21° / 最低 13°</p><p>この天気情報は実際の観測値ではありません。</p></div>'},
+voice:{name:"ボイス レコーダー",body:'<div class="voice-app"><h2>ボイス レコーダー</h2><div class="voice-circle">🎙️</div><p id="voiceState">録音デモの準備ができています。</p><button class="demo-action" id="voiceToggle">● 録音開始</button><p>マイクへのアクセスや音声保存は行わない表示デモです。</p></div>'}
+
 };
 
 const explorerData={
@@ -177,8 +191,42 @@ function exRender(){
  $("exBack").disabled=!explorerBack.length;$("exForward").disabled=!explorerForward.length;
 }
 
+
+function initCalculator(){
+ let current="0",stored=null,op=null,reset=false;const display=$("calcDisplay");
+ const render=()=>display.textContent=current.length>13?Number(current).toPrecision(8):current;
+ $("windowBody").querySelectorAll("[data-calc]").forEach(b=>b.onclick=()=>{
+  const v=b.dataset.calc;
+  if(/[0-9]/.test(v)&&v.length===1){if(reset||current==="0")current=v;else if(current.length<14)current+=v;reset=false}
+  else if(v==="."){if(reset){current="0.";reset=false}else if(!current.includes("."))current+="."}
+  else if(v==="C"||v==="CE"){current="0";stored=null;op=null;reset=false}
+  else if(v==="⌫"){current=current.length>1?current.slice(0,-1):"0"}
+  else if(v==="±"){current=String(-Number(current))}
+  else if(v==="％"){current=String(Number(current)/100)}
+  else if(v==="1/x"){current=Number(current)===0?"エラー":String(1/Number(current))}
+  else if(v==="x²"){current=String(Number(current)**2)}
+  else if(v==="√"){current=Number(current)<0?"エラー":String(Math.sqrt(Number(current)))}
+  else if(v==="＝"){if(op&&stored!==null){const a=stored,b=Number(current);const n=op==="+"?a+b:op==="−"?a-b:op==="×"?a*b:op==="÷"?(b===0?NaN:a/b):b;current=Number.isFinite(n)?String(Number(n.toPrecision(11))):"エラー";stored=null;op=null;reset=true}}
+  else if(["+","−","×","÷"].includes(v)){stored=Number(current);op=v;reset=true}
+  render();
+ });
+}
+function initPaint(){
+ const canvas=$("paintCanvas"),ctx=canvas.getContext("2d");let drawing=false;
+ ctx.fillStyle="#fff";ctx.fillRect(0,0,canvas.width,canvas.height);
+ const point=e=>{const r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height}};
+ canvas.onpointerdown=e=>{drawing=true;canvas.setPointerCapture(e.pointerId);const p=point(e);ctx.beginPath();ctx.moveTo(p.x,p.y)};
+ canvas.onpointermove=e=>{if(!drawing)return;const p=point(e);ctx.strokeStyle=$("paintColor").value;ctx.lineWidth=Number($("paintSize").value);ctx.lineCap="round";ctx.lineJoin="round";ctx.lineTo(p.x,p.y);ctx.stroke()};
+ canvas.onpointerup=canvas.onpointercancel=()=>drawing=false;
+ $("paintClear").onclick=()=>{ctx.fillStyle="#fff";ctx.fillRect(0,0,canvas.width,canvas.height)};
+}
+function initVoice(){
+ let recording=false;
+ $("voiceToggle").onclick=()=>{recording=!recording;$("voiceToggle").textContent=recording?"■ 録音停止":"● 録音開始";$("voiceState").textContent=recording?"録音中...（表示のみ）":"録音デモの準備ができています。"};
+}
+
 function closeStart(){$("startMenu").classList.remove("open");$("startButton").classList.remove("selected")}
-function openApp(key){const a=apps[key]||apps.about;$("windowName").textContent=a.name;$("windowBody").innerHTML=a.body;if(key==="explorer")initExplorer();$("appWindow").classList.add("open");$("appWindow").style.width="min(720px,90vw)";$("appWindow").style.height="min(470px,78vh)";$("appWindow").style.left="50%";$("appWindow").style.top="48%";$("appWindow").style.transform="translate(-50%,-50%)";closeStart();$("notificationPanel").classList.remove("open")}
+function openApp(key){const a=apps[key]||apps.about;$("windowName").textContent=a.name;$("windowBody").innerHTML=a.body;if(key==="explorer")initExplorer();if(key==="calculator")initCalculator();if(key==="paint")initPaint();if(key==="voice")initVoice();$("appWindow").classList.add("open");$("appWindow").style.width="min(720px,90vw)";$("appWindow").style.height="min(470px,78vh)";$("appWindow").style.left="50%";$("appWindow").style.top="48%";$("appWindow").style.transform="translate(-50%,-50%)";closeStart();$("notificationPanel").classList.remove("open")}
 $("startButton").addEventListener("click",()=>{$("startMenu").classList.toggle("open");$("startButton").classList.toggle("selected")});
 document.querySelectorAll("[data-app]").forEach(b=>b.addEventListener("click",()=>openApp(b.dataset.app)));
 $("closeWindow").addEventListener("click",()=>$("appWindow").classList.remove("open"));$("minWindow").addEventListener("click",()=>$("appWindow").classList.remove("open"));$("maxWindow").addEventListener("click",()=>{const w=$("appWindow");if(w.dataset.max==="1"){w.style.width="min(720px,90vw)";w.style.height="min(470px,78vh)";w.style.left="50%";w.style.top="48%";w.style.transform="translate(-50%,-50%)";w.dataset.max="0"}else{w.style.width="100%";w.style.height="100%";w.style.left="0";w.style.top="0";w.style.transform="none";w.dataset.max="1"}});
