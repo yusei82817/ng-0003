@@ -164,6 +164,17 @@
 @keyframes handowsScanGlitch{0%{opacity:0;transform:translateY(-8px)}35%{opacity:.8;transform:translateY(4px)}100%{opacity:0;transform:translateY(0)}}
 @keyframes handowsRgbGlitch{0%,100%{opacity:0}30%,65%{opacity:1;transform:translateX(3px)}50%{transform:translateX(-3px)}}
 @media(prefers-reduced-motion:reduce){#screen.glitching,#screen.glitching::before,#screen.glitching::after{animation:none!important}}
+
+/* Windows 10-style simulated stop screen */
+#bsod{background:linear-gradient(135deg,#0878d1 0%,#0078d7 48%,#0099e8 100%);color:#fff;align-items:flex-start;justify-content:flex-start;padding:clamp(24px,7vw,72px);font-family:"Segoe UI",Arial,sans-serif}
+.bsod-content{width:min(760px,100%);margin:auto 0}.bsod-face{font-size:clamp(64px,10vw,92px);font-weight:300;line-height:1;margin:0 0 22px}
+.bsod-main{font-size:clamp(15px,2vw,20px);line-height:1.45;margin:0 0 4px;max-width:650px}.bsod-sub{font-size:clamp(14px,1.7vw,18px);line-height:1.45;margin:0 0 18px;max-width:620px}
+.bsod-progress{font-size:14px;margin:0 0 14px}.bsod-lower{display:flex;gap:14px;align-items:flex-start;margin-top:12px}
+.bsod-qr{width:76px;height:76px;flex:none;background:#fff;padding:4px;display:grid;grid-template-columns:repeat(9,1fr);grid-template-rows:repeat(9,1fr);gap:1px}
+.bsod-qr i{background:#0878d1}.bsod-qr i:nth-child(3n),.bsod-qr i:nth-child(7n+1){background:#fff}
+.bsod-small{font-size:10px;line-height:1.5;max-width:390px}.bsod-restart{margin-top:18px;padding:7px 14px;border:1px solid rgba(255,255,255,.65);border-radius:2px;background:rgba(0,0,0,.12);color:#fff;font-size:12px}
+.bsod-restart:hover{background:rgba(255,255,255,.15)}@media(max-width:520px){#bsod{padding:24px}.bsod-lower{gap:10px}.bsod-qr{width:64px;height:64px}}
+@media(prefers-reduced-motion:reduce){#bsod *{animation:none!important}}
 </style>
 </head>
 <body>
@@ -172,7 +183,7 @@
 <section id="boot" class="stage active" aria-label="起動中"><div class="windows-logo" aria-hidden="true"><span></span><span></span><span></span><span></span></div><div class="spinner" aria-hidden="true"></div><div class="hint">起動しています…</div></section>
 <section id="lock" class="stage" aria-label="ロック画面"><div class="lock-content"><div class="clock" id="clock">08:00</div><div class="date" id="date">12月4日 金曜日</div></div><div class="hint">クリックまたは Enter キーでサインイン画面へ</div></section>
 <section id="login" class="stage" aria-label="サインイン画面"><div class="user-icon" aria-hidden="true"><svg viewBox="0 0 64 64" fill="currentColor"><circle cx="32" cy="22" r="13"/><path d="M8 59c1-14 10-22 24-22s23 8 24 22z"/></svg></div><div class="username">User</div><button class="login-button" id="signIn" type="button">サインイン</button><div class="hint">サインインをクリックしてデスクトップを表示</div></section>
-<section id="desktop" class="stage" aria-label="デスクトップ">
+<section id="bsod" class="stage" aria-label="ブルースクリーン風エラー画面"><div class="bsod-content"><div class="bsod-face">:(</div><p class="bsod-main">Your device ran into a problem and needs to restart.</p><p class="bsod-sub">We're just collecting some error info, and then we'll restart for you.</p><p class="bsod-progress"><span id="bsodPercent">35</span>% complete</p><div class="bsod-lower"><div class="bsod-qr" aria-hidden="true"><i style="opacity:0.7"></i><i style="opacity:0.2"></i><i style="opacity:0.8"></i><i style="opacity:0.3"></i><i style="opacity:0.9"></i><i style="opacity:0.4"></i><i style="opacity:1"></i><i style="opacity:0.5"></i><i style="opacity:0"></i><i style="opacity:0.6"></i><i style="opacity:0.1"></i><i style="opacity:0.7"></i><i style="opacity:0.2"></i><i style="opacity:0.8"></i><i style="opacity:0.3"></i><i style="opacity:0.9"></i><i style="opacity:0.4"></i><i style="opacity:1"></i><i style="opacity:0.5"></i><i style="opacity:0"></i><i style="opacity:0.6"></i><i style="opacity:0.1"></i><i style="opacity:0.7"></i><i style="opacity:0.2"></i><i style="opacity:0.8"></i><i style="opacity:0.3"></i><i style="opacity:0.9"></i><i style="opacity:0.4"></i><i style="opacity:1"></i><i style="opacity:0.5"></i><i style="opacity:0"></i><i style="opacity:0.6"></i><i style="opacity:0.1"></i><i style="opacity:0.7"></i><i style="opacity:0.2"></i><i style="opacity:0.8"></i><i style="opacity:0.3"></i><i style="opacity:0.9"></i><i style="opacity:0.4"></i><i style="opacity:1"></i><i style="opacity:0.5"></i><i style="opacity:0"></i><i style="opacity:0.6"></i><i style="opacity:0.1"></i><i style="opacity:0.7"></i><i style="opacity:0.2"></i><i style="opacity:0.8"></i><i style="opacity:0.3"></i><i style="opacity:0.9"></i><i style="opacity:0.4"></i><i style="opacity:1"></i><i style="opacity:0.5"></i><i style="opacity:0"></i><i style="opacity:0.6"></i><i style="opacity:0.1"></i><i style="opacity:0.7"></i><i style="opacity:0.2"></i><i style="opacity:0.8"></i><i style="opacity:0.3"></i><i style="opacity:0.9"></i><i style="opacity:0.4"></i><i style="opacity:1"></i><i style="opacity:0.5"></i><i style="opacity:0"></i><i style="opacity:0.6"></i><i style="opacity:0.1"></i><i style="opacity:0.7"></i><i style="opacity:0.2"></i><i style="opacity:0.8"></i><i style="opacity:0.3"></i><i style="opacity:0.9"></i><i style="opacity:0.4"></i><i style="opacity:1"></i><i style="opacity:0.5"></i><i style="opacity:0"></i><i style="opacity:0.6"></i><i style="opacity:0.1"></i><i style="opacity:0.7"></i><i style="opacity:0.2"></i><i style="opacity:0.8"></i><i style="opacity:0.3"></i></div><div class="bsod-small">For more information about this issue and possible fixes, visit https://www.windows.com/stopcode<br><br>If you call a support person, give them this info:<br>Stop code: SIMULATED_SYSTEM_ERROR</div></div><button class="bsod-restart" id="bsodRestart" type="button">今すぐ再起動</button></div></section><section id="desktop" class="stage" aria-label="デスクトップ">
 <div class="wallpaper"></div>
 <div class="desktop-shortcuts">
 <button class="desktop-shortcut" data-app="explorer"><span class="shortcut-icon">📁</span>エクスプローラー</button>
@@ -193,7 +204,7 @@
 </main>
 <script>
 (()=>{
-const stages=["boot","lock","login","desktop"];let current=0,timer=null;const $=id=>document.getElementById(id);const spinner=document.querySelector(".spinner");
+const stages=["boot","lock","login","desktop","bsod"];let current=0,timer=null;const $=id=>document.getElementById(id);const spinner=document.querySelector(".spinner");
 for(let i=0;i<8;i++){const d=document.createElement("i");d.style.transform="rotate("+i*45+"deg)";d.style.setProperty("--o",String(.18+i*.1));spinner.appendChild(d)}
 const startupAudio=new Audio("./handows-10-startup.mp3");startupAudio.preload="auto";startupAudio.volume=.8;let startupPlayed=false;
 
@@ -212,9 +223,12 @@ function playStartupSound(){
  const attempt=startupAudio.play();
  if(attempt&&typeof attempt.catch==="function")attempt.catch(error=>{startupPlayed=false;console.warn("起動音を再生できませんでした",error)});
 }
-let glitchTimer=null;
+let glitchTimer=null,bsodTimer=null,bsodProgressTimer=null,bsodRestartTimer=null;
+function stopBsodTimers(){clearTimeout(bsodTimer);clearTimeout(bsodRestartTimer);clearInterval(bsodProgressTimer)}
+function triggerBsod(){if(current!==3)return;stopBsodTimers();show(4);let p=35;$("bsodPercent").textContent=p;bsodProgressTimer=setInterval(()=>{p=Math.min(100,p+Math.ceil(Math.random()*9));$("bsodPercent").textContent=p;if(p>=100)clearInterval(bsodProgressTimer)},520);bsodRestartTimer=setTimeout(()=>{stopBsodTimers();show(0)},8500)}
+function scheduleBsod(){clearTimeout(bsodTimer);bsodTimer=setTimeout(()=>{if(current===3)triggerBsod();else scheduleBsod()},150000+Math.random()*180000)}
 function scheduleDesktopGlitch(){if(glitchTimer)clearTimeout(glitchTimer);glitchTimer=setTimeout(()=>{const desktop=$("desktop");if(desktop&&desktop.classList.contains("active")){$("screen").classList.add("glitching");setTimeout(()=>$("screen").classList.remove("glitching"),460)}scheduleDesktopGlitch()},22000+Math.random()*28000)}
-function enterDesktop(){show(3);playStartupSound();scheduleDesktopGlitch()}
+function enterDesktop(){stopBsodTimers();show(3);playStartupSound();scheduleDesktopGlitch();scheduleBsod()}
 function updateClock(){const n=new Date();const t=n.toLocaleTimeString("ja-JP",{hour:"2-digit",minute:"2-digit",hour12:false});$("clock").textContent=t;$("taskClock").textContent=t;$("date").textContent=n.toLocaleDateString("ja-JP",{month:"long",day:"numeric",weekday:"long"});$("taskDate").textContent=n.toLocaleDateString("ja-JP",{year:"numeric",month:"2-digit",day:"2-digit"})}
 const apps={
 explorer:{name:"エクスプローラー",body:'<h2>クイック アクセス</h2><div class="file-row">📁 デスクトップ</div><div class="file-row">📁 ドキュメント</div><div class="file-row">📁 ダウンロード</div><div class="file-row">🖼 ピクチャ</div><p>この画面は操作イメージを再現したサンプルです。</p>'},
@@ -921,7 +935,7 @@ $("closeWindow").addEventListener("click",()=>{voiceStop();cameraStop();snipClea
 $("actionButton").addEventListener("click",()=>$("notificationPanel").classList.toggle("open"));document.querySelectorAll(".quick-grid button").forEach(b=>b.addEventListener("click",()=>b.classList.toggle("active")));
 $("powerBtn").addEventListener("click",()=>{closeStart();show(0)});
 $("searchInput").addEventListener("keydown",e=>{if(e.key==="Enter"){const q=e.target.value.toLowerCase();const match=Object.keys(apps).find(k=>(apps[k].name+" "+k).toLowerCase().includes(q));openApp(match||"about")}});
-$("restart").addEventListener("click",()=>{closeStart();cameraStop();snipCleanup();hvCleanup();$("appWindow").classList.remove("open");show(0)});$("next").addEventListener("click",()=>{if(current===2)enterDesktop();else show(current+1)});$("signIn").addEventListener("click",enterDesktop);
+$("restart").addEventListener("click",()=>{closeStart();cameraStop();snipCleanup();hvCleanup();$("appWindow").classList.remove("open");show(0)});$("next").addEventListener("click",()=>{if(current===2)enterDesktop();else show(current+1)});$("signIn").addEventListener("click",enterDesktop);$("bsodRestart").addEventListener("click",()=>{stopBsodTimers();show(0)});
 $("lock").addEventListener("click",e=>{if(e.target.id==="lock"||e.target.classList.contains("lock-content"))show(2)});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeStart();$("notificationPanel").classList.remove("open");if($("appWindow").classList.contains("open")){cameraStop();snipCleanup();$("appWindow").classList.remove("open");}else show(0)}else if(e.key==="Enter"&&current===1)show(2);else if(e.key==="Enter"&&current===2)enterDesktop();else if((e.metaKey||e.key==="Meta")&&current===3){e.preventDefault();$("startMenu").classList.toggle("open")}});
 let drag=null;$("windowTitle").addEventListener("pointerdown",e=>{if(e.target.closest("button")||$("appWindow").dataset.max==="1")return;const w=$("appWindow");const r=w.getBoundingClientRect();drag={x:e.clientX-r.left,y:e.clientY-r.top};w.style.transform="none";$("windowTitle").setPointerCapture(e.pointerId)});$("windowTitle").addEventListener("pointermove",e=>{if(!drag)return;const w=$("appWindow");w.style.left=Math.max(0,Math.min(innerWidth-w.offsetWidth,e.clientX-drag.x))+"px";w.style.top=Math.max(0,Math.min(innerHeight-48-w.offsetHeight,e.clientY-drag.y))+"px"});$("windowTitle").addEventListener("pointerup",()=>drag=null);$("windowTitle").addEventListener("pointercancel",()=>drag=null);
