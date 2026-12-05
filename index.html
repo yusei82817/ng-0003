@@ -542,6 +542,16 @@ function vbNew(url="https://www.google.com/"){
  if(vbScramjetController)vbCreateScramjetFrame(tab);
  vbRender();vbShowCurrent();
 }
+function vbConfigureNativeFrame(frame,url){
+ const target=new URL(url,location.href);
+ const sameOrigin=target.origin===location.origin;
+ // Same-origin pages keep an opaque sandbox origin. Cross-origin pages may use
+ // their own origin APIs, but cannot access the Handows parent across origins.
+ frame.setAttribute("sandbox",sameOrigin
+  ?"allow-forms allow-scripts allow-popups"
+  :"allow-forms allow-scripts allow-popups allow-same-origin");
+ return sameOrigin;
+}
 function vbShowCurrent(){
  const tab=vbTabs[vbActive];if(!tab)return;
  $("vbAddress").value=tab.url;$("vbBlocked").hidden=true;
@@ -551,8 +561,9 @@ function vbShowCurrent(){
   if(tab.iframe&&tab.iframe.parentElement!==document.querySelector(".vb-page-wrap"))document.querySelector(".vb-page-wrap").appendChild(tab.iframe);
   $("vbStatus").textContent="Scramjet: "+vbTitle(tab.url);
  }else{
-  const frame=$("vbFrame");frame.hidden=false;frame.src=tab.url;
-  $("vbStatus").textContent="通常表示: "+vbTitle(tab.url);
+  const frame=$("vbFrame"),sameOrigin=vbConfigureNativeFrame(frame,tab.url);
+  frame.hidden=false;frame.src=tab.url;
+  $("vbStatus").textContent=(sameOrigin?"安全サンドボックス表示: ":"通常表示: ")+vbTitle(tab.url)+(sameOrigin?"（同一オリジンのため一部APIは制限）":"");
  }
 }
 function vbNavigate(url,record=true){
