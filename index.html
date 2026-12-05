@@ -155,6 +155,15 @@
 .vb-note{padding:4px 9px;background:#edf1f5;color:#788697;font-size:10px;flex:none}
 @media(max-width:560px){.vb-tab{min-width:75px;padding:0 6px}.vb-toolbar{gap:2px;padding:4px}.vb-toolbar>button{min-width:27px}.vb-address-form button{padding:0 8px}}
 
+
+/* Occasional harmless desktop glitch effect */
+#screen.glitching{animation:handowsScreenGlitch .42s steps(2,end)}
+#screen.glitching::before{content:"";position:absolute;inset:0;z-index:9998;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 5px,rgba(255,255,255,.12) 6px,transparent 7px);mix-blend-mode:screen;animation:handowsScanGlitch .42s steps(3,end)}
+#screen.glitching::after{content:"";position:absolute;inset:0;z-index:9997;pointer-events:none;background:linear-gradient(90deg,rgba(255,0,90,.13),transparent 34%,rgba(0,220,255,.13));animation:handowsRgbGlitch .42s steps(2,end)}
+@keyframes handowsScreenGlitch{0%,100%{filter:none;transform:none}20%{filter:contrast(1.16) saturate(1.35);transform:translateX(2px)}45%{filter:hue-rotate(12deg);transform:translateX(-2px)}70%{filter:contrast(1.1);transform:translateY(1px)}}
+@keyframes handowsScanGlitch{0%{opacity:0;transform:translateY(-8px)}35%{opacity:.8;transform:translateY(4px)}100%{opacity:0;transform:translateY(0)}}
+@keyframes handowsRgbGlitch{0%,100%{opacity:0}30%,65%{opacity:1;transform:translateX(3px)}50%{transform:translateX(-3px)}}
+@media(prefers-reduced-motion:reduce){#screen.glitching,#screen.glitching::before,#screen.glitching::after{animation:none!important}}
 </style>
 </head>
 <body>
@@ -203,7 +212,9 @@ function playStartupSound(){
  const attempt=startupAudio.play();
  if(attempt&&typeof attempt.catch==="function")attempt.catch(error=>{startupPlayed=false;console.warn("起動音を再生できませんでした",error)});
 }
-function enterDesktop(){show(3);playStartupSound()}
+let glitchTimer=null;
+function scheduleDesktopGlitch(){if(glitchTimer)clearTimeout(glitchTimer);glitchTimer=setTimeout(()=>{const desktop=$("desktop");if(desktop&&desktop.classList.contains("active")){$("screen").classList.add("glitching");setTimeout(()=>$("screen").classList.remove("glitching"),460)}scheduleDesktopGlitch()},22000+Math.random()*28000)}
+function enterDesktop(){show(3);playStartupSound();scheduleDesktopGlitch()}
 function updateClock(){const n=new Date();const t=n.toLocaleTimeString("ja-JP",{hour:"2-digit",minute:"2-digit",hour12:false});$("clock").textContent=t;$("taskClock").textContent=t;$("date").textContent=n.toLocaleDateString("ja-JP",{month:"long",day:"numeric",weekday:"long"});$("taskDate").textContent=n.toLocaleDateString("ja-JP",{year:"numeric",month:"2-digit",day:"2-digit"})}
 const apps={
 explorer:{name:"エクスプローラー",body:'<h2>クイック アクセス</h2><div class="file-row">📁 デスクトップ</div><div class="file-row">📁 ドキュメント</div><div class="file-row">📁 ダウンロード</div><div class="file-row">🖼 ピクチャ</div><p>この画面は操作イメージを再現したサンプルです。</p>'},
