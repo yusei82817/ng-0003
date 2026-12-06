@@ -25,7 +25,7 @@ canvas{display:block;width:100%;height:520px;background:#fff;border-radius:8px}
 </style>
 </head>
 <body>
-<header><div><h1>HANDOW LEGS</h1><small>Independent Web Engine · 0.1.0</small></div><span class="muted">Engine Lab / HTML Parser + DOM + Canvas Renderer</span></header>
+<header><div><h1>HANDOW LEGS</h1><small>Independent Web Engine · 0.2.0</small></div><span class="muted">Engine Lab / HTML Parser + DOM + Canvas Renderer</span></header>
 <main class="layout">
 <section class="panel">
 <label for="htmlSource">HTML source</label>
@@ -34,12 +34,12 @@ canvas{display:block;width:100%;height:520px;background:#fff;border-radius:8px}
 <body>
   <h1>Handow legs</h1>
   <p>This page was parsed into a custom DOM tree.</p>
-  <div class="card">
+  <div class="flex-demo"><div class="card">
     <h2>Engine 0.1</h2>
     <p>HTML parsing, basic CSS matching, block layout, and text rendering.</p>
     <a class="link">Independent renderer preview</a>
-  </div>
-  <ul><li>Custom HTML parser</li><li>Custom node tree</li><li>Canvas renderer</li></ul>
+  </div></div>
+  <ul><li>Custom HTML parser</li><li>Custom node tree</li><li>Canvas renderer</li><li>Initial Flexbox row/column layout</li></ul>
 </body>
 </html></textarea>
 <label for="cssSource" style="margin-top:14px">CSS source</label>
@@ -49,6 +49,8 @@ h2 { color: #2d3850; font-size: 21px; }
 p { line-height: 1.5; }
 .card { background-color: #f0edff; padding: 16px; margin: 12px 0; border: 1px solid #c9bef5; }
 .link { color: #4d39a1; font-weight: bold; }
+.flex-demo { display: flex; gap: 12px; align-items: stretch; }
+.flex-demo > .card { flex: 1; }
 li { margin: 5px 0; }</textarea>
 <div class="toolbar" style="margin-top:12px"><span class="muted">Input is parsed by Handow legs, not the browser's HTML parser.</span><button id="renderButton" type="button">Render</button></div>
 </section>
