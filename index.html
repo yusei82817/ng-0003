@@ -153,6 +153,18 @@
 .vb-proxy-settings{display:flex;gap:7px;margin:8px 0}.vb-proxy-settings input{flex:1;min-width:0;padding:7px;border:1px solid #cbd5e1;border-radius:5px}.vb-proxy-settings button{background:#0878c9;color:#fff;border-radius:5px;padding:7px 12px}.vb-page-wrap iframe[hidden]{display:none}
 .vb-drawer{max-height:145px;overflow:auto;background:#fff;border-top:1px solid #dce2e8;padding:8px 12px;color:#26384b}.vb-drawer button{border:0;background:transparent;color:#176da9;padding:5px 7px;text-align:left}.vb-drawer .vb-empty{color:#8290a0;padding:8px}
 .vb-note{padding:4px 9px;background:#edf1f5;color:#788697;font-size:10px;flex:none}
+.vb-toolbar>button.vb-engine-toggle{font-size:11px;font-weight:800;letter-spacing:.04em;border:1px solid #b7a7e8;background:#f1edff;color:#51389d;border-radius:5px;padding:0 8px}
+.vb-toolbar>button.vb-engine-toggle.active{background:#6146b5;color:#fff;border-color:#6146b5}
+.vb-engine-view{height:100%;min-height:0;display:flex;flex-direction:column;background:#fff;color:#26384b}
+.vb-engine-view[hidden],.vb-engine-editor[hidden]{display:none}
+.vb-engine-topbar{display:flex;align-items:center;gap:7px;padding:6px 9px;border-bottom:1px solid #e0e6ed;background:#f5f7fa;flex:none;flex-wrap:wrap}
+.vb-engine-topbar strong{font-size:11px;letter-spacing:.04em;color:#59439b;margin-right:auto}
+.vb-engine-topbar button,.vb-engine-editor button{border:1px solid #cbd5e1;background:#fff;color:#34465a;border-radius:5px;padding:5px 9px;font-size:11px}
+.vb-engine-editor{padding:8px;background:#f5f7fa;border-bottom:1px solid #dce2e8;flex:none}
+.vb-engine-editor textarea{display:block;width:100%;height:110px;resize:vertical;padding:8px;border:1px solid #cbd5e1;border-radius:5px;background:#fff;color:#26384b;font:11px/1.45 ui-monospace,monospace}
+.vb-engine-editor button{margin-top:6px;background:#6046b2;color:#fff;border-color:#6046b2}
+#vbEngineCanvas{display:block;flex:1 1 auto;width:100%;height:100%;min-height:180px;background:#fff}
+.vb-engine-message{padding:5px 9px;min-height:25px;font-size:10px;color:#66758a;background:#f5f7fa;border-top:1px solid #e0e6ed;flex:none;overflow-wrap:anywhere}
 @media(max-width:560px){.vb-tab{min-width:75px;padding:0 6px}.vb-toolbar{gap:2px;padding:4px}.vb-toolbar>button{min-width:27px}.vb-address-form button{padding:0 8px}}
 
 
@@ -239,10 +251,10 @@ const apps={
 explorer:{name:"エクスプローラー",body:'<h2>クイック アクセス</h2><div class="file-row">📁 デスクトップ</div><div class="file-row">📁 ドキュメント</div><div class="file-row">📁 ダウンロード</div><div class="file-row">🖼 ピクチャ</div><p>この画面は操作イメージを再現したサンプルです。</p>'},
 browser:{name:"Void Browser",body:`<div class="vb-shell">
  <div class="vb-tabs" id="vbTabs"></div>
- <div class="vb-toolbar"><button id="vbBack" title="戻る" disabled>←</button><button id="vbForward" title="進む" disabled>→</button><button id="vbReload" title="再読み込み">↻</button><button id="vbHome" title="ホーム">⌂</button><button id="vbExternalTop" title="外部ブラウザーで開く">↗</button>
+ <div class="vb-toolbar"><button id="vbBack" title="戻る" disabled>←</button><button id="vbForward" title="進む" disabled>→</button><button id="vbReload" title="再読み込み">↻</button><button id="vbHome" title="ホーム">⌂</button><button id="vbExternalTop" title="外部ブラウザーで開く">↗</button><button id="vbEngineToggle" class="vb-engine-toggle" type="button" title="Handow legs 独自エンジン">HL</button>
  <form id="vbAddressForm" class="vb-address-form"><input id="vbAddress" type="text" value="https://example.com" autocomplete="url" spellcheck="false" aria-label="アドレスまたは検索語"><button type="submit">移動</button></form><button id="vbBookmark" title="ブックマークに追加">☆</button></div>
  <div class="vb-bookmarkbar" id="vbBookmarkBar"></div>
- <div class="vb-page-wrap"><iframe id="vbFrame" title="Webページ" sandbox="allow-forms allow-scripts allow-popups" referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="vb-blocked" id="vbBlocked" hidden><b>このページを表示できません</b><p>サイト側がiframeでの表示を禁止している可能性があります。</p><button id="vbOpenExternal">新しいタブで開く</button></div></div>
+ <div class="vb-page-wrap"><iframe id="vbFrame" title="Webページ" sandbox="allow-forms allow-scripts allow-popups" referrerpolicy="strict-origin-when-cross-origin"></iframe><section class="vb-engine-view" id="vbEngineView" hidden><div class="vb-engine-topbar"><strong>HANDOW LEGS · 0.1.0</strong><button id="vbEngineReload" type="button">ページ再取得</button><button id="vbEngineEditToggle" type="button">HTMLソース</button><button id="vbEngineRender" type="button">再描画</button></div><div class="vb-engine-editor" id="vbEngineEditor" hidden><textarea id="vbEngineSource" spellcheck="false" aria-label="HTML source"></textarea><button id="vbEngineRenderSource" type="button">ソースを解析・描画</button></div><canvas id="vbEngineCanvas" aria-label="Handow legs rendered page"></canvas><div class="vb-engine-message" id="vbEngineMessage">Handow legs 準備完了</div></section><div class="vb-blocked" id="vbBlocked" hidden><b>このページを表示できません</b><p>サイト側がiframeでの表示を禁止している可能性があります。</p><button id="vbOpenExternal">新しいタブで開く</button></div></div>
  <div class="vb-status"><span id="vbStatus">準備完了</span><button id="vbProxySettings">プロキシ設定</button><button id="vbHistory">履歴</button><button id="vbBookmarks">ブックマーク</button></div><div class="vb-drawer" id="vbDrawer" hidden></div>
  <div class="vb-note">Scramjet 2.x対応。利用には接続可能なWispサーバーが必要です。</div></div>`},
 settings:{name:"設定",body:'<h2>Windows の設定</h2><div class="setting-row">⚙ システム　ディスプレイ、サウンド、通知</div><div class="setting-row">▣ デバイス　Bluetooth、プリンター</div><div class="setting-row">🌐 ネットワークとインターネット</div><div class="setting-row">🎨 個人用設定　背景、ロック画面、色</div><div class="setting-row">🔒 更新とセキュリティ</div>'},
@@ -418,6 +430,7 @@ async function initVoiTube(){voiActiveId=null;await voiLoad();$("voiSearch").oni
 const vbStore={read(key){try{return JSON.parse(localStorage.getItem("voidBrowser_"+key)||"[]")}catch{return[]}},write(key,value){try{localStorage.setItem("voidBrowser_"+key,JSON.stringify(value))}catch{}}};
 let vbTabs=[],vbActive=0,vbNextId=1;
 let vbScramjetController=null,vbScramjetInitPromise=null,vbScramjetKeepalive=null;
+let vbEngineRuntimePromise=null,vbEngineInstance=null;
 const VB_SJ_VERSION="2.0.67-alpha.2",VB_CONTROLLER_VERSION="0.0.14",VB_UTILS_VERSION="0.0.3";
 const VB_CDN="https://cdn.jsdelivr.net/npm/";
 const VB_SJ_BASE=VB_CDN+"@mercuryworkshop/scramjet@"+VB_SJ_VERSION+"/";
@@ -536,7 +549,7 @@ function vbCreateScramjetFrame(tab){
  tab.scramFrame.go(tab.url);
 }
 function vbNew(url="https://www.google.com/"){
- const tab={id:vbNextId++,title:"新しいタブ",url,history:[url],index:0,iframe:null,scramFrame:null};
+ const tab={id:vbNextId++,title:"新しいタブ",url,history:[url],index:0,iframe:null,scramFrame:null,engineMode:false,engineRequest:0,engineSource:""};
  if(!vbTabs.length)tab.iframe=$("vbFrame");
  vbTabs.push(tab);vbActive=vbTabs.length-1;
  if(vbScramjetController)vbCreateScramjetFrame(tab);
@@ -552,9 +565,78 @@ function vbConfigureNativeFrame(frame,url){
   :"allow-forms allow-scripts allow-popups allow-same-origin");
  return sameOrigin;
 }
+const VB_ENGINE_SAMPLE="<!doctype html><html><body><h1>Handow legs</h1><p>This document is being parsed by the independent Handow legs engine.</p><section><h2>Engine preview</h2><p>Edit this HTML source and render it again.</p></section></body></html>";
+async function vbEngineRuntime(){
+ if(!vbEngineRuntimePromise)vbEngineRuntimePromise=import("./engine/handow-legs.js").then(module=>module);
+ return vbEngineRuntimePromise;
+}
+function vbEngineMessage(message){
+ const target=$("vbEngineMessage");
+ if(target)target.textContent=message;
+}
+async function vbEngineRenderSource(source,tab=vbTabs[vbActive]){
+ if(!tab||!tab.engineMode||vbTabs[vbActive]!==tab)return;
+ try{
+  const module=await vbEngineRuntime();
+  if(!tab.engineMode||vbTabs[vbActive]!==tab)return;
+  const canvas=$("vbEngineCanvas");
+  if(!vbEngineInstance)vbEngineInstance=new module.HandowLegs();
+  vbEngineInstance.attachCanvas(canvas);
+  const result=vbEngineInstance.render(String(source),{background:"#ffffff"});
+  tab.engineSource=String(source);
+  $("vbEngineSource").value=tab.engineSource;
+  vbEngineMessage("Handow legs "+module.HL_VERSION+" · "+result.width+"×"+result.height+" · "+result.commands+" drawing commands");
+ }catch(error){
+  vbEngineMessage("描画エラー: "+error.message);
+  console.error("Handow legs renderer:",error);
+ }
+}
+async function vbEngineLoadTab(tab,force=false){
+ if(!tab||!tab.engineMode)return;
+ const request=++tab.engineRequest;
+ vbEngineMessage("ページを取得してHandow legsで解析しています…");
+ const targetUrl=new URL(tab.url,location.href);
+ let notice="";
+ let source="";
+ try{
+  if(!["http:","https:"].includes(targetUrl.protocol))throw new Error("HTTP / HTTPSのページのみ対応しています。");
+  if(targetUrl.origin!==location.origin)throw new Error("外部オリジンはCORS制限のため直接取得できません。HTMLソース欄に内容を貼り付けてください。");
+  const response=await fetch(targetUrl.href,{credentials:"same-origin",cache:force?"reload":"default"});
+  if(!response.ok)throw new Error("ページ取得に失敗しました: HTTP "+response.status);
+  source=await response.text();
+  if(source.length>2000000)throw new Error("ページが大きすぎます（上限2 MB）。");
+  if(request!==tab.engineRequest||vbTabs[vbActive]!==tab||!tab.engineMode)return;
+  tab.engineSource=source;
+  notice="同一オリジンのHTMLを取得しました。";
+ }catch(error){
+  notice=error.message;
+  if(!tab.engineSource)tab.engineSource=VB_ENGINE_SAMPLE;
+ }
+ if(request!==tab.engineRequest||vbTabs[vbActive]!==tab||!tab.engineMode)return;
+ await vbEngineRenderSource(tab.engineSource,tab);
+ if(notice)vbEngineMessage(notice+" "+$("vbEngineMessage").textContent);
+}
+async function vbEngineRenderEditor(){
+ const tab=vbTabs[vbActive];if(!tab||!tab.engineMode)return;
+ await vbEngineRenderSource($("vbEngineSource").value,tab);
+}
+
 function vbShowCurrent(){
  const tab=vbTabs[vbActive];if(!tab)return;
  $("vbAddress").value=tab.url;$("vbBlocked").hidden=true;
+ const engineView=$("vbEngineView"),engineButton=$("vbEngineToggle");
+ if(tab.engineMode){
+  vbTabs.forEach(t=>{if(t.iframe)t.iframe.hidden=true});
+  $("vbFrame").hidden=true;
+  engineView.hidden=false;
+  engineButton.classList.add("active");
+  $("vbStatus").textContent="Handow legs: "+vbTitle(tab.url);
+  if(tab.engineSource)vbEngineRenderSource(tab.engineSource,tab);
+  else vbEngineLoadTab(tab);
+  return;
+ }
+ engineView.hidden=true;
+ engineButton.classList.remove("active");
  if(vbScramjetController){
   vbCreateScramjetFrame(tab);
   vbTabs.forEach(t=>{if(t.iframe)t.iframe.hidden=t!==tab});
@@ -569,8 +651,12 @@ function vbShowCurrent(){
 function vbNavigate(url,record=true){
  const tab=vbTabs[vbActive];if(!tab)return;const target=vbResolve(url);
  if(record){tab.history=tab.history.slice(0,tab.index+1);tab.history.push(target);tab.index=tab.history.length-1}
- tab.url=target;tab.title=vbTitle(target);vbRender();
- if(vbScramjetController){vbCreateScramjetFrame(tab);tab.scramFrame.go(target);$("vbStatus").textContent="移動中: "+tab.title}else vbShowCurrent();
+ tab.url=target;tab.title=vbTitle(target);
+ if(tab.engineMode)tab.engineSource="";
+ vbRender();
+ if(tab.engineMode)vbShowCurrent();
+ else if(vbScramjetController){vbCreateScramjetFrame(tab);tab.scramFrame.go(target);$("vbStatus").textContent="移動中: "+tab.title}
+ else vbShowCurrent();
  const history=vbStore.read("history");history.unshift({url:target,title:tab.title,time:Date.now()});vbStore.write("history",history.slice(0,100));
 }
 function vbRenderBookmarkDrawer(){
@@ -605,9 +691,14 @@ function initBrowser(){
  if(vbScramjetKeepalive)clearInterval(vbScramjetKeepalive);vbScramjetKeepalive=null;
  vbTabs=[];vbActive=0;vbNextId=1;vbScramjetController=null;vbScramjetInitPromise=null;vbNew("https://example.com/");const frame=$("vbFrame");
  $("vbAddressForm").onsubmit=e=>{e.preventDefault();vbNavigate($("vbAddress").value)};
- $("vbBack").onclick=()=>{const t=vbTabs[vbActive];if(t&&t.index>0){t.index--;t.url=t.history[t.index];t.title=vbTitle(t.url);vbRender();if(vbScramjetController){vbCreateScramjetFrame(t);t.scramFrame.go(t.url)}else vbShowCurrent()}};
- $("vbForward").onclick=()=>{const t=vbTabs[vbActive];if(t&&t.index<t.history.length-1){t.index++;t.url=t.history[t.index];t.title=vbTitle(t.url);vbRender();if(vbScramjetController){vbCreateScramjetFrame(t);t.scramFrame.go(t.url)}else vbShowCurrent()}};
- $("vbReload").onclick=()=>{const t=vbTabs[vbActive];if(t&&t.scramFrame)t.scramFrame.go(t.url);else vbShowCurrent()};
+ $("vbEngineToggle").onclick=()=>{const tab=vbTabs[vbActive];if(!tab)return;tab.engineMode=!tab.engineMode;vbShowCurrent()};
+ $("vbEngineReload").onclick=()=>vbEngineLoadTab(vbTabs[vbActive],true);
+ $("vbEngineEditToggle").onclick=()=>{$("vbEngineEditor").hidden=!$("vbEngineEditor").hidden};
+ $("vbEngineRender").onclick=()=>vbEngineRenderEditor();
+ $("vbEngineRenderSource").onclick=()=>vbEngineRenderEditor();
+ $("vbBack").onclick=()=>{const t=vbTabs[vbActive];if(t&&t.index>0){t.index--;t.url=t.history[t.index];t.title=vbTitle(t.url);if(t.engineMode)t.engineSource="";vbRender();vbShowCurrent()}};
+ $("vbForward").onclick=()=>{const t=vbTabs[vbActive];if(t&&t.index<t.history.length-1){t.index++;t.url=t.history[t.index];t.title=vbTitle(t.url);if(t.engineMode)t.engineSource="";vbRender();vbShowCurrent()}};
+ $("vbReload").onclick=()=>{const t=vbTabs[vbActive];if(!t)return;if(t.engineMode)vbEngineLoadTab(t,true);else if(t.scramFrame)t.scramFrame.go(t.url);else vbShowCurrent()};
  $("vbHome").onclick=()=>vbNavigate("https://www.google.com/");
  $("vbExternalTop").onclick=()=>window.open(vbTabs[vbActive].url,"_blank","noopener");
  $("vbBookmark").onclick=()=>{const t=vbTabs[vbActive],items=vbStore.read("bookmarks");if(!items.some(x=>x.url===t.url)){items.unshift({url:t.url,title:t.title});vbStore.write("bookmarks",items.slice(0,100));$("vbStatus").textContent="ブックマークに追加しました"}else $("vbStatus").textContent="登録済みのブックマークです";vbRender()};
@@ -615,7 +706,7 @@ function initBrowser(){
  $("vbBookmarks").onclick=()=>{const d=$("vbDrawer");d.hidden=!d.hidden;if(!d.hidden)vbRenderBookmarkDrawer()};
  $("vbProxySettings").onclick=()=>{const d=$("vbDrawer");d.hidden=!d.hidden;if(!d.hidden)vbRenderProxySettings()};
  $("vbOpenExternal").onclick=()=>window.open(vbTabs[vbActive].url,"_blank","noopener");
- frame.onload=()=>{if(!vbScramjetController)$("vbStatus").textContent="通常表示: "+vbTitle(vbTabs[vbActive]?.url||"")};
+ frame.onload=()=>{if(!vbScramjetController&&!vbTabs[vbActive]?.engineMode)$("vbStatus").textContent="通常表示: "+vbTitle(vbTabs[vbActive]?.url||"")};
  frame.onerror=()=>{if(!vbScramjetController){$("vbBlocked").hidden=false;$("vbStatus").textContent="ページを読み込めません"}};
  $("vbAddress").addEventListener("keydown",e=>{if(e.key==="Escape")$("vbAddress").value=vbTabs[vbActive].url});
 }
