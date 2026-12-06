@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0078d7">
+<meta name="description" content="Handows desktop environment">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./handows-icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./handows-icon.svg">
 <title>Windows 10 Boot Simulator</title>
 <style>
 :root{font-family:"Segoe UI","Yu Gothic UI",Meiryo,sans-serif;color-scheme:dark}*{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#000}button,input{font:inherit}button{cursor:pointer}#screen{position:relative;width:100%;height:100%;min-height:320px;overflow:hidden;background:#000;color:#fff}.stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .65s ease}.stage.active{opacity:1;visibility:visible}
@@ -565,7 +569,16 @@ function vbConfigureNativeFrame(frame,url){
   :"allow-forms allow-scripts allow-popups allow-same-origin");
  return sameOrigin;
 }
-const VB_ENGINE_SAMPLE="<!doctype html><html><body><h1>Handow legs</h1><p>This document is being parsed by the independent Handow legs engine.</p><section><h2>Engine preview</h2><p>Edit this HTML source and render it again.</p></section></body></html>";
+const VB_ENGINE_SAMPLE="<!doctype html><html><body><h1>Handow legs</h1><p>This document is being parsed by the independent Handow legs engine.</p><section><h2>Engine preview</h2><p>Edit this HTML source and render it again.</p></section><script>
+// Handows PWA service worker
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js", { scope: "./", updateViaCache: "none" })
+      .catch(error => console.warn("Handows PWA service worker registration failed:", error));
+  });
+}
+</script>
+</body></html>";
 async function vbEngineRuntime(){
  if(!vbEngineRuntimePromise)vbEngineRuntimePromise=import("./engine/handow-legs.js").then(module=>module);
  return vbEngineRuntimePromise;
