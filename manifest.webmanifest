@@ -1,0 +1,28 @@
+{
+  "id": "/ng-0003/handows-pwa",
+  "name": "Handows",
+  "short_name": "Handows",
+  "description": "Handows desktop environment",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "any",
+  "background_color": "#000000",
+  "theme_color": "#0078d7",
+  "icons": [
+    {
+      "src": "./handows-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": [
+    "utilities",
+    "productivity"
+  ]
+}
