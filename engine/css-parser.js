@@ -92,7 +92,7 @@ export function matchesSelector(element,selectorOrParts){
 }
 function splitSelectors(source){return splitTopLevel(source,",").map(s=>s.trim()).filter(Boolean);}
 export function parseCSS(source){
-  const css=String(source||"").replace(/\\/\\*[\\s\\S]*?\\*\\//g,"");
+  const css=String(source||"").replace(/\/\*[\s\S]*?\*\//g,"");
   const rules=[];let i=0,order=0;
   while(i<css.length){
     while(/\\s/.test(css[i]||""))i++;
