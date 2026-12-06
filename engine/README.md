@@ -1,49 +1,45 @@
 # Handow legs
 
-**Handow legs** is an experimental, independently implemented web-engine project for Handows / Void Browser.
+**Handow legs** is an independently implemented browser-engine experiment for Handows / Void Browser.
 
-## Current version: 0.1.0
+## Current version: 0.2.0
 
-The first milestone implements a small engine core rather than claiming complete web-platform support.
+The engine owns its HTML parsing, document tree, CSS rule matching, basic layout, and Canvas painting. It does not use `DOMParser`, `innerHTML`, or an iframe to interpret the input document.
 
-- hl-core.js: custom document, element, text, and comment node classes
-- html-parser.js: HTML tokenization and custom-tree construction
-- css-parser.js: CSS declaration/rule parser and selector matcher
-- renderer.js: basic block layout and text painting through Canvas 2D
-- handow-legs.js: public engine facade
-- demo.html: standalone browser-hosted engine lab
+### Implemented
+
+- Custom document, element, text, and comment node classes
+- HTML tokenizer/parser for a deliberately limited HTML subset
+- Entity decoding for common named entities and numeric references
+- CSS declaration parsing that respects quoted strings and parentheses
+- CSS rule parsing, selector groups, specificity ordering, descendant and child combinators
+- Tag, class, ID, attribute, and a small set of structural pseudo-class selectors
+- Basic inherited style calculation and inline style priority
+- Block layout, text wrapping, margins, padding, borders, colors, and font styling
+- Initial Flexbox row/column layout with equal-width row items and gap spacing
+- Canvas 2D painting for text and basic boxes
+- Void Browser HL mode integration and a standalone Engine Lab
 
 ## Run the demo
 
-Open the engine demo at:
+Open:
 
 https://yusei82817.github.io/ng-0003/engine/demo.html
 
-Edit the HTML and CSS source and select Render. The engine parses the input into its own node tree and paints the result to a canvas. The preview does not use innerHTML, DOMParser, or an iframe to interpret the input document.
-
-## Void Browser integration
-
-Void Browser now includes an **HL** toolbar toggle.
-
-- Normal mode continues to use the existing iframe / Scramjet display path.
-- HL mode imports the Handow legs module and displays the active tab through the custom parser, custom node tree, CSS subset, layout code, and Canvas renderer.
-- Same-origin HTTP(S) pages can be fetched by the host page and passed to Handow legs.
-- The HTML source editor can be opened to paste or modify markup, then render it without executing the page's scripts.
-- The reload and browser history controls work in HL mode as well.
-
-Cross-origin page retrieval is not generally available to this web-hosted engine because of browser CORS enforcement. For those pages, paste HTML into the source editor. External stylesheets, image downloads, JavaScript execution, navigation links inside rendered pages, and standards-complete page behavior are not implemented yet.
+Edit the HTML and CSS source and select **Render**.
 
 ## Current limitations
 
-This is an early prototype, not a standards-compliant browser yet.
+This is not yet a standards-compliant browser engine. In particular:
 
-- The host browser still supplies the JavaScript execution environment and Canvas 2D graphics API.
-- No JavaScript execution, networking, image loading, forms, events, cookies, or storage for parsed pages yet.
-- CSS support is limited to basic selectors, declarations, block flow, text, colors, spacing, and simple borders.
-- Tables, flexbox, grid, positioning, floats, pseudo-classes, cascade layers, media queries, and full inline formatting are not implemented.
-- HTML error recovery and parsing behavior are intentionally much smaller than the WHATWG HTML parsing algorithm.
-- Untrusted page scripts are never executed.
+- HTML tree construction and error recovery are much smaller than the WHATWG HTML parsing algorithm.
+- CSS support is a subset. Flexbox is preliminary; Grid, full intrinsic sizing, floats, tables, positioning, transforms, animations, and media queries are not implemented.
+- Inline formatting is basic. Text shaping, advanced line breaking, bidirectional layout, and full font fallback are not implemented.
+- Images, video, external stylesheets, and web fonts are not yet loaded by the engine.
+- JavaScript execution, DOM events, navigation, cookies, and web storage are not implemented.
+- Cross-origin network access is subject to the host browser's CORS and security rules.
+- The renderer uses Canvas 2D as a host drawing surface. It does not use the host browser's HTML/CSS layout engine for the page being rendered.
 
 ## Design rule
 
-The engine owns parsing, its document tree, CSS matching, layout decisions, and painting commands. Browser APIs are used only as the host platform for the prototype. Later milestones can replace or extend the renderer, graphics backend, JavaScript VM, and network layer independently.
+The engine implements the page model and rendering decisions itself. Browser APIs are currently used as host capabilities for JavaScript module loading, Canvas drawing, and (in future stages) safe resource access. Replacing those host capabilities is a separate project from implementing web standards.
