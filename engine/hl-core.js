@@ -37,6 +37,7 @@ export class HLNode {
     const text = String(value ?? "");
     if (text) this.appendChild(new HLText(text));
   }
+  get children() { return this.childNodes.filter(node => node.nodeType === 1); }
   get firstChild() { return this.childNodes[0] || null; }
   get lastChild() { return this.childNodes[this.childNodes.length - 1] || null; }
   get parentElement() { return this.parentNode?.nodeType === 1 ? this.parentNode : null; }
