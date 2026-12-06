@@ -223,7 +223,7 @@
 (()=>{
 const stages=["boot","lock","login","desktop","bsod"];let current=0,timer=null;let activeWindowElement=null;const $=id=>(activeWindowElement&&activeWindowElement.querySelector("#"+id))||document.getElementById(id);const spinner=document.querySelector(".spinner");
 for(let i=0;i<8;i++){const d=document.createElement("i");d.style.transform="rotate("+i*45+"deg)";d.style.setProperty("--o",String(.18+i*.1));spinner.appendChild(d)}
-const startupAudio=new Audio("./handows-10-startup.mp3");startupAudio.preload="auto";startupAudio.volume=.8;let startupPlayed=false;
+const startupAudio=new Audio("./Handows%E5%85%AC%E5%BC%8F%E8%B5%B7%E5%8B%95%E9%9F%B301.mp3");startupAudio.preload="auto";startupAudio.volume=.8;let startupPlayed=false;
 
 const notificationAudio=new Audio("./Windows%20Notify.wav");notificationAudio.preload="auto";notificationAudio.volume=.7;
 function playNotificationSound(){
