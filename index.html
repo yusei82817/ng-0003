@@ -19,9 +19,9 @@
 .window-app-icon{width:22px;height:22px;object-fit:contain;margin-right:8px;display:none}
 .window-app-icon.visible{display:block}
 
-.taskbar{position:absolute;bottom:0;left:0;right:0;height:48px;background:#171717ed;display:flex;align-items:stretch;gap:0;padding:0 5px;z-index:20;backdrop-filter:blur(12px)}.task-button{height:48px;min-width:46px;border:0;background:transparent;color:#fff;display:grid;place-items:center;padding:0 10px}.task-button:hover,.task-button.selected{background:#ffffff22}.start-glyph{width:20px;height:20px;display:grid;grid-template-columns:1fr 1fr;gap:2px;transform:perspective(70px) rotateY(-8deg)}.start-glyph i{background:#fff}.search-box{align-self:center;height:36px;width:min(300px,27vw);background:#fff;color:#222;display:flex;align-items:center;gap:9px;padding:0 10px}.search-box input{border:0;outline:0;background:transparent;color:#222;width:100%;font-size:13px}.task-app{font-size:21px}.task-spacer{flex:1}.tray{display:flex;align-items:center;gap:11px;padding:0 10px;font-size:13px}.tray button{background:transparent;border:0;color:white;padding:5px}.tray button:hover{background:#ffffff22}.tray-clock{text-align:right;font-size:12px;line-height:1.35;min-width:72px}
+.taskbar{position:absolute;bottom:0;left:0;right:0;height:48px;background:#171717ed;display:flex;align-items:stretch;gap:0;padding:0 5px;z-index:20;backdrop-filter:blur(12px)}.task-button{height:48px;min-width:46px;border:0;background:transparent;color:#fff;display:grid;place-items:center;padding:0 10px}.task-button:hover,.task-button.selected{background:#ffffff22}.start-glyph{width:20px;height:20px;display:grid;grid-template-columns:1fr 1fr;gap:2px;transform:perspective(70px) rotateY(-8deg)}.start-glyph i{background:#fff}.search-box{align-self:center;height:36px;width:min(300px,27vw);background:#fff;color:#222;display:flex;align-items:center;gap:9px;padding:0 10px}.search-box input{border:0;outline:0;background:transparent;color:#222;width:100%;font-size:13px}.task-app{font-size:21px}.task-app.running{box-shadow:inset 0 -3px #8fc7ff}.task-app.selected{background:#ffffff32}.task-spacer{flex:1}.tray{display:flex;align-items:center;gap:11px;padding:0 10px;font-size:13px}.tray button{background:transparent;border:0;color:white;padding:5px}.tray button:hover{background:#ffffff22}.tray-clock{text-align:right;font-size:12px;line-height:1.35;min-width:72px}
 .start-menu{position:absolute;z-index:18;left:5px;bottom:48px;width:min(570px,calc(100vw - 10px));height:min(590px,calc(100vh - 70px));background:#202020f2;box-shadow:0 8px 35px #0008;display:none;backdrop-filter:blur(20px);border:1px solid #ffffff22}.start-menu.open{display:flex}.start-rail{width:48px;background:#171717;display:flex;flex-direction:column;align-items:center;padding:9px 0;gap:5px}.rail-btn{width:42px;height:42px;background:transparent;border:0;color:#fff;font-size:20px}.rail-btn:hover{background:#ffffff22}.start-main{flex:1;min-width:0;display:grid;grid-template-columns:minmax(150px,1fr) minmax(180px,1.15fr);gap:18px;padding:22px 18px;overflow:auto}.start-heading{font-size:13px;color:#ddd;margin:0 0 12px}.app-list{display:grid;gap:2px}.app-entry{display:flex;align-items:center;gap:10px;padding:8px 7px;border:0;background:transparent;color:#fff;text-align:left;font-size:13px}.app-entry:hover{background:#ffffff22}.app-entry span{font-size:20px;width:25px;text-align:center}.tile-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:80px;gap:5px}.tile{border:0;background:#0878c9;color:#fff;font-size:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}.tile:nth-child(3n+2){background:#1266a6}.tile:nth-child(3n){background:#4b5894}.tile:hover{filter:brightness(1.2)}.tile b{font-size:25px;font-weight:400}
-.window-layer{position:absolute;inset:0 0 48px;z-index:10;pointer-events:none}.app-window{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);width:min(720px,90vw);height:min(470px,78vh);min-height:230px;background:#f2f2f2;color:#222;box-shadow:0 10px 40px #0007;display:none;pointer-events:auto;border:1px solid #777}.app-window.open{display:flex;flex-direction:column}.window-title{height:36px;flex:none;background:#f5f5f5;display:flex;align-items:center;padding-left:12px;font-size:12px;user-select:none;cursor:move}.window-title strong{font-weight:500}.window-actions{margin-left:auto;display:flex;height:100%}.window-actions button{width:44px;border:0;background:transparent;color:#222}.window-actions button:hover{background:#ddd}.window-actions .close:hover{background:#e81123;color:#fff}.window-body{flex:1;overflow:auto;padding:22px;background:#fff}.window-body h2{font-size:22px;font-weight:400;margin:0 0 14px}.window-body p{font-size:14px;line-height:1.7}.file-row,.setting-row{padding:12px;border-bottom:1px solid #ddd;font-size:14px}.browser-bar{display:flex;gap:8px;margin-bottom:18px}
+.window-layer{position:absolute;inset:0 0 48px;z-index:10;pointer-events:none}.app-window{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);width:min(720px,90vw);height:min(470px,78vh);min-height:230px;background:#f2f2f2;color:#222;box-shadow:0 10px 40px #0007;display:none;pointer-events:auto;border:1px solid #777}.app-window.open{display:flex;flex-direction:column}.app-window.minimized{display:none}.app-window:focus-within{outline:none}.window-title{height:36px;flex:none;background:#f5f5f5;display:flex;align-items:center;padding-left:12px;font-size:12px;user-select:none;cursor:move}.window-title strong{font-weight:500}.window-actions{margin-left:auto;display:flex;height:100%}.window-actions button{width:44px;border:0;background:transparent;color:#222}.window-actions button:hover{background:#ddd}.window-actions .close:hover{background:#e81123;color:#fff}.window-body{flex:1;overflow:auto;padding:22px;background:#fff}.window-body h2{font-size:22px;font-weight:400;margin:0 0 14px}.window-body p{font-size:14px;line-height:1.7}.file-row,.setting-row{padding:12px;border-bottom:1px solid #ddd;font-size:14px}.browser-bar{display:flex;gap:8px;margin-bottom:18px}
 /* Snip & Sketch */
 .snip-app{height:100%;min-height:0;display:flex;flex-direction:column;gap:9px;margin:-22px;padding:12px;background:#252525;color:#fff}
 .snip-toolbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
@@ -221,7 +221,7 @@
 </main>
 <script>
 (()=>{
-const stages=["boot","lock","login","desktop","bsod"];let current=0,timer=null;const $=id=>document.getElementById(id);const spinner=document.querySelector(".spinner");
+const stages=["boot","lock","login","desktop","bsod"];let current=0,timer=null;let activeWindowElement=null;const $=id=>(activeWindowElement&&activeWindowElement.querySelector("#"+id))||document.getElementById(id);const spinner=document.querySelector(".spinner");
 for(let i=0;i<8;i++){const d=document.createElement("i");d.style.transform="rotate("+i*45+"deg)";d.style.setProperty("--o",String(.18+i*.1));spinner.appendChild(d)}
 const startupAudio=new Audio("./handows-10-startup.mp3");startupAudio.preload="auto";startupAudio.volume=.8;let startupPlayed=false;
 
@@ -1035,14 +1035,130 @@ function hvCleanupStreamsOnly(){if(hvCanvasStream)hvCanvasStream.getTracks().for
 function hvStopExport(){if(!hvExporting)return;hvExporting=false;cancelAnimationFrame(hvRenderFrame);if(hvRecorder&&hvRecorder.state!=="inactive")hvRecorder.stop();else hvCleanupStreamsOnly();$("hvExport").disabled=false}
 
 function closeStart(){$("startMenu").classList.remove("open");$("startButton").classList.remove("selected")}
-function openApp(key){const appIcon=$("windowAppIcon");if(appIcon){appIcon.classList.toggle("visible",key==="browser")}if(key!=="camera")cameraStop();if(key!=="snip")snipCleanup();if(key!=="handvideo")hvCleanup();const a=apps[key]||apps.about;$("windowName").textContent=a.name;$("windowBody").innerHTML=a.body;if(key==="explorer")initExplorer();if(key==="calculator")initCalculator();if(key==="paint")initPaint();if(key==="voice")initVoice();if(key==="camera")initCamera();if(key==="snip")initSnip();if(key==="handvideo")initHandVideo();if(key==="weather")initWeather();if(key==="browser")initBrowser();if(key==="voitube")initVoiTube();$("appWindow").classList.add("open");$("appWindow").style.width="min(720px,90vw)";$("appWindow").style.height="min(470px,78vh)";$("appWindow").style.left="50%";$("appWindow").style.top="48%";$("appWindow").style.transform="translate(-50%,-50%)";closeStart();$("notificationPanel").classList.remove("open")}
+const windowTemplate=$("appWindow");
+windowTemplate.hidden=true;
+const appWindows=new Map();
+let topWindowZ=30;
+function appTaskButton(key){
+ let button=document.querySelector('.taskbar [data-window-app="'+key+'"]');
+ if(button)return button;
+ button=document.createElement("button");
+ button.type="button";button.className="task-button task-app running";button.dataset.windowApp=key;
+ button.title=(apps[key]||apps.about).name;button.textContent=({browser:"🌐",explorer:"📁",calculator:"🧮",notepad:"📝",paint:"🎨",taskmgr:"📊",settings:"⚙️",camera:"📷",snip:"✂️",handvideo:"🎬",voitube:"▶️",voice:"🎙️",weather:"🌤️"}[key]||"▣");
+ button.addEventListener("click",()=>{const entry=appWindows.get(key);if(!entry)return;if(entry.element.classList.contains("open"))minimizeAppWindow(key);else focusAppWindow(key)});
+ document.querySelector(".taskbar .task-spacer").before(button);
+ return button;
+}
+function updateTaskButtons(){
+ document.querySelectorAll(".taskbar [data-app],.taskbar [data-window-app]").forEach(button=>{
+  const key=button.dataset.app||button.dataset.windowApp;
+  const entry=appWindows.get(key);
+  button.classList.toggle("running",!!entry);
+  button.classList.toggle("selected",!!entry&&entry.element===activeWindowElement&&!entry.element.classList.contains("minimized"));
+ });
+}
+function focusAppWindow(key){
+ const entry=appWindows.get(key);if(!entry)return;
+ activeWindowElement=entry.element;
+ entry.element.classList.remove("minimized");
+ entry.element.classList.add("open");
+ entry.element.style.zIndex=String(++topWindowZ);
+ updateTaskButtons();
+}
+function focusTopWindow(){
+ const visible=[...appWindows.values()].filter(entry=>entry.element.classList.contains("open")&&!entry.element.classList.contains("minimized")).sort((a,b)=>Number(b.element.style.zIndex)-Number(a.element.style.zIndex));
+ if(visible.length)focusAppWindow(visible[0].key);
+ else{activeWindowElement=null;updateTaskButtons()}
+}
+function cleanupAppWindow(key){
+ if(key==="voice")voiceStop();
+ if(key==="camera")cameraStop();
+ if(key==="snip")snipCleanup();
+ if(key==="handvideo")hvCleanup();
+}
+function minimizeAppWindow(key){
+ const entry=appWindows.get(key);if(!entry)return;
+ entry.element.classList.add("minimized");entry.element.classList.remove("open");
+ if(activeWindowElement===entry.element)focusTopWindow();
+ updateTaskButtons();
+}
+function closeAppWindow(key){
+ const entry=appWindows.get(key);if(!entry)return;
+ cleanupAppWindow(key);
+ entry.element.remove();entry.button.remove();appWindows.delete(key);
+ if(activeWindowElement===entry.element)focusTopWindow();
+ updateTaskButtons();
+}
+function attachAppWindowControls(key,element){
+ const title=element.querySelector(".window-title");
+ element.addEventListener("pointerdown",()=>focusAppWindow(key));
+ element.querySelector("#closeWindow").addEventListener("click",()=>closeAppWindow(key));
+ element.querySelector("#minWindow").addEventListener("click",()=>minimizeAppWindow(key));
+ element.querySelector("#maxWindow").addEventListener("click",()=>{
+  focusAppWindow(key);
+  if(element.dataset.max==="1"){
+   element.style.width="min(720px,90vw)";element.style.height="min(470px,78vh)";
+   element.style.left="50%";element.style.top="48%";element.style.transform="translate(-50%,-50%)";element.dataset.max="0";
+  }else{
+   element.style.width="100%";element.style.height="100%";element.style.left="0";element.style.top="0";element.style.transform="none";element.dataset.max="1";
+  }
+ });
+ let drag=null;
+ title.addEventListener("pointerdown",event=>{
+  if(event.target.closest(".window-actions")||element.dataset.max==="1")return;
+  focusAppWindow(key);
+  const rect=element.getBoundingClientRect();
+  const layer=document.getElementById("windowLayer").getBoundingClientRect();
+  drag={x:event.clientX,y:event.clientY,left:rect.left-layer.left,top:rect.top-layer.top};
+  title.setPointerCapture(event.pointerId);
+ });
+ title.addEventListener("pointermove",event=>{
+  if(!drag)return;
+  element.style.transform="none";
+  element.style.left=Math.max(0,Math.min(document.getElementById("windowLayer").clientWidth-element.offsetWidth,drag.left+event.clientX-drag.x))+"px";
+  element.style.top=Math.max(0,Math.min(document.getElementById("windowLayer").clientHeight-42,drag.top+event.clientY-drag.y))+"px";
+ });
+ const stopDrag=()=>{drag=null};
+ title.addEventListener("pointerup",stopDrag);title.addEventListener("pointercancel",stopDrag);
+}
+function openApp(key){
+ key=apps[key]?key:"about";
+ const existing=appWindows.get(key);
+ if(existing){focusAppWindow(key);closeStart();$("notificationPanel").classList.remove("open");return}
+ const app=apps[key];
+ const element=windowTemplate.cloneNode(true);
+ element.hidden=false;element.removeAttribute("id");element.id="appWindow";
+ element.style.display="";element.style.zIndex=String(++topWindowZ);
+ element.dataset.appKey=key;element.dataset.max="0";
+ element.querySelector("#windowName").textContent=app.name;
+ element.querySelector("#windowBody").innerHTML=app.body;
+ const icon=element.querySelector("#windowAppIcon");icon.classList.toggle("visible",key==="browser");
+ document.getElementById("windowLayer").appendChild(element);
+ const button=appTaskButton(key);
+ appWindows.set(key,{key,element,button});
+ attachAppWindowControls(key,element);
+ focusAppWindow(key);
+ if(key==="explorer")initExplorer();
+ if(key==="calculator")initCalculator();
+ if(key==="paint")initPaint();
+ if(key==="voice")initVoice();
+ if(key==="camera")initCamera();
+ if(key==="snip")initSnip();
+ if(key==="handvideo")initHandVideo();
+ if(key==="weather")initWeather();
+ if(key==="browser")initBrowser();
+ if(key==="voitube")initVoiTube();
+ element.style.width="min(720px,90vw)";element.style.height="min(470px,78vh)";
+ element.style.left="50%";element.style.top="48%";element.style.transform="translate(-50%,-50%)";
+ closeStart();$("notificationPanel").classList.remove("open");updateTaskButtons();
+}
 $("startButton").addEventListener("click",()=>{$("startMenu").classList.toggle("open");$("startButton").classList.toggle("selected")});
 document.querySelectorAll("[data-app]").forEach(b=>b.addEventListener("click",()=>openApp(b.dataset.app)));
-$("closeWindow").addEventListener("click",()=>{voiceStop();cameraStop();snipCleanup();hvCleanup();$("appWindow").classList.remove("open")});$("minWindow").addEventListener("click",()=>{cameraStop();snipCleanup();hvCleanup();$("appWindow").classList.remove("open")});$("maxWindow").addEventListener("click",()=>{const w=$("appWindow");if(w.dataset.max==="1"){w.style.width="min(720px,90vw)";w.style.height="min(470px,78vh)";w.style.left="50%";w.style.top="48%";w.style.transform="translate(-50%,-50%)";w.dataset.max="0"}else{w.style.width="100%";w.style.height="100%";w.style.left="0";w.style.top="0";w.style.transform="none";w.dataset.max="1"}});
+
 $("actionButton").addEventListener("click",()=>$("notificationPanel").classList.toggle("open"));document.querySelectorAll(".quick-grid button").forEach(b=>b.addEventListener("click",()=>b.classList.toggle("active")));
 $("powerBtn").addEventListener("click",()=>{closeStart();show(0)});
 $("searchInput").addEventListener("keydown",e=>{if(e.key==="Enter"){const q=e.target.value.toLowerCase();const match=Object.keys(apps).find(k=>(apps[k].name+" "+k).toLowerCase().includes(q));openApp(match||"about")}});
-$("restart").addEventListener("click",()=>{closeStart();cameraStop();snipCleanup();hvCleanup();$("appWindow").classList.remove("open");show(0)});$("next").addEventListener("click",()=>{if(current===2)enterDesktop();else show(current+1)});$("signIn").addEventListener("click",enterDesktop);
+$("restart").addEventListener("click",()=>{closeStart();for(const key of [...appWindows.keys()])closeAppWindow(key);show(0)});$("next").addEventListener("click",()=>{if(current===2)enterDesktop();else show(current+1)});$("signIn").addEventListener("click",enterDesktop);
 const desktop=$("desktop"),selection=$("desktopSelection");let selecting=false,selectStartX=0,selectStartY=0;
 desktop.addEventListener("pointerdown",e=>{
  if(current!==3||e.button!==0||!(e.target===desktop||e.target.classList.contains("wallpaper")))return;
