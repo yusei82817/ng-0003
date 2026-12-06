@@ -128,17 +128,37 @@ export class HLRenderer {
     if (style["background-color"]!=="transparent" || borderWidth>0) this.commands.push(boxCommand);
     let cursorY=contentY, inlineNodes=[];
     const flushInline=()=>{ if(inlineNodes.length){cursorY=this.drawInline(inlineNodes,contentX,cursorY,contentWidth,style);inlineNodes=[];} };
-    for (const child of element.childNodes) {
-      if (child.nodeType===3) { inlineNodes.push(child); continue; }
-      if (child.nodeType!==1) continue;
-      const childStyle=this.computeStyle(child,style);
-      if (childStyle.display==="none") continue;
-      if (childStyle.display==="block" || BLOCK_TAGS.has(child.localName)) {
-        flushInline();
-        cursorY=this.layoutBlock(child,contentX,cursorY,contentWidth,style);
-      } else inlineNodes.push(child);
+    const isFlex=style.display==="flex"||style.display==="inline-flex";
+    if(isFlex){
+      flushInline();
+      const items=element.children.filter(child=>this.computeStyle(child,style).display!=="none");
+      const direction=style["flex-direction"]||"row";
+      const row=direction!=="column"&&direction!=="column-reverse";
+      const reverse=direction==="row-reverse"||direction==="column-reverse";
+      const gap=length(style.gap||style["column-gap"]||"0",contentWidth,0,fontSize);
+      const available=Math.max(0,(row?contentWidth:Math.max(1,items.length*fontSize*1.4))-gap*Math.max(0,items.length-1));
+      const itemWidth=row?(items.length?available/items.length:contentWidth):contentWidth;
+      let maxHeight=0,flexCursorX=contentX,flexCursorY=contentY;
+      const ordered=reverse?items.slice().reverse():items;
+      for(const child of ordered){
+        const childHeight=this.layoutBlock(child,row?flexCursorX:contentX,row?contentY:flexCursorY,row?itemWidth:contentWidth,style);
+        if(row){maxHeight=Math.max(maxHeight,childHeight-contentY);flexCursorX+=itemWidth+gap;}
+        else flexCursorY=childHeight+gap;
+      }
+      cursorY=row?contentY+maxHeight:flexCursorY-(items.length?gap:0);
+    }else{
+      for (const child of element.childNodes) {
+        if (child.nodeType===3) { inlineNodes.push(child); continue; }
+        if (child.nodeType!==1) continue;
+        const childStyle=this.computeStyle(child,style);
+        if (childStyle.display==="none") continue;
+        if (childStyle.display==="block" || BLOCK_TAGS.has(child.localName)) {
+          flushInline();
+          cursorY=this.layoutBlock(child,contentX,cursorY,contentWidth,style);
+        } else inlineNodes.push(child);
+      }
+      flushInline();
     }
-    flushInline();
     const naturalHeight=cursorY-contentY;
     const declaredHeight=style.height && style.height!=="auto" ? length(style.height,availableWidth,0,fontSize) : 0;
     const contentHeight=Math.max(naturalHeight,declaredHeight);
@@ -179,6 +199,6 @@ export class HLRenderer {
         this.context.fillText(command.text,command.x,command.y);
       }
     }
-    return {version:"0.1.0",width,height,commands:this.commands.length};
+    return {version:"0.2.0",width,height,commands:this.commands.length};
   }
 }
