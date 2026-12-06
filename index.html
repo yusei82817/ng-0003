@@ -1042,6 +1042,8 @@ let topWindowZ=30;
 function appTaskButton(key){
  let button=document.querySelector('.taskbar [data-window-app="'+key+'"]');
  if(button)return button;
+ button=document.querySelector('.taskbar [data-app="'+key+'"]');
+ if(button){button.onclick=()=>{const entry=appWindows.get(key);if(!entry)return;if(entry.element.classList.contains("open"))minimizeAppWindow(key);else focusAppWindow(key)};return button}
  button=document.createElement("button");
  button.type="button";button.className="task-button task-app running";button.dataset.windowApp=key;
  button.title=(apps[key]||apps.about).name;button.textContent=({browser:"🌐",explorer:"📁",calculator:"🧮",notepad:"📝",paint:"🎨",taskmgr:"📊",settings:"⚙️",camera:"📷",snip:"✂️",handvideo:"🎬",voitube:"▶️",voice:"🎙️",weather:"🌤️"}[key]||"▣");
@@ -1084,10 +1086,12 @@ function minimizeAppWindow(key){
 }
 function closeAppWindow(key){
  const entry=appWindows.get(key);if(!entry)return;
+ const wasActive=activeWindowElement;
+ activeWindowElement=entry.element;
  cleanupAppWindow(key);
  entry.element.remove();entry.button.remove();appWindows.delete(key);
- if(activeWindowElement===entry.element)focusTopWindow();
- updateTaskButtons();
+ if(wasActive===entry.element)focusTopWindow();
+ else{activeWindowElement=wasActive;updateTaskButtons()}
 }
 function attachAppWindowControls(key,element){
  const title=element.querySelector(".window-title");
