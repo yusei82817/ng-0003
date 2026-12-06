@@ -21,6 +21,18 @@ https://yusei82817.github.io/ng-0003/engine/demo.html
 
 Edit the HTML and CSS source and select Render. The engine parses the input into its own node tree and paints the result to a canvas. The preview does not use innerHTML, DOMParser, or an iframe to interpret the input document.
 
+## Void Browser integration
+
+Void Browser now includes an **HL** toolbar toggle.
+
+- Normal mode continues to use the existing iframe / Scramjet display path.
+- HL mode imports the Handow legs module and displays the active tab through the custom parser, custom node tree, CSS subset, layout code, and Canvas renderer.
+- Same-origin HTTP(S) pages can be fetched by the host page and passed to Handow legs.
+- The HTML source editor can be opened to paste or modify markup, then render it without executing the page's scripts.
+- The reload and browser history controls work in HL mode as well.
+
+Cross-origin page retrieval is not generally available to this web-hosted engine because of browser CORS enforcement. For those pages, paste HTML into the source editor. External stylesheets, image downloads, JavaScript execution, navigation links inside rendered pages, and standards-complete page behavior are not implemented yet.
+
 ## Current limitations
 
 This is an early prototype, not a standards-compliant browser yet.
