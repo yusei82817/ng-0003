@@ -1,11 +1,12 @@
 const formatDuration = (seconds) => {
+  if (typeof seconds === "string" && /^\d{1,2}:\d{2}$/.test(seconds.trim())) return "TIME " + seconds.trim();
   if (!Number.isFinite(Number(seconds)) || Number(seconds) <= 0) return "TIME --:--";
   const total = Math.floor(Number(seconds));
   return "TIME " + String(Math.floor(total / 60)).padStart(2, "0") + ":" + String(total % 60).padStart(2, "0");
 };
 
 const getLevelLabel = (difficulties = {}) => {
-  const values = Object.values(difficulties).filter(value => Number.isFinite(Number(value)));
+  const values = Object.values(difficulties || {}).filter(value => Number.isFinite(Number(value)));
   if (!values.length) return "LEVEL --";
   return "LV " + values.join(" / ");
 };
@@ -23,6 +24,7 @@ export function renderSongCards(songs = []) {
   list.querySelectorAll(".song-card:not(#song-card-template)").forEach(card => card.remove());
   count.textContent = String(songs.length);
   empty.hidden = songs.length > 0;
+  empty.style.display = songs.length > 0 ? "none" : "";
 
   songs.forEach(song => {
     if (!song || !song.id || !song.title) return;
@@ -46,7 +48,7 @@ export function renderSongCards(songs = []) {
     artist.textContent = song.artist || "Unknown Artist";
     bpm.textContent = Number.isFinite(Number(song.bpm)) && Number(song.bpm) > 0 ? "BPM " + song.bpm : "BPM --";
     duration.textContent = formatDuration(song.duration);
-    level.textContent = getLevelLabel(song.difficulties);
+    level.textContent = getLevelLabel(song.difficulty || song.difficulties);
 
     if (song.jacket) {
       jacket.src = song.jacket;
