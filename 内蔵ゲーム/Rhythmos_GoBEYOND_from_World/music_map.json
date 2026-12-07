@@ -3,5 +3,22 @@
   "game": "Rhythmos GoBEYOND from World",
   "shortName": "RhythmosGW",
   "updatedAt": "",
-  "songs": []
+  "songs": [
+    {
+  "id": "song001",
+  "title": "スターライトパフェ",
+  "artist": "BGMer",
+  "bpm": 88.5,
+  "duration": "02:47",
+  "audio": "assets/music/スターライトパフェ.mp3",
+  "jacket": "assets/jackets/スターライトパフェ.png",
+  "background": "assets/backgrounds/default.png",
+  "difficulty": {
+    "easy": 2,
+    "normal": 4,
+    "hard": 6,
+    "expert": 8
+  }
+}
+  ]
 }
