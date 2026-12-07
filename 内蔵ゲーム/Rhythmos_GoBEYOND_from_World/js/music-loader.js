@@ -1,6 +1,6 @@
 import { renderSongCards } from "./song-card.js";
 
-const MUSIC_MAP_URL = "../music_map.json";
+const MUSIC_MAP_URL = "./music_map.json";
 let lastMapSignature = "";
 
 function showLoadError(error) {
