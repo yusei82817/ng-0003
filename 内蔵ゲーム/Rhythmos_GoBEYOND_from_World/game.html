@@ -424,7 +424,9 @@ function initGame(src, mode, bgImage=''){
 
     container.className = '';
 
-    gameBg.style.backgroundImage = '';
+    // Apply the selected song's background image.
+    gameBg.style.backgroundImage = bgImage ? 'url("' + bgImage + '")' : '';
+    gameBg.style.opacity = bgImage ? '0.5' : '0';
 
 
 
