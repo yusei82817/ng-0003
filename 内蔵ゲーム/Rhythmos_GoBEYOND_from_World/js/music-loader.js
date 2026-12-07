@@ -1,6 +1,7 @@
 import { renderSongCards } from "./song-card.js";
 
 const MUSIC_MAP_URL = "../music_map.json";
+let lastMapSignature = "";
 
 function showLoadError(error) {
   const list = document.getElementById("song-list");
@@ -24,7 +25,11 @@ export async function loadMusicMap() {
       throw new TypeError("music_map.json must contain a songs array.");
     }
 
-    renderSongCards(musicMap.songs);
+    const signature = JSON.stringify(musicMap.songs);
+    if (signature !== lastMapSignature) {
+      renderSongCards(musicMap.songs);
+      lastMapSignature = signature;
+    }
     const empty = document.getElementById("song-empty");
     if (empty) {
       empty.className = "song-empty";
@@ -40,4 +45,6 @@ export async function loadMusicMap() {
 document.addEventListener("DOMContentLoaded", () => {
   loadMusicMap();
   document.getElementById("refresh-songs")?.addEventListener("click", loadMusicMap);
+  // Keep the catalogue synchronized while the selection screen remains open.
+  window.setInterval(loadMusicMap, 30000);
 });
