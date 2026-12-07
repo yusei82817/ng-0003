@@ -1,6 +1,7 @@
 import { renderSongCards } from "./song-card.js";
 
-const MUSIC_MAP_URL = "./music_map.json";
+// Resolve from this module file, not the document URL (also works inside Handows iframe).
+const MUSIC_MAP_URL = new URL("../music_map.json", import.meta.url);
 let lastMapSignature = "";
 
 function showLoadError(error) {
@@ -18,7 +19,7 @@ function showLoadError(error) {
 export async function loadMusicMap() {
   try {
     const response = await fetch(MUSIC_MAP_URL, { cache: "no-store" });
-    if (!response.ok) throw new Error("HTTP " + response.status);
+    if (!response.ok) throw new Error("HTTP " + response.status + " (" + response.url + ")");
 
     const musicMap = await response.json();
     if (!musicMap || !Array.isArray(musicMap.songs)) {
