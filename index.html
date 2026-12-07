@@ -8,7 +8,7 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./handows-icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./handows-icon.svg">
-<title>Windows 10 Boot Simulator</title>
+<title>Handows Desktop</title>
 <style>
 :root{font-family:"Segoe UI","Yu Gothic UI",Meiryo,sans-serif;color-scheme:dark}*{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#000}button,input{font:inherit}button{cursor:pointer}#screen{position:relative;width:100%;height:100%;min-height:320px;overflow:hidden;background:#000;color:#fff}.stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .65s ease}.stage.active{opacity:1;visibility:visible}
 #boot{background:#000;flex-direction:column;gap:42px}.windows-logo{width:66px;height:66px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:4px;transform:perspective(120px) rotateY(-8deg)}.windows-logo span{background:#fff}.spinner{width:28px;height:28px;position:relative;animation:spin 1.15s linear infinite}.spinner i{position:absolute;left:12px;top:0;width:4px;height:4px;border-radius:50%;background:#fff;transform-origin:2px 14px;opacity:var(--o)}@keyframes spin{to{transform:rotate(360deg)}}
@@ -184,7 +184,7 @@
 <style>.settings-app{display:flex;height:100%;min-height:100%;margin:-22px;background:#f5f6f8;color:#202124;font-size:13px}.settings-nav{width:210px;flex:none;background:#eef1f5;padding:16px 10px;display:flex;flex-direction:column;gap:5px}.settings-brand{font-size:16px;font-weight:600;padding:8px}.settings-nav input{padding:9px;border:1px solid #bbc4ce;margin:5px 0 10px}.settings-nav button{text-align:left;padding:10px;border:0;background:transparent;color:#222}.settings-nav button.active{background:#dcecff;border-left:3px solid #0878d7}.settings-main{padding:24px;overflow:auto;flex:1;min-width:0}.settings-main h2{font-size:23px;font-weight:400;margin:0 0 5px}.hs-sub{color:#68727e;margin:0 0 18px}.hs-card{max-width:720px;background:white;border:1px solid #e0e4e9;border-radius:5px;padding:16px;margin:0 0 14px}.hs-card h3{margin:0 0 12px;font-size:15px}.hs-row{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid #edf0f3}.hs-row:first-of-type{border-top:0}.hs-row>div:first-child{flex:1}.hs-help{font-size:11px;color:#68727e;line-height:1.5;margin-top:4px}.hs-range{width:min(220px,35%);accent-color:#0878d7}.hs-value{width:40px;text-align:right}.hs-btn{padding:7px 12px;border:1px solid #b8c1cc;background:white;color:#222;border-radius:3px}.hs-primary{background:#0878d7;color:white;border-color:#0878d7}.hs-status{padding:10px;background:#edf5fc;border-left:3px solid #0878d7;margin:10px 0;overflow-wrap:anywhere}@media(max-width:600px){.settings-nav{width:145px;padding:8px 5px}.settings-nav button{font-size:11px;padding:8px 4px}.settings-main{padding:14px 9px}.hs-row{flex-wrap:wrap}}</style>
 </head>
 <body>
-<main id="screen" aria-label="Windows 10起動シミュレーター">
+<main id="screen" aria-label="Handows デスクトップ環境">
 
 <section id="boot" class="stage active" aria-label="起動中"><div class="windows-logo" aria-hidden="true"><span></span><span></span><span></span><span></span></div><div class="spinner" aria-hidden="true"></div><div class="hint">起動しています…</div></section>
 <section id="lock" class="stage" aria-label="ロック画面"><div class="lock-content"><div class="clock" id="clock">08:00</div><div class="date" id="date">12月4日 金曜日</div></div><div class="hint">クリックまたは Enter キーでサインイン画面へ</div></section>
@@ -1141,7 +1141,7 @@ function attachAppWindowControls(key,element){
  element.querySelector("#maxWindow").addEventListener("click",()=>{
   focusAppWindow(key);
   if(element.dataset.max==="1"){
-   if(key==="rhythmosgw"){element.style.width="min(1180px,96vw)";element.style.height="min(790px,90vh)"}else{element.style.width="min(720px,90vw)";element.style.height="min(470px,78vh)"}
+   if(key==="rhythmosgw"){element.style.width="min(1180px,calc(100vw - 32px))";element.style.height="min(790px,calc(100vh - 80px))"}else{element.style.width="min(720px,90vw)";element.style.height="min(470px,78vh)"}
    element.style.left="50%";element.style.top="48%";element.style.transform="translate(-50%,-50%)";element.dataset.max="0";
   }else{
    element.style.width="100%";element.style.height="100%";element.style.left="0";element.style.top="0";element.style.transform="none";element.dataset.max="1";
@@ -1193,7 +1193,7 @@ function openApp(key){
  if(key==="weather")initWeather();
  if(key==="browser")initBrowser();
  if(key==="voitube")initVoiTube();
- element.style.width="min(720px,90vw)";element.style.height="min(470px,78vh)";
+ if(key==="rhythmosgw"){element.style.width="min(1180px,calc(100vw - 32px))";element.style.height="min(790px,calc(100vh - 80px))"}else{element.style.width="min(720px,90vw)";element.style.height="min(470px,78vh)"}
  element.style.left="50%";element.style.top="48%";element.style.transform="translate(-50%,-50%)";
  closeStart();$("notificationPanel").classList.remove("open");updateTaskButtons();
 }
