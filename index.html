@@ -233,7 +233,7 @@ function playStartupSound(){
 function enterDesktop(){show(3);playStartupSound()}
 function updateClock(){const n=new Date();const t=n.toLocaleTimeString("ja-JP",{hour:"2-digit",minute:"2-digit",hour12:false});$("clock").textContent=t;$("taskClock").textContent=t;$("date").textContent=n.toLocaleDateString("ja-JP",{month:"long",day:"numeric",weekday:"long"});$("taskDate").textContent=n.toLocaleDateString("ja-JP",{year:"numeric",month:"2-digit",day:"2-digit"})}
 const apps={
-rhythmosgw:{name:"Rhythmos GoBEYOND from World",body:'<div class="rhythmosgw-app"><iframe src="./内蔵ゲーム/Rhythmos_GoBEYOND_from_World/game.html" title="Rhythmos GoBEYOND from World" allow="autoplay; fullscreen" allowfullscreen></iframe></div>'},
+rhythmosgw:{name:"Rhythmos GoBEYOND from World",body:'<div class="rhythmosgw-app"><iframe src="./内蔵ゲーム/Rhythmos_GoBEYOND_from_World/game.html?v=20261207-2" title="Rhythmos GoBEYOND from World" allow="autoplay; fullscreen" allowfullscreen></iframe></div>'},
 explorer:{name:"エクスプローラー",body:'<h2>クイック アクセス</h2><div class="file-row">📁 デスクトップ</div><div class="file-row">📁 ドキュメント</div><div class="file-row">📁 ダウンロード</div><div class="file-row">🖼 ピクチャ</div><p>この画面は操作イメージを再現したサンプルです。</p>'},
 browser:{name:"Void Browser",body:`<div class="vb-shell">
  <div class="vb-tabs" id="vbTabs"></div>
