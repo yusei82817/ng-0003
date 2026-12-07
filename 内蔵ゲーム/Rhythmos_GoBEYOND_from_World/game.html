@@ -682,48 +682,21 @@ function update(){
 
 bgm.addEventListener('ended',()=>{
 
-
     isPlaying = false;
 
-
-
     activeNotes.forEach(note=>{
-
         note.el.remove();
-
     });
-
-
 
     activeNotes = [];
 
+    // Preserve the final score and judgment counts before leaving gameplay.
+    localStorage.setItem("score", score);
+    localStorage.setItem("perfect", perfect);
+    localStorage.setItem("great", great);
+    localStorage.setItem("miss", miss);
 
-
-    score = 0;
-
-    combo = 0;
-
-
-
-    scoreEl.innerText="000000";
-
-    comboEl.innerText="";
-
-    judgeEl.innerText="";
-
-
-
-    /*
-      曲終了後ロード画面へ
-    */
-
-localStorage.setItem("score", score);
-localStorage.setItem("perfect", perfect);
-localStorage.setItem("great", great);
-localStorage.setItem("miss", miss);
-
-location.href="result.html";
-
+    location.href="result.html";
 
 });
 
