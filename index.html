@@ -262,7 +262,7 @@ browser:{name:"Void Browser",body:`<div class="vb-shell">
  <div class="vb-page-wrap"><iframe id="vbFrame" title="Webページ" sandbox="allow-forms allow-scripts allow-popups" referrerpolicy="strict-origin-when-cross-origin"></iframe><section class="vb-engine-view" id="vbEngineView" hidden><div class="vb-engine-topbar"><strong>HANDOW LEGS · 0.2.0</strong><button id="vbEngineReload" type="button">ページ再取得</button><button id="vbEngineEditToggle" type="button">HTMLソース</button><button id="vbEngineRender" type="button">再描画</button></div><div class="vb-engine-editor" id="vbEngineEditor" hidden><textarea id="vbEngineSource" spellcheck="false" aria-label="HTML source"></textarea><button id="vbEngineRenderSource" type="button">ソースを解析・描画</button></div><canvas id="vbEngineCanvas" aria-label="Handow legs rendered page"></canvas><div class="vb-engine-message" id="vbEngineMessage">Handow legs 準備完了</div></section><div class="vb-blocked" id="vbBlocked" hidden><b>このページを表示できません</b><p>サイト側がiframeでの表示を禁止している可能性があります。</p><button id="vbOpenExternal">新しいタブで開く</button></div></div>
  <div class="vb-status"><span id="vbStatus">準備完了</span><button id="vbProxySettings">プロキシ設定</button><button id="vbHistory">履歴</button><button id="vbBookmarks">ブックマーク</button></div><div class="vb-drawer" id="vbDrawer" hidden></div>
  <div class="vb-note">Scramjet 2.x対応。利用には接続可能なWispサーバーが必要です。</div></div>`},
-settings:{name:"設定",body:'<h2>Handows の設定</h2><div class="setting-row">⚙ システム　ディスプレイ、サウンド、通知</div><div class="setting-row">▣ デバイス　Bluetooth、プリンター</div><div class="setting-row">🌐 ネットワークとインターネット</div><div class="setting-row">🎨 個人用設定　背景、ロック画面、色</div><div class="setting-row">🔒 更新とセキュリティ</div>'},
+settings:{name:"設定",body:'<div class="settings-app"><aside class="settings-nav"><div class="settings-brand">⚙ Handows の設定</div><input id="hsSearch" placeholder="設定を検索"><button data-hs-tab="system" class="active">🖥️ システム</button><button data-hs-tab="devices">ᛒ Bluetooth・デバイス</button><button data-hs-tab="network">🌐 ネットワーク</button><button data-hs-tab="personal">🎨 個人用設定</button><button data-hs-tab="privacy">🔒 プライバシー</button><button data-hs-tab="about">ℹ️ 詳細情報</button></aside><main id="hsMain" class="settings-main"></main></div>'},
 about:{name:"このデモについて",body:'<h2>Windows 10 Boot Simulator</h2><p>起動ロゴからロック画面、サインイン、デスクトップまでをブラウザー上で再現する非公式デモです。</p><p>実際のWindows OSやMicrosoftのサービスには接続していません。</p>'},
 mail:{name:"メール",body:'<h2>メール</h2><p>受信トレイは空です。</p>'},photos:{name:"フォト",body:'<h2>フォト</h2><p>表示できる写真はありません。</p>'},calendar:{name:"カレンダー",body:'<h2>カレンダー</h2><p>'+new Date().toLocaleDateString("ja-JP",{dateStyle:"full"})+'</p>'},store:{name:"ストア",body:'<h2>Microsoft Store 風デモ</h2><p>アプリの一覧表示を模したサンプル画面です。</p>'},
 handvideo:{name:"Hand Video",body:`<div class="handvideo-app">
@@ -1039,6 +1039,60 @@ async function hvExport(){
 function hvCleanupStreamsOnly(){if(hvCanvasStream)hvCanvasStream.getTracks().forEach(t=>t.stop());if(hvAudioStream)hvAudioStream.getTracks().forEach(t=>t.stop());hvCanvasStream=null;hvAudioStream=null;cancelAnimationFrame(hvRenderFrame);hvRenderFrame=0}
 function hvStopExport(){if(!hvExporting)return;hvExporting=false;cancelAnimationFrame(hvRenderFrame);if(hvRecorder&&hvRecorder.state!=="inactive")hvRecorder.stop();else hvCleanupStreamsOnly();$("hvExport").disabled=false}
 
+
+const HS_PREF_KEY="handows_settings_v1";
+function hsGetPrefs(){try{return JSON.parse(localStorage.getItem(HS_PREF_KEY)||"{}")}catch(_){return {}}}
+function hsStore(patch){localStorage.setItem(HS_PREF_KEY,JSON.stringify({...hsGetPrefs(),...patch}))}
+function hsEsc(v){return String(v||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+let hsBluetoothDevice=null;
+function initSettings(){
+ const root=$("windowBody"),main=$("hsMain"),p=hsGetPrefs();
+ const views={
+ system:["システム","ディスプレイとサウンドを設定します。",'<section class="hs-card"><h3>ディスプレイ</h3><div class="hs-row"><div><b>画面の明るさ</b><div class="hs-help">Handows画面内の表示輝度です。端末本体のバックライトは変更できません。</div></div><input id="hsBrightness" class="hs-range" type="range" min="20" max="100" value="'+(p.brightness??100)+'"><span class="hs-value" id="hsBrightnessValue">'+(p.brightness??100)+'%</span></div></section><section class="hs-card"><h3>サウンド</h3><div class="hs-row"><div><b>アプリの音量</b><div class="hs-help">起動音・通知音・Handows内のメディアに適用。OS全体の音量は変更しません。</div></div><input id="hsVolume" class="hs-range" type="range" min="0" max="100" value="'+(p.volume??80)+'"><span class="hs-value" id="hsVolumeValue">'+(p.volume??80)+'%</span></div><div class="hs-row"><div><b>起動音</b></div><button class="hs-btn" id="hsTestStartup">▶ テスト再生</button></div><div class="hs-row"><div><b>通知音</b></div><button class="hs-btn" id="hsTestNotify">▶ テスト再生</button></div></section>'],
+ devices:["デバイス","Bluetoothなど、対応する周辺機器を管理します。",'<section class="hs-card"><h3>Bluetooth</h3><div class="hs-row"><div><b>デバイスを追加</b><div class="hs-help">Web Bluetooth APIを使って、選択した機器への接続を試みます。</div></div><button class="hs-btn hs-primary" id="hsBluetoothPick">＋ デバイスを追加</button></div><div class="hs-status" id="hsBluetoothStatus">状態を確認しています…</div><div id="hsBluetoothDevice"></div><p class="hs-help">Web Bluetoothではバックグラウンドの周辺機器スキャンやBluetooth無線のON/OFF切替はできません。デバイス選択にはユーザー操作が必要です。</p></section>'],
+ network:["ネットワークとインターネット","ブラウザーが公開する接続状態を表示します。",'<section class="hs-card"><h3>接続状態</h3><div class="hs-row"><div><b>インターネット接続</b></div><strong id="hsOnline"></strong></div><div class="hs-row"><div><b>接続タイプ</b></div><strong id="hsConnection"></strong></div><button class="hs-btn" id="hsRefreshNetwork">更新</button></section><section class="hs-card"><h3>ネットワーク設定</h3><p class="hs-help">Wi-FiのSSID、パスワード、DNSなど端末のネットワーク設定はWebアプリから直接変更できません。OSの設定を使用してください。</p></section>'],
+ personal:["個人用設定","Handowsの外観を調整します。",'<section class="hs-card"><h3>アクセントカラー</h3><div class="hs-row"><div><b>テーマカラー</b></div><input id="hsAccent" type="color" value="'+hsEsc(p.accent||"#0078d7")+'"></div></section>'],
+ privacy:["プライバシー","このブラウザー内に保存される設定を管理します。",'<section class="hs-card"><h3>アプリデータ</h3><p class="hs-help">明るさ・音量・テーマカラーはこのオリジンのLocalStorageに保存されます。</p><button class="hs-btn" id="hsReset">表示設定を初期化</button></section><section class="hs-card"><h3>権限</h3><p class="hs-help">Bluetooth、カメラ、マイク、位置情報などの許可はブラウザー側で管理されます。</p></section>'],
+ about:["詳細情報","このHandows環境について",'<section class="hs-card"><h3>Handows</h3><div class="hs-row"><div>エディション</div><b>Handows Web Edition</b></div><div class="hs-row"><div>実行環境</div><b>Web / PWA</b></div><div class="hs-row"><div>ブラウザー</div><span>'+hsEsc(navigator.userAgent.slice(0,90))+'</span></div></section>']
+ };
+ function applyBrightness(v){const n=Math.max(20,Math.min(100,+v));$("screen").style.filter="brightness("+(n/100)+")";$("hsBrightnessValue").textContent=n+"%";hsStore({brightness:n})}
+ function applyVolume(v){const n=Math.max(0,Math.min(100,+v)),f=n/100;startupAudio.volume=.8*f;notificationAudio.volume=.7*f;document.querySelectorAll("#windowLayer audio,#windowLayer video").forEach(el=>el.volume=f);$("hsVolumeValue").textContent=n+"%";hsStore({volume:n})}
+ function network(){const c=navigator.connection||navigator.mozConnection||navigator.webkitConnection;$("hsOnline").textContent=navigator.onLine?"オンライン":"オフライン";$("hsConnection").textContent=c?[c.type,c.effectiveType,c.downlink?c.downlink+" Mbps":""].filter(Boolean).join(" / ")||"情報なし":"接続種別APIに未対応"}
+ async function bluetooth(){
+  const status=$("hsBluetoothStatus"),pick=$("hsBluetoothPick");
+  if(!navigator.bluetooth){status.textContent="このブラウザーはWeb Bluetooth APIに未対応です。対応するChrome系ブラウザーのHTTPS環境で利用してください。";pick.disabled=true;return}
+  try{status.textContent=await navigator.bluetooth.getAvailability()?"Bluetooth機能を利用できる可能性があります。":"Bluetoothアダプターが利用できないか無効です。"}catch(_){status.textContent="Bluetoothの利用可否を取得できません。"}
+  pick.onclick=async()=>{
+   status.textContent="デバイス選択を待っています…";
+   try{
+    const d=await navigator.bluetooth.requestDevice({acceptAllDevices:true});hsBluetoothDevice=d;
+    d.addEventListener("gattserverdisconnected",()=>{const e=$("hsBluetoothStatus");if(e)e.textContent="切断されました: "+(d.name||"名称不明")});
+    if(d.gatt){try{await d.gatt.connect();status.textContent="GATT接続済み: "+(d.name||"名称不明")}catch(e){status.textContent="選択済みですが接続できません: "+e.message}}
+    else status.textContent="選択しました: "+(d.name||"名称不明")+"。GATT接続非対応です。";
+    $("hsBluetoothDevice").innerHTML='<div class="hs-status"><b>'+hsEsc(d.name||"名称不明")+'</b><br><small>'+hsEsc(d.id)+'</small><br><button class="hs-btn" id="hsDisconnect">切断</button></div>';
+    $("hsDisconnect").onclick=()=>{if(d.gatt?.connected)d.gatt.disconnect();$("hsBluetoothDevice").innerHTML="";status.textContent="切断しました。"};
+   }catch(e){status.textContent=e.name==="NotFoundError"?"デバイス選択はキャンセルされました。":"Bluetoothエラー: "+e.message}
+  };
+ }
+ function show(key){
+  const v=views[key]||views.system;main.innerHTML="<h2>"+v[0]+"</h2><p class='hs-sub'>"+v[1]+"</p>"+v[2];
+  root.querySelectorAll("[data-hs-tab]").forEach(b=>b.classList.toggle("active",b.dataset.hsTab===key));
+  if(key==="system"){
+   $("hsBrightness").oninput=e=>applyBrightness(e.target.value);$("hsVolume").oninput=e=>applyVolume(e.target.value);
+   $("hsTestStartup").onclick=()=>{startupAudio.currentTime=0;startupAudio.play().catch(()=>{})};
+   $("hsTestNotify").onclick=()=>{const a=notificationAudio.cloneNode();a.volume=notificationAudio.volume;a.play().catch(()=>{})};
+   applyBrightness(p.brightness??100);applyVolume(p.volume??80);
+  }
+  if(key==="devices")bluetooth();
+  if(key==="network"){$("hsRefreshNetwork").onclick=network;network()}
+  if(key==="personal")$("hsAccent").oninput=e=>{document.documentElement.style.setProperty("--handows-accent",e.target.value);hsStore({accent:e.target.value})};
+  if(key==="privacy")$("hsReset").onclick=()=>{if(confirm("Handowsの表示設定を初期化しますか？")){localStorage.removeItem(HS_PREF_KEY);location.reload()}};
+ }
+ root.querySelectorAll("[data-hs-tab]").forEach(b=>b.onclick=()=>show(b.dataset.hsTab));
+ $("hsSearch").oninput=e=>{const q=e.target.value.toLowerCase();root.querySelectorAll("[data-hs-tab]").forEach(b=>b.hidden=!!q&&!b.textContent.toLowerCase().includes(q))};
+ show("system");
+}
+
 function closeStart(){$("startMenu").classList.remove("open");$("startButton").classList.remove("selected")}
 const windowTemplate=$("appWindow");
 windowTemplate.hidden=true;
@@ -1147,7 +1201,8 @@ function openApp(key){
  appWindows.set(key,{key,element,button});
  attachAppWindowControls(key,element);
  focusAppWindow(key);
- if(key==="explorer")initExplorer();
+ if(key==="settings")initSettings();
+  if(key==="explorer")initExplorer();
  if(key==="calculator")initCalculator();
  if(key==="paint")initPaint();
  if(key==="voice")initVoice();
