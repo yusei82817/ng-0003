@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Rhythmos OP</title>
+
+
+<style>
+
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+
+body {
+
+    width:100vw;
+    height:100vh;
+
+    background:#000;
+
+    overflow:hidden;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    color:white;
+
+    font-family:
+    "Share Tech Mono",
+    monospace;
+
+}
+
+
+
+#logo {
+
+    position:absolute;
+
+    font-size:60px;
+
+    letter-spacing:8px;
+
+    text-shadow:
+    0 0 10px cyan,
+    0 0 30px cyan;
+
+}
+
+
+
+.hidden {
+
+    opacity:0;
+
+}
+
+
+
+.show {
+
+    animation:
+    fadeIn 0.5s forwards;
+
+}
+
+
+
+.glitch {
+
+    animation:
+    glitch 0.15s infinite;
+
+}
+
+
+
+@keyframes fadeIn {
+
+
+    from {
+
+        opacity:0;
+
+        transform:scale(0.8);
+
+    }
+
+
+    to {
+
+        opacity:1;
+
+        transform:scale(1);
+
+    }
+
+
+}
+
+
+
+@keyframes glitch {
+
+
+    0% {
+
+        transform:
+        translate(0);
+
+        filter:
+        hue-rotate(0deg);
+
+    }
+
+
+
+    25% {
+
+        transform:
+        translate(-8px,3px);
+
+        filter:
+        hue-rotate(90deg);
+
+    }
+
+
+
+    50% {
+
+        transform:
+        translate(8px,-3px);
+
+        filter:
+        hue-rotate(180deg);
+
+    }
+
+
+
+    75% {
+
+        transform:
+        translate(-4px,2px);
+
+        filter:
+        hue-rotate(270deg);
+
+    }
+
+
+
+    100% {
+
+        transform:
+        translate(0);
+
+        filter:
+        hue-rotate(360deg);
+
+    }
+
+
+}
+
+
+
+#rhythmos {
+
+
+    font-size:90px;
+
+    letter-spacing:15px;
+
+    text-shadow:
+
+    0 0 15px #00f2ff,
+
+    0 0 50px #00f2ff;
+
+
+}
+
+
+
+.flash {
+
+    animation:
+    flash 0.3s;
+
+}
+
+
+
+@keyframes flash {
+
+
+    0% {
+
+        background:white;
+
+    }
+
+
+    100% {
+
+        background:black;
+
+    }
+
+
+}
+
+
+</style>
+
+</head>
+
+
+
+<body>
+
+
+
+<div id="logo" class="hidden">
+
+noa_games
+
+</div>
+
+
+
+<script>
+
+
+const logo =
+document.getElementById("logo");
+
+
+
+
+
+// noa_games表示
+
+setTimeout(()=>{
+
+
+    logo.classList.add("show");
+
+
+},500);
+
+
+
+
+
+// グリッチ開始
+
+setTimeout(()=>{
+
+
+    logo.classList.add("glitch");
+
+
+},1600);
+
+
+
+
+
+// nio_gamesへ修正
+
+setTimeout(()=>{
+
+
+    logo.classList.remove("glitch");
+
+
+    logo.innerText =
+    "nio_games";
+
+
+},2200);
+
+
+
+
+
+// ロゴ消去
+
+setTimeout(()=>{
+
+
+    logo.classList.remove("show");
+
+
+},3200);
+
+
+
+
+
+// Rhythmos表示
+
+setTimeout(()=>{
+
+
+    logo.id="rhythmos";
+
+
+    logo.innerText =
+    "Rhythmos";
+
+
+    logo.classList.add("show");
+
+
+
+},3600);
+
+
+
+
+
+
+// title.htmlへ移動
+
+setTimeout(()=>{
+
+
+    location.href=
+    "title.html";
+
+
+},6000);
+
+
+
+
+</script>
+
+
+</body>
+
+</html>
