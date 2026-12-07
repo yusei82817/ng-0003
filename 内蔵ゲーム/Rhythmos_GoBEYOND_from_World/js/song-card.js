@@ -8,7 +8,7 @@ const formatDuration = (seconds) => {
 const getLevelLabel = (difficulties = {}) => {
   const values = Object.values(difficulties || {}).filter(value => Number.isFinite(Number(value)));
   if (!values.length) return "LEVEL --";
-  return "LV " + values.join(" / ");
+  return "LEVEL " + values.join(" / ");
 };
 
 export function renderSongCards(songs = []) {
