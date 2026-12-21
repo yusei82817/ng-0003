@@ -27,12 +27,12 @@
   function dataKey(path){
     if(Object.prototype.hasOwnProperty.call(aliases,path))return aliases[path];
     const parent=path.slice(0,path.lastIndexOf("\\")),name=path.slice(path.lastIndexOf("\\")+1);
-    const key=dataKey(parent||"C:\\"),list=(window.explorerData||{})[key]||[];
+    const key=dataKey(parent||"C:\\"),list=(explorerData||{})[key]||[];
     const found=list.find(x=>x.name.toLowerCase()===name.toLowerCase());
     return found&&found.path?found.path:path;
   }
-  function existsDir(path){return !!(window.explorerData&&Object.prototype.hasOwnProperty.call(window.explorerData,dataKey(path)))}
-  function children(path){return (window.explorerData&&window.explorerData[dataKey(path)])||[]}
+  function existsDir(path){return !!(explorerData&&Object.prototype.hasOwnProperty.call(explorerData,dataKey(path)))}
+  function children(path){return (explorerData&&explorerData[dataKey(path)])||[]}
   function fileExists(path){const parent=path.slice(0,path.lastIndexOf("\\")),name=path.slice(path.lastIndexOf("\\")+1);return children(parent).some(x=>x.name.toLowerCase()===name.toLowerCase()&&x.type!=="folder"&&x.type!=="drive")||files.has(path)}
   function line(text,level){const row=document.createElement("div");row.className="cmd-row";row.textContent=String(text);if(level)row.dataset.level=level;output.appendChild(row);while(output.children.length>2000)output.removeChild(output.firstChild);output.scrollTop=output.scrollHeight}
   function refresh(){prompt.textContent=cwd+">"}
