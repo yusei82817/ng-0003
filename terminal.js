@@ -37,7 +37,17 @@
   function line(text,level){const row=document.createElement("div");row.className="cmd-row";row.textContent=String(text);if(level)row.dataset.level=level;output.appendChild(row);while(output.children.length>2000)output.removeChild(output.firstChild);output.scrollTop=output.scrollHeight}
   function refresh(){prompt.textContent=cwd+">"}
   function parse(raw){const tokens=[];let token="",quoted=false,active=false;for(let i=0;i<raw.length;i++){const c=raw[i];if(c==='"'){quoted=!quoted;active=true;continue}if(!quoted&&(c===" "||c==="\t")){if(active){tokens.push(token);token="";active=false}continue}token+=c;active=true}if(active)tokens.push(token);return {argv:tokens.map(t=>t.replace(/%%/g,"\u0000").replace(/%([A-Za-z_][A-Za-z0-9_]*)%/g,(m,n)=>Object.prototype.hasOwnProperty.call(env,n.toUpperCase())?env[n.toUpperCase()]:"%"+n+"%").replace(/\u0000/g,"%")),unsupported:/[|>&]/.test(raw)}}
-  function help(name){const docs={help:"コマンドの一覧または個別ヘルプを表示します。",cls:"画面を消去します。",echo:"メッセージを表示します。",ver:"Handows のバージョンを表示します。",cd:"現在のディレクトリを表示または変更します。",chdir:"現在のディレクトリを表示または変更します。",dir:"ディレクトリ内のファイルとサブディレクトリを表示します。",type:"テキスト ファイルの内容を表示します。"};if(name){line(name.toUpperCase()+" - "+(docs[name.toLowerCase()]||"ヘルプはありません。"));return}line("使用可能なコマンド:");line("HELP       コマンドのヘルプを表示します。");line("CLS        画面を消去します。");line("ECHO       メッセージを表示します。");line("VER        Handows のバージョンを表示します。");line("CD/CHDIR   現在のディレクトリを変更します。");line("DIR        ディレクトリ内の項目を表示します。");line("TYPE       テキスト ファイルの内容を表示します。")}
+  function help(name){const docs={md:"新しいディレクトリを作成します。",mkdir:"新しいディレクトリを作成します。",rd:"ディレクトリを削除します。",rmdir:"ディレクトリを削除します。",del:"ファイルを削除します。",erase:"ファイルを削除します。",ren:"ファイルまたはディレクトリの名前を変更します。",rename:"ファイルまたはディレクトリの名前を変更します。",copy:"テキスト ファイルをコピーします。",move:"項目を移動します。",tree:"ディレクトリ構造を表示します。",date:"日付を表示します。",time:"時刻を表示します。",set:"環境変数を表示または設定します。",whoami:"現在のユーザーを表示します。",hostname:"コンピューター名を表示します。",help:"コマンドの一覧または個別ヘルプを表示します。",cls:"画面を消去します。",echo:"メッセージを表示します。",ver:"Handows のバージョンを表示します。",cd:"現在のディレクトリを表示または変更します。",chdir:"現在のディレクトリを表示または変更します。",dir:"ディレクトリ内のファイルとサブディレクトリを表示します。",type:"テキスト ファイルの内容を表示します。"};if(name){line(name.toUpperCase()+" - "+(docs[name.toLowerCase()]||"ヘルプはありません。"));return}line("使用可能なコマンド:");line("HELP       コマンドのヘルプを表示します。");line("CLS        画面を消去します。");line("ECHO       メッセージを表示します。");line("VER        Handows のバージョンを表示します。");line("CD/CHDIR   現在のディレクトリを変更します。");line("DIR        ディレクトリ内の項目を表示します。");line("TYPE       テキスト ファイルの内容を表示します。");line("MD/MKDIR   ディレクトリを作成します。");line("RD/RMDIR   ディレクトリを削除します。");line("DEL        ファイルを削除します。");line("REN        名前を変更します。");line("COPY       テキスト ファイルをコピーします。");line("MOVE       項目を移動します。");line("TREE       ディレクトリ構造を表示します。");line("DATE/TIME  日付と時刻を表示します。");line("SET        環境変数を設定します。")}
+
+  function parentPath(path){return path.slice(0,path.lastIndexOf("\\"))||"C:\\"}
+  function leafName(path){return path.slice(path.lastIndexOf("\\")+1)}
+  function findItem(path){const parent=parentPath(path),name=leafName(path);return children(parent).find(x=>x.name.toLowerCase()===name.toLowerCase())}
+  function uniqueName(parent,name){const list=children(parent);if(!list.some(x=>x.name.toLowerCase()===name.toLowerCase()))return name;const dot=name.lastIndexOf("."),base=dot>0?name.slice(0,dot):name,ext=dot>0?name.slice(dot):"";let n=2;while(list.some(x=>x.name.toLowerCase()===(base+" ("+n+")"+ext).toLowerCase()))n++;return base+" ("+n+")"+ext}
+  function addFile(path,content){const parent=parentPath(path),name=leafName(path);if(!existsDir(parent))return false;const list=window.explorerData[dataKey(parent)]||(window.explorerData[dataKey(parent)]=[]);if(list.some(x=>x.name.toLowerCase()===name.toLowerCase()))return false;list.push({name,type:"file",icon:"📄",size:Math.max(1,Math.ceil(new Blob([content]).size/1024))+" KB"});files.set(path,content);return true}
+  function removeTree(path){const item=findItem(path);if(!item)return false;if(item.type==="folder"){const key=dataKey(path);(window.explorerData[key]||[]).slice().forEach(x=>removeTree(resolve(path+"\\"+x.name)));delete window.explorerData[key]}else files.delete(path);const list=window.explorerData[dataKey(parentPath(path))]||[];const i=list.indexOf(item);if(i>=0)list.splice(i,1);return true}
+  function moveItem(from,to){const item=findItem(from);if(!item)return false;const dest=existsDir(to)?to:parentPath(to),name=existsDir(to)?item.name:leafName(to),destList=window.explorerData[dataKey(dest)];if(!destList||destList.some(x=>x.name.toLowerCase()===name.toLowerCase()))return false;const oldParent=window.explorerData[dataKey(parentPath(from))]||[],i=oldParent.indexOf(item);if(i<0)return false;oldParent.splice(i,1);item.name=name;if(item.type==="folder")item.path=dest.replace(/\\/g,"/")+"/"+name;destList.push(item);if(files.has(from)){const content=files.get(from);files.delete(from);files.set(resolve(dest+"\\"+name),content)}return true}
+  function tree(path,prefix){const list=children(path).slice().sort((a,b)=>a.name.localeCompare(b.name,"ja"));list.forEach((x,i)=>{const last=i===list.length-1;line(prefix+(last?"└── ":"├── ")+x.name);if(x.type==="folder")tree(resolve(path+"\\"+x.name),prefix+(last?"    ":"│   "))})}
+
   async function run(raw){
     const p=parse(raw),a=p.argv,cmd=(a.shift()||"").toLowerCase();
     if(!cmd){errorLevel=0;return}
@@ -69,10 +79,63 @@
         if(!files.has(path)){line("このファイルはテキスト形式ではありません。","error");errorLevel=1;break}
         files.get(path).split(/\r?\n/).forEach(x=>line(x));errorLevel=0;break;
       }
+
+      case "md":case "mkdir":{
+        if(!a.length){line("ディレクトリ名を指定してください。","error");errorLevel=1;break}
+        const path=resolve(a.join(" ")),parent=parentPath(path),name=leafName(path);
+        if(!existsDir(parent)){line("親ディレクトリが見つかりません。","error");errorLevel=1;break}
+        if(findItem(path)){line("サブディレクトリまたはファイルは既に存在します。","error");errorLevel=1;break}
+        const list=window.explorerData[dataKey(parent)]||(window.explorerData[dataKey(parent)]=[]);
+        list.push({name,type:"folder",icon:"📁",path:dataKey(parent)+"/"+name});window.explorerData[dataKey(path)]=[];errorLevel=0;break;
+      }
+      case "rd":case "rmdir":{
+        const path=resolve(a.filter(x=>!x.startsWith("/")).join(" "));
+        if(!a.length||!findItem(path)||findItem(path).type!=="folder"){line("指定されたディレクトリが見つかりません。","error");errorLevel=1;break}
+        if(children(path).length&&!a.some(x=>x.toLowerCase()==="/s")){line("ディレクトリが空ではありません。/s を指定すると内容も削除します。","error");errorLevel=1;break}
+        removeTree(path);errorLevel=0;break;
+      }
+      case "del":case "erase":{
+        if(!a.length){line("削除するファイル名を指定してください。","error");errorLevel=1;break}
+        const path=resolve(a.join(" ")),item=findItem(path);
+        if(!item||item.type==="folder"){line("指定されたファイルが見つかりません。","error");errorLevel=1;break}
+        removeTree(path);errorLevel=0;break;
+      }
+      case "ren":case "rename":{
+        if(a.length<2){line("使用法: REN [パス] [新しい名前]","error");errorLevel=1;break}
+        const from=resolve(a.slice(0,-1).join(" ")),to=resolve(parentPath(from)+"\\"+a[a.length-1]);
+        if(!moveItem(from,to)){line("名前を変更できません。","error");errorLevel=1}else errorLevel=0;break;
+      }
+      case "copy":{
+        if(a.length<2){line("使用法: COPY [元ファイル] [コピー先]","error");errorLevel=1;break}
+        const from=resolve(a[0]),to=resolve(a[1]),item=findItem(from),content=files.get(from);
+        if(!item||item.type==="folder"||content===undefined){line("コピー元のテキスト ファイルが見つかりません。","error");errorLevel=1;break}
+        const target=existsDir(to)?resolve(to+"\\"+item.name):to;
+        if(!addFile(target,content)){line("コピー先に作成できません。","error");errorLevel=1}else{line("        1 個のファイルをコピーしました。");errorLevel=0}break;
+      }
+      case "move":{
+        if(a.length<2){line("使用法: MOVE [元] [移動先]","error");errorLevel=1;break}
+        if(!moveItem(resolve(a[0]),resolve(a[1]))){line("移動できません。移動先または元の項目を確認してください。","error");errorLevel=1}else{line("        1 個の項目を移動しました。");errorLevel=0}break;
+      }
+      case "tree":{
+        const path=resolve(a[0]||".");if(!existsDir(path)){line("指定されたパスが見つかりません。","error");errorLevel=1;break}
+        line(path);tree(path,"");errorLevel=0;break;
+      }
+      case "date":line(new Date().toLocaleDateString("ja-JP"));errorLevel=0;break;
+      case "time":line(new Date().toLocaleTimeString("ja-JP"));errorLevel=0;break;
+      case "whoami":line("handows\\user");errorLevel=0;break;
+      case "hostname":line("HANDOWS-PC");errorLevel=0;break;
+      case "set":{
+        if(!a.length){Object.keys(env).sort().forEach(k=>line(k+"="+env[k]));errorLevel=0;break}
+        const pair=a.join(" ").match(/^([^=]+)=(.*)$/);if(!pair){line("使用法: SET [変数名=[値]]","error");errorLevel=1;break}
+        const key=pair[1].trim().toUpperCase();if(pair[2]==="")delete env[key];else env[key]=pair[2];errorLevel=0;break;
+      }
+      case "prompt":prompt.textContent=a.length?a.join(" ")+" ":"$P$G";if(!a.length)refresh();errorLevel=0;break;
+      case "path":line("PATH="+(env.PATH||""));errorLevel=0;break;
+      case "exit":line("Terminal を閉じるにはウィンドウの × を使用してください。");errorLevel=0;break;
       default:line("'"+cmd+"' は、内部コマンドまたは外部コマンド、操作可能なプログラムまたはバッチ ファイルとして認識されていません。","error");errorLevel=1;
     }
   }
-  function complete(){const value=input.value,pos=input.selectionStart,left=value.slice(0,pos),token=left.split(/[\s"]+/).pop();if(!token)return;const candidates=[];if(!left.includes(" ")){["help","cls","echo","ver","cd","dir","type"].forEach(n=>{if(n.startsWith(token.toLowerCase()))candidates.push(n)})}else{const base=resolve(token),parent=base.slice(0,base.lastIndexOf("\\")),partial=base.slice(base.lastIndexOf("\\")+1);children(parent).forEach(x=>{if(x.name.toLowerCase().startsWith(partial.toLowerCase()))candidates.push(x.name+(x.type==="folder"?"\\":""))})}if(candidates.length===1)input.setRangeText(candidates[0],pos-token.length,pos,"end");else if(candidates.length>1)line(candidates.join("    "))}
+  function complete(){const value=input.value,pos=input.selectionStart,left=value.slice(0,pos),token=left.split(/[\s"]+/).pop();if(!token)return;const candidates=[];if(!left.includes(" ")){["help","cls","echo","ver","cd","dir","type","mkdir","md","rmdir","rd","del","ren","copy","move","tree","date","time","set","whoami","hostname","exit"].forEach(n=>{if(n.startsWith(token.toLowerCase()))candidates.push(n)})}else{const base=resolve(token),parent=base.slice(0,base.lastIndexOf("\\")),partial=base.slice(base.lastIndexOf("\\")+1);children(parent).forEach(x=>{if(x.name.toLowerCase().startsWith(partial.toLowerCase()))candidates.push(x.name+(x.type==="folder"?"\\":""))})}if(candidates.length===1)input.setRangeText(candidates[0],pos-token.length,pos,"end");else if(candidates.length>1)line(candidates.join("    "))}
   function submit(){const raw=input.value;line(prompt.textContent+raw);input.value="";if(raw.trim()){history.push(raw);historyIndex=history.length;draft=""}run(raw).then(()=>{line("");refresh();input.focus()})}
   window.initTerminal=function(){
     const body=$("windowBody");if(!body)return;body.replaceChildren();
