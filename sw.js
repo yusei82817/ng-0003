@@ -4,7 +4,7 @@
  */
 importScripts("https://cdn.jsdelivr.net/npm/@mercuryworkshop/scramjet-controller@0.0.14/controller.sw.js");
 
-const HANDOWS_CACHE = "handows-pwa-shell-v2";
+const HANDOWS_CACHE = "handows-pwa-shell-v3";
 const HANDOWS_BASE = new URL(self.registration.scope);
 const HANDOWS_FILES = [
   "./",
@@ -12,6 +12,7 @@ const HANDOWS_FILES = [
   "./terminal.js",
   "./manifest.webmanifest",
   "./handows-icon.svg",
+  "./cursor.svg",
   "./Handows%E5%85%AC%E5%BC%8F%E8%B5%B7%E5%8B%95%E9%9F%B301.mp3",
   "./Windows%20Notify.wav",
   "./desktop_4K.jpeg",
