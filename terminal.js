@@ -1,0 +1,86 @@
+(function () {
+  "use strict";
+  const style = document.createElement("style");
+  style.textContent = ".cmd-root{height:100%;margin:-22px;background:#0c0c0c;color:#ccc;font:16px/1.25 'MS Gothic','BIZ UDGothic','Osaka-Mono',Consolas,monospace;display:flex;flex-direction:column;min-height:0}.cmd-output{flex:1;min-height:0;overflow:auto;padding:8px 12px;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text}.cmd-line{display:flex;align-items:baseline;min-height:1.25em;white-space:pre;gap:0}.cmd-prompt{flex:none;color:inherit}.cmd-input{flex:1;min-width:1ch;border:0;outline:0;background:transparent;color:inherit;font:inherit;caret-color:#ccc;padding:0;line-height:inherit}.cmd-input::selection,.cmd-root ::selection{background:#264f78}.cmd-output .cmd-row{white-space:pre-wrap;overflow-wrap:anywhere}.cmd-output .cmd-row[data-level='error']{color:#ccc}@media(max-width:560px){.cmd-root{font-size:14px}.cmd-output{padding:7px 8px}}";
+  document.head.appendChild(style);
+  const $ = id => document.getElementById(id);
+  const files = new Map([
+    ["C:\\Users\\User\\Documents\\メモ.txt","Handows の仮想ファイルです。\r\nTerminal と Explorer は同じ仮想ファイルシステムを参照します。"],
+    ["C:\\Users\\User\\Desktop\\README.txt","Handows Desktop\r\nブラウザー上で動作する仮想OSです。"]
+  ]);
+  const aliases = {
+    "C:\\":"ローカル ディスク (C:)",
+    "C:\\Users\\User":"C:/Users/User",
+    "C:\\Users\\User\\Documents":"ドキュメント",
+    "C:\\Users\\User\\Desktop":"デスクトップ",
+    "C:\\Users\\User\\Downloads":"ダウンロード",
+    "C:\\Windows":"C:/Windows",
+    "C:\\Windows\\System32":"C:/Windows/System32",
+    "C:\\Program Files":"C:/Program Files",
+    "C:\\Program Files (x86)":"C:/Program Files (x86)"
+  };
+  const env = {USERNAME:"User",USERPROFILE:"C:\\Users\\User",OS:"Handows",HOMEDRIVE:"C:",HOMEPATH:"\\Users\\User"};
+  let cwd="C:\\Users\\User\\Documents",history=[],historyIndex=0,draft="",errorLevel=0;
+  let output,input,prompt;
+  function norm(p){const parts=[];String(p).replace(/\//g,"\\").split("\\").forEach(x=>{if(!x||x===".")return;if(x==="..")parts.pop();else parts.push(x)});return "C:\\"+parts.join("\\")}
+  function resolve(p){p=String(p||"");return /^[a-z]:\\/i.test(p)?norm(p):p.startsWith("\\")?norm(p):norm(cwd+"\\"+p)}
+  function dataKey(path){
+    if(Object.prototype.hasOwnProperty.call(aliases,path))return aliases[path];
+    const parent=path.slice(0,path.lastIndexOf("\\")),name=path.slice(path.lastIndexOf("\\")+1);
+    const key=dataKey(parent||"C:\\"),list=(window.explorerData||{})[key]||[];
+    const found=list.find(x=>x.name.toLowerCase()===name.toLowerCase());
+    return found&&found.path?found.path:path;
+  }
+  function existsDir(path){return !!(window.explorerData&&Object.prototype.hasOwnProperty.call(window.explorerData,dataKey(path)))}
+  function children(path){return (window.explorerData&&window.explorerData[dataKey(path)])||[]}
+  function fileExists(path){const parent=path.slice(0,path.lastIndexOf("\\")),name=path.slice(path.lastIndexOf("\\")+1);return children(parent).some(x=>x.name.toLowerCase()===name.toLowerCase()&&x.type!=="folder"&&x.type!=="drive")||files.has(path)}
+  function line(text,level){const row=document.createElement("div");row.className="cmd-row";row.textContent=String(text);if(level)row.dataset.level=level;output.appendChild(row);while(output.children.length>2000)output.removeChild(output.firstChild);output.scrollTop=output.scrollHeight}
+  function refresh(){prompt.textContent=cwd+">"}
+  function parse(raw){const tokens=[];let token="",quoted=false,active=false;for(let i=0;i<raw.length;i++){const c=raw[i];if(c==='"'){quoted=!quoted;active=true;continue}if(!quoted&&(c===" "||c==="\t")){if(active){tokens.push(token);token="";active=false}continue}token+=c;active=true}if(active)tokens.push(token);return {argv:tokens.map(t=>t.replace(/%%/g,"\u0000").replace(/%([A-Za-z_][A-Za-z0-9_]*)%/g,(m,n)=>Object.prototype.hasOwnProperty.call(env,n.toUpperCase())?env[n.toUpperCase()]:"%"+n+"%").replace(/\u0000/g,"%")),unsupported:/[|>&]/.test(raw)}}
+  function help(name){const docs={help:"コマンドの一覧または個別ヘルプを表示します。",cls:"画面を消去します。",echo:"メッセージを表示します。",ver:"Handows のバージョンを表示します。",cd:"現在のディレクトリを表示または変更します。",chdir:"現在のディレクトリを表示または変更します。",dir:"ディレクトリ内のファイルとサブディレクトリを表示します。",type:"テキスト ファイルの内容を表示します。"};if(name){line(name.toUpperCase()+" - "+(docs[name.toLowerCase()]||"ヘルプはありません。"));return}line("使用可能なコマンド:");line("HELP       コマンドのヘルプを表示します。");line("CLS        画面を消去します。");line("ECHO       メッセージを表示します。");line("VER        Handows のバージョンを表示します。");line("CD/CHDIR   現在のディレクトリを変更します。");line("DIR        ディレクトリ内の項目を表示します。");line("TYPE       テキスト ファイルの内容を表示します。")}
+  async function run(raw){
+    const p=parse(raw),a=p.argv,cmd=(a.shift()||"").toLowerCase();
+    if(!cmd){errorLevel=0;return}
+    if(p.unsupported){line("この環境ではパイプ・リダイレクトは使用できません。","error");errorLevel=1;return}
+    switch(cmd){
+      case "help":help(a[0]);errorLevel=0;break;
+      case "cls":output.replaceChildren();errorLevel=0;break;
+      case "echo":line(a.join(" "));errorLevel=0;break;
+      case "ver":line("Handows [Version 10.0.22631.1]");errorLevel=0;break;
+      case "cd":case "chdir":{
+        if(!a.length){line(cwd);errorLevel=0;break}
+        if(a[0].toLowerCase()==="/d")a.shift();
+        const next=resolve(a.join(" "));
+        if(existsDir(next)){cwd=next;refresh();errorLevel=0}else{line("指定されたパスが見つかりません。","error");errorLevel=1}
+        break;
+      }
+      case "dir":{
+        const arg=a.find(x=>!/^\\/[a-z]{1,2}$/i.test(x))||".",target=resolve(arg);
+        if(!existsDir(target)){line("指定されたパスが見つかりません。","error");errorLevel=1;break}
+        const list=children(target).slice().sort((x,y)=>(x.type==="folder"?0:1)-(y.type==="folder"?0:1)||x.name.localeCompare(y.name,"ja"));
+        if(a.some(x=>x.toLowerCase()==="/b"))list.forEach(x=>line(x.name));
+        else{line(" ドライブ C のボリューム ラベルは Handows です");line(" ボリューム シリアル番号は 1A2B-3C4D です");line("");line(" "+target+" のディレクトリ");line("");list.forEach(x=>line("2026/12/21  09:00    "+(x.type==="folder"?"<DIR>":"       "+(x.size||""))+"    "+x.name));line("               "+list.filter(x=>x.type!=="folder").length+" 個のファイル");line("               "+list.filter(x=>x.type==="folder").length+" 個のディレクトリ")}
+        errorLevel=0;break;
+      }
+      case "type":{
+        if(!a.length){line("ファイル名を指定してください。","error");errorLevel=1;break}
+        const path=resolve(a.join(" "));
+        if(!fileExists(path)){line("指定されたファイルが見つかりません。","error");errorLevel=1;break}
+        if(!files.has(path)){line("このファイルはテキスト形式ではありません。","error");errorLevel=1;break}
+        files.get(path).split(/\r?\n/).forEach(x=>line(x));errorLevel=0;break;
+      }
+      default:line("'"+cmd+"' は、内部コマンドまたは外部コマンド、操作可能なプログラムまたはバッチ ファイルとして認識されていません。","error");errorLevel=1;
+    }
+  }
+  function complete(){const value=input.value,pos=input.selectionStart,left=value.slice(0,pos),token=left.split(/[\s"]+/).pop();if(!token)return;const candidates=[];if(!left.includes(" ")){["help","cls","echo","ver","cd","dir","type"].forEach(n=>{if(n.startsWith(token.toLowerCase()))candidates.push(n)})}else{const base=resolve(token),parent=base.slice(0,base.lastIndexOf("\\")),partial=base.slice(base.lastIndexOf("\\")+1);children(parent).forEach(x=>{if(x.name.toLowerCase().startsWith(partial.toLowerCase()))candidates.push(x.name+(x.type==="folder"?"\\":""))})}if(candidates.length===1)input.setRangeText(candidates[0],pos-token.length,pos,"end");else if(candidates.length>1)line(candidates.join("    "))}
+  function submit(){const raw=input.value;line(prompt.textContent+raw);input.value="";if(raw.trim()){history.push(raw);historyIndex=history.length;draft=""}run(raw).then(()=>{line("");refresh();input.focus()})}
+  window.initTerminal=function(){
+    const body=$("windowBody");if(!body)return;body.replaceChildren();
+    const root=document.createElement("div");root.className="cmd-root";output=document.createElement("div");output.className="cmd-output";output.setAttribute("role","log");output.setAttribute("aria-live","polite");
+    const row=document.createElement("div");row.className="cmd-line";prompt=document.createElement("span");prompt.className="cmd-prompt";input=document.createElement("input");input.className="cmd-input";input.type="text";input.autocomplete="off";input.spellcheck=false;input.setAttribute("aria-label","コマンド入力");row.append(prompt,input);root.append(output,row);body.append(root);
+    line("Microsoft Windows [Version 10.0.22631.1]");line("(c) Handows. All rights reserved.");line("");refresh();
+    root.addEventListener("pointerdown",()=>input.focus());
+    input.addEventListener("keydown",e=>{if(e.isComposing||e.keyCode===229)return;if(e.key==="Enter"){e.preventDefault();submit()}else if(e.key==="ArrowUp"&&(input.selectionStart===0||!input.value)){e.preventDefault();if(historyIndex===history.length)draft=input.value;if(historyIndex>0){historyIndex--;input.value=history[historyIndex]||"";input.setSelectionRange(input.value.length,input.value.length)}}else if(e.key==="ArrowDown"&&(input.selectionStart===input.value.length||!input.value)){e.preventDefault();if(historyIndex<history.length){historyIndex++;input.value=historyIndex===history.length?draft:history[historyIndex]||"";input.setSelectionRange(input.value.length,input.value.length)}}else if(e.key==="Tab"){e.preventDefault();complete()}else if(e.key.toLowerCase()==="c"&&e.ctrlKey){e.preventDefault();line(prompt.textContent+input.value+"^C");input.value="";line("");refresh()}else if(e.key.toLowerCase()==="l"&&e.ctrlKey){e.preventDefault();output.replaceChildren()}else if(e.key==="Escape"){input.value=""}});
+    input.focus();
+  };
+})();
