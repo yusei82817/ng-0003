@@ -22,7 +22,7 @@
   const env = {USERNAME:"User",USERPROFILE:"C:\\Users\\User",OS:"Handows",HOMEDRIVE:"C:",HOMEPATH:"\\Users\\User"};
   let cwd="C:\\Users\\User\\Documents",history=[],historyIndex=0,draft="",errorLevel=0;
   let output,input,prompt;
-  function norm(p){const parts=[];String(p).replace(/\//g,"\\").split("\\").forEach(x=>{if(!x||x===".")return;if(x==="..")parts.pop();else parts.push(x)});return "C:\\"+parts.join("\\")}
+  function norm(p){const parts=String(p).replace(/\//g,"\\").split("\\").filter(Boolean);if(parts[0]&&/^[a-z]:$/i.test(parts[0]))parts.shift();const clean=[];parts.forEach(x=>{if(x===".")return;if(x==="..")clean.pop();else clean.push(x)});return "C:\\"+clean.join("\\")}
   function resolve(p){p=String(p||"");return /^[a-z]:\\/i.test(p)?norm(p):p.startsWith("\\")?norm(p):norm(cwd+"\\"+p)}
   function dataKey(path){
     if(Object.prototype.hasOwnProperty.call(aliases,path))return aliases[path];
