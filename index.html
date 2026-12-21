@@ -1187,7 +1187,7 @@ function openApp(key){
  appWindows.set(key,{key,element,button});
  attachAppWindowControls(key,element);
  focusAppWindow(key);
- if(key==="terminal")initTerminal();
+ if(key==="terminal")initTerminal(element.querySelector("#windowBody"));
  if(key==="settings")initSettings();
   if(key==="explorer")initExplorer();
  if(key==="calculator")initCalculator();
