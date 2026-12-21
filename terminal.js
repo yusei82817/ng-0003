@@ -137,8 +137,8 @@
   }
   function complete(){const value=input.value,pos=input.selectionStart,left=value.slice(0,pos),token=left.split(/[\s"]+/).pop();if(!token)return;const candidates=[];if(!left.includes(" ")){["help","cls","echo","ver","cd","dir","type","mkdir","md","rmdir","rd","del","ren","copy","move","tree","date","time","set","whoami","hostname","exit"].forEach(n=>{if(n.startsWith(token.toLowerCase()))candidates.push(n)})}else{const base=resolve(token),parent=base.slice(0,base.lastIndexOf("\\")),partial=base.slice(base.lastIndexOf("\\")+1);children(parent).forEach(x=>{if(x.name.toLowerCase().startsWith(partial.toLowerCase()))candidates.push(x.name+(x.type==="folder"?"\\":""))})}if(candidates.length===1)input.setRangeText(candidates[0],pos-token.length,pos,"end");else if(candidates.length>1)line(candidates.join("    "))}
   function submit(){const raw=input.value;line(prompt.textContent+raw);input.value="";if(raw.trim()){history.push(raw);historyIndex=history.length;draft=""}run(raw).then(()=>{line("");refresh();input.focus()})}
-  window.initTerminal=function(){
-    const body=$("windowBody");if(!body)return;body.replaceChildren();
+  window.initTerminal=function(bodyOverride){
+    const body=bodyOverride||$("windowBody");if(!body)return;body.replaceChildren();
     const root=document.createElement("div");root.className="cmd-root";output=document.createElement("div");output.className="cmd-output";output.setAttribute("role","log");output.setAttribute("aria-live","polite");
     const row=document.createElement("div");row.className="cmd-line";prompt=document.createElement("span");prompt.className="cmd-prompt";input=document.createElement("input");input.className="cmd-input";input.type="text";input.autocomplete="off";input.spellcheck=false;input.setAttribute("aria-label","コマンド入力");row.append(prompt,input);root.append(output,row);body.append(root);
     line("Microsoft Windows [Version 10.0.22631.1]");line("(c) Handows. All rights reserved.");line("");refresh();
