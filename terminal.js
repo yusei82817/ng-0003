@@ -37,7 +37,7 @@
   function line(text,level){const row=document.createElement("div");row.className="cmd-row";row.textContent=String(text);if(level)row.dataset.level=level;output.appendChild(row);while(output.children.length>2000)output.removeChild(output.firstChild);output.scrollTop=output.scrollHeight}
   function refresh(){prompt.textContent=cwd+">"}
   function parse(raw){const tokens=[];let token="",quoted=false,active=false;for(let i=0;i<raw.length;i++){const c=raw[i];if(c==='"'){quoted=!quoted;active=true;continue}if(!quoted&&(c===" "||c==="\t")){if(active){tokens.push(token);token="";active=false}continue}token+=c;active=true}if(active)tokens.push(token);return {argv:tokens.map(t=>t.replace(/%%/g,"\u0000").replace(/%([A-Za-z_][A-Za-z0-9_]*)%/g,(m,n)=>Object.prototype.hasOwnProperty.call(env,n.toUpperCase())?env[n.toUpperCase()]:"%"+n+"%").replace(/\u0000/g,"%")),unsupported:/[|>&]/.test(raw)}}
-  function help(name){const docs={md:"新しいディレクトリを作成します。",mkdir:"新しいディレクトリを作成します。",rd:"ディレクトリを削除します。",rmdir:"ディレクトリを削除します。",del:"ファイルを削除します。",erase:"ファイルを削除します。",ren:"ファイルまたはディレクトリの名前を変更します。",rename:"ファイルまたはディレクトリの名前を変更します。",copy:"テキスト ファイルをコピーします。",move:"項目を移動します。",tree:"ディレクトリ構造を表示します。",date:"日付を表示します。",time:"時刻を表示します。",set:"環境変数を表示または設定します。",whoami:"現在のユーザーを表示します。",hostname:"コンピューター名を表示します。",help:"コマンドの一覧または個別ヘルプを表示します。",cls:"画面を消去します。",echo:"メッセージを表示します。",ver:"Handows のバージョンを表示します。",cd:"現在のディレクトリを表示または変更します。",chdir:"現在のディレクトリを表示または変更します。",dir:"ディレクトリ内のファイルとサブディレクトリを表示します。",type:"テキスト ファイルの内容を表示します。"};if(name){line(name.toUpperCase()+" - "+(docs[name.toLowerCase()]||"ヘルプはありません。"));return}line("使用可能なコマンド:");line("HELP       コマンドのヘルプを表示します。");line("CLS        画面を消去します。");line("ECHO       メッセージを表示します。");line("VER        Handows のバージョンを表示します。");line("CD/CHDIR   現在のディレクトリを変更します。");line("DIR        ディレクトリ内の項目を表示します。");line("TYPE       テキスト ファイルの内容を表示します。");line("MD/MKDIR   ディレクトリを作成します。");line("RD/RMDIR   ディレクトリを削除します。");line("DEL        ファイルを削除します。");line("REN        名前を変更します。");line("COPY       テキスト ファイルをコピーします。");line("MOVE       項目を移動します。");line("TREE       ディレクトリ構造を表示します。");line("DATE/TIME  日付と時刻を表示します。");line("SET        環境変数を設定します。")}
+  function help(name){const docs={md:"新しいディレクトリを作成します。",mkdir:"新しいディレクトリを作成します。",rd:"ディレクトリを削除します。",rmdir:"ディレクトリを削除します。",del:"ファイルを削除します。",erase:"ファイルを削除します。",ren:"ファイルまたはディレクトリの名前を変更します。",rename:"ファイルまたはディレクトリの名前を変更します。",copy:"テキスト ファイルをコピーします。",move:"項目を移動します。",tree:"ディレクトリ構造を表示します。",date:"日付を表示します。",time:"時刻を表示します。",set:"環境変数を表示または設定します。",whoami:"現在のユーザーを表示します。",hostname:"コンピューター名を表示します。",help:"コマンドの一覧または個別ヘルプを表示します。",cls:"画面を消去します。",echo:"メッセージを表示します。",ver:"Handows のバージョンを表示します。",cd:"現在のディレクトリを表示または変更します。",chdir:"現在のディレクトリを表示または変更します。",dir:"ディレクトリ内のファイルとサブディレクトリを表示します。",type:"テキスト ファイルの内容を表示します。"};if(name){line(name.toUpperCase()+" - "+(docs[name.toLowerCase()]||"ヘルプはありません。"));return}line("使用可能なコマンド:");line("HELP       コマンドのヘルプを表示します。");line("CLS        画面を消去します。");line("ECHO       メッセージを表示します。");line("VER        Handows のバージョンを表示します。");line("CD/CHDIR   現在のディレクトリを変更します。");line("DIR        ディレクトリ内の項目を表示します。");line("TYPE       テキスト ファイルの内容を表示します。");line("MD/MKDIR   ディレクトリを作成します。");line("RD/RMDIR   ディレクトリを削除します。");line("DEL        ファイルを削除します。");line("REN        名前を変更します。");line("COPY       テキスト ファイルをコピーします。");line("MOVE       項目を移動します。");line("TREE       ディレクトリ構造を表示します。");line("DATE/TIME  日付と時刻を表示します。");line("SET        環境変数を設定します。");line("EDIT       BAT ファイルを作成・編集します。")}
 
   function parentPath(path){return path.slice(0,path.lastIndexOf("\\"))||"C:\\"}
   function leafName(path){return path.slice(path.lastIndexOf("\\")+1)}
@@ -48,12 +48,82 @@
   function moveItem(from,to){const item=findItem(from);if(!item||item.type==="folder")return false;const dest=existsDir(to)?to:parentPath(to),name=existsDir(to)?item.name:leafName(to),destList=window.explorerData[dataKey(dest)];if(!destList||destList.some(x=>x.name.toLowerCase()===name.toLowerCase()))return false;const oldParent=window.explorerData[dataKey(parentPath(from))]||[],i=oldParent.indexOf(item);if(i<0)return false;oldParent.splice(i,1);item.name=name;if(item.type==="folder")item.path=dest.replace(/\\/g,"/")+"/"+name;destList.push(item);if(files.has(from)){const content=files.get(from);files.delete(from);files.set(resolve(dest+"\\"+name),content)}return true}
   function tree(path,prefix){const list=children(path).slice().sort((a,b)=>a.name.localeCompare(b.name,"ja"));list.forEach((x,i)=>{const last=i===list.length-1;line(prefix+(last?"└── ":"├── ")+x.name);if(x.type==="folder")tree(resolve(path+"\\"+x.name),prefix+(last?"    ":"│   "))})}
 
+
+  function saveVirtualFile(path,content){
+    const parent=parentPath(path),name=leafName(path);
+    if(!existsDir(parent))return false;
+    const list=window.explorerData[dataKey(parent)]||(window.explorerData[dataKey(parent)]=[]);
+    let item=list.find(x=>x.name.toLowerCase()===name.toLowerCase());
+    if(item&&item.type==="folder")return false;
+    if(!item){item={name,type:"file",icon:"📄",size:"1 KB"};list.push(item)}
+    item.size=Math.max(1,Math.ceil(new Blob([content]).size/1024))+" KB";
+    files.set(path,String(content));return true;
+  }
+  async function editBatch(path){
+    const wrap=document.createElement("div");
+    wrap.style.cssText="position:absolute;inset:0;z-index:5;background:#202020;display:flex;flex-direction:column;padding:10px;gap:8px;color:#fff";
+    const bar=document.createElement("div");bar.textContent="BAT エディター: "+leafName(path);
+    const area=document.createElement("textarea");area.spellcheck=false;area.value=files.get(path)||"";
+    area.style.cssText="flex:1;min-height:0;resize:none;background:#0c0c0c;color:#ddd;border:1px solid #555;padding:10px;font:14px/1.5 Consolas,monospace";
+    const actions=document.createElement("div");actions.style.cssText="display:flex;gap:8px";
+    const button=(label,fn)=>{const b=document.createElement("button");b.textContent=label;b.style.cssText="background:#0878c9;color:white;border:0;padding:8px 14px";b.onclick=fn;actions.append(b)};
+    button("保存",()=>{if(saveVirtualFile(path,area.value)){line("保存しました: "+path);wrap.remove()}else line("保存できません。","error")});
+    button("保存して実行",async()=>{if(!saveVirtualFile(path,area.value)){line("保存できません。","error");return}wrap.remove();await runBatch(path)});
+    button("キャンセル",()=>wrap.remove());
+    wrap.append(bar,area,actions);output.parentElement.append(wrap);area.focus();
+  }
+  function expandBatch(text,local){
+    return String(text).replace(/%([A-Za-z_][A-Za-z0-9_]*)%/g,(_,n)=>local[n.toUpperCase()]??env[n.toUpperCase()]??("%"+n+"%"));
+  }
+  let batchDepth=0;
+  async function runBatch(path){
+    if(batchDepth>=8){line("BAT: 呼び出し階層の上限に達しました。","error");errorLevel=1;return}
+    const source=files.get(path);
+    if(source===undefined){line("バッチ ファイルが見つかりません: "+path,"error");errorLevel=1;return}
+    const rows=source.replace(/^\uFEFF/,"").split(/\r?\n/),labels=new Map(),local=Object.create(null);
+    rows.forEach((v,i)=>{const m=v.trim().match(/^:([^\s]+)\s*$/);if(m)labels.set(m[1].toUpperCase(),i)});
+    let pc=0,steps=0,echoOff=false;batchDepth++;
+    try{
+      while(pc<rows.length){
+        if(++steps>5000){line("BAT: 実行命令数の上限（5000）に達しました。","error");errorLevel=1;break}
+        let raw=rows[pc++].trim();if(!raw||raw.startsWith("::")||/^REM(?:\s|$)/i.test(raw))continue;
+        if(raw.startsWith("@"))raw=raw.slice(1).trim();
+        if(/^:[^\s]+/.test(raw))continue;
+        raw=expandBatch(raw,local);
+        if(!echoOff&&!/^ECHO\s+(ON|OFF)$/i.test(raw))line(raw);
+        if(/^ECHO\s+OFF$/i.test(raw)){echoOff=true;continue}
+        if(/^ECHO\s+ON$/i.test(raw)){echoOff=false;continue}
+        if(/^ECHO(?:\s+(.*))?$/i.test(raw)){const msg=raw.replace(/^ECHO(?:\s+)?/i,"");line(msg==="."?"":msg);errorLevel=0;continue}
+        if(/^SET\s+\/P\s+/i.test(raw)){
+          const spec=raw.replace(/^SET\s+\/P\s+/i,""),eq=spec.indexOf("="),key=(eq<0?spec:spec.slice(0,eq)).trim().replace(/^"|"$/g,"").toUpperCase(),msg=eq<0?"入力してください: ":spec.slice(eq+1).replace(/^"|"$/g,"");
+          const value=window.prompt(msg);if(value!==null)local[key]=value;continue;
+        }
+        if(/^SET\s+/i.test(raw)){const spec=raw.replace(/^SET\s+/i,"").replace(/^"|"$/g,""),eq=spec.indexOf("=");if(eq>=0){const key=spec.slice(0,eq).trim().toUpperCase(),value=spec.slice(eq+1);if(value==="")delete local[key];else local[key]=value}else Object.keys({...env,...local}).sort().forEach(k=>line(k+"="+(local[k]??env[k])));errorLevel=0;continue}
+        if(/^IF\s+/i.test(raw)){
+          const cond=raw.replace(/^IF\s+/i,"");let ok=false,body="",m=cond.match(/^(NOT\s+)?EXIST\s+(.+?)\s+(.+)$/i);
+          if(m){const target=resolve(m[2].replace(/^"|"$/g,""));ok=fileExists(target)||existsDir(target);if(m[1])ok=!ok;body=m[3]}
+          else if((m=cond.match(/^(NOT\s+)?ERRORLEVEL\s+(\d+)\s+(.+)$/i))){ok=errorLevel>=Number(m[2]);if(m[1])ok=!ok;body=m[3]}
+          else if((m=cond.match(/^(NOT\s+)?("?[^=]+?"?)\s*==\s*("?[^=]*?"?)\s+(.+)$/i))){ok=m[2].replace(/^"|"$/g,"").toLowerCase()===m[3].replace(/^"|"$/g,"").toLowerCase();if(m[1])ok=!ok;body=m[4]}
+          if(ok)rows.splice(pc,0,body);continue;
+        }
+        if(/^GOTO\s+/i.test(raw)){const label=raw.replace(/^GOTO\s+/i,"").replace(/^:/,"").trim().toUpperCase();if(label==="EOF")break;if(!labels.has(label)){line("ラベルが見つかりません: "+label,"error");errorLevel=1;break}pc=labels.get(label)+1;continue}
+        if(/^PAUSE(?:\s+(.*))?$/i.test(raw)){window.prompt(raw.replace(/^PAUSE\s*/i,"")||"続行するには Enter キーを押してください。");continue}
+        if(/^TITLE\s+/i.test(raw)){const title=raw.replace(/^TITLE\s+/i,""),active=output.closest(".app-window")?.querySelector(".window-title strong");if(active)active.textContent=title;continue}
+        if(/^EXIT(?:\s+\/B)?/i.test(raw))break;
+        if(/^CALL\s+/i.test(raw)){const target=resolve(raw.replace(/^CALL\s+/i,"").replace(/^"|"$/g,""));if(/\.bat$/i.test(target))await runBatch(target);else{line("CALL は BAT ファイルのみ対応しています。","error");errorLevel=1}continue}
+        await run(raw);
+      }
+    }finally{batchDepth--}
+  }
+
   async function run(raw){
     const p=parse(raw),a=p.argv,cmd=(a.shift()||"").toLowerCase();
     if(!cmd){errorLevel=0;return}
+    if(/\.bat$/i.test(cmd)){await runBatch(resolve(cmd));return}
     if(p.unsupported){line("この環境ではパイプ・リダイレクトは使用できません。","error");errorLevel=1;return}
     switch(cmd){
       case "help":help(a[0]);errorLevel=0;break;
+      case "edit":{if(!a.length){line("使用法: EDIT [ファイル名]","error");errorLevel=1;break}const path=resolve(a.join(" "));if(!/\.bat$/i.test(path)){line("EDIT は .bat ファイル専用です。","error");errorLevel=1;break}editBatch(path);errorLevel=0;break;}
       case "cls":output.replaceChildren();errorLevel=0;break;
       case "echo":line(a.join(" "));errorLevel=0;break;
       case "ver":line("Handows [Version 10.0.22631.1]");errorLevel=0;break;
@@ -135,7 +205,7 @@
       default:line("'"+cmd+"' は、内部コマンドまたは外部コマンド、操作可能なプログラムまたはバッチ ファイルとして認識されていません。","error");errorLevel=1;
     }
   }
-  function complete(){const value=input.value,pos=input.selectionStart,left=value.slice(0,pos),token=left.split(/[\s"]+/).pop();if(!token)return;const candidates=[];if(!left.includes(" ")){["help","cls","echo","ver","cd","dir","type","mkdir","md","rmdir","rd","del","ren","copy","move","tree","date","time","set","whoami","hostname","exit"].forEach(n=>{if(n.startsWith(token.toLowerCase()))candidates.push(n)})}else{const base=resolve(token),parent=base.slice(0,base.lastIndexOf("\\")),partial=base.slice(base.lastIndexOf("\\")+1);children(parent).forEach(x=>{if(x.name.toLowerCase().startsWith(partial.toLowerCase()))candidates.push(x.name+(x.type==="folder"?"\\":""))})}if(candidates.length===1)input.setRangeText(candidates[0],pos-token.length,pos,"end");else if(candidates.length>1)line(candidates.join("    "))}
+  function complete(){const value=input.value,pos=input.selectionStart,left=value.slice(0,pos),token=left.split(/[\s"]+/).pop();if(!token)return;const candidates=[];if(!left.includes(" ")){["help","cls","echo","ver","cd","dir","type","mkdir","md","rmdir","rd","del","ren","copy","move","tree","date","time","set","whoami","hostname","edit","exit"].forEach(n=>{if(n.startsWith(token.toLowerCase()))candidates.push(n)})}else{const base=resolve(token),parent=base.slice(0,base.lastIndexOf("\\")),partial=base.slice(base.lastIndexOf("\\")+1);children(parent).forEach(x=>{if(x.name.toLowerCase().startsWith(partial.toLowerCase()))candidates.push(x.name+(x.type==="folder"?"\\":""))})}if(candidates.length===1)input.setRangeText(candidates[0],pos-token.length,pos,"end");else if(candidates.length>1)line(candidates.join("    "))}
   function submit(){const raw=input.value;line(prompt.textContent+raw);input.value="";if(raw.trim()){history.push(raw);historyIndex=history.length;draft=""}run(raw).then(()=>{line("");refresh();input.focus()})}
   window.initTerminal=function(bodyOverride){
     const body=bodyOverride||$("windowBody");if(!body)return;body.replaceChildren();
