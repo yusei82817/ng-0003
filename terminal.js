@@ -55,7 +55,7 @@
         break;
       }
       case "dir":{
-        const arg=a.find(x=>!/^\\/[a-z]{1,2}$/i.test(x))||".",target=resolve(arg);
+        const arg=a.find(x=>!/^\/[a-z]{1,2}$/i.test(x))||".",target=resolve(arg);
         if(!existsDir(target)){line("指定されたパスが見つかりません。","error");errorLevel=1;break}
         const list=children(target).slice().sort((x,y)=>(x.type==="folder"?0:1)-(y.type==="folder"?0:1)||x.name.localeCompare(y.name,"ja"));
         if(a.some(x=>x.toLowerCase()==="/b"))list.forEach(x=>line(x.name));
