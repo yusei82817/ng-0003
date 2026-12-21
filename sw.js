@@ -4,7 +4,7 @@
  */
 importScripts("https://cdn.jsdelivr.net/npm/@mercuryworkshop/scramjet-controller@0.0.14/controller.sw.js");
 
-const HANDOWS_CACHE = "handows-pwa-shell-v3";
+const HANDOWS_CACHE = "handows-pwa-shell-v4";
 const HANDOWS_BASE = new URL(self.registration.scope);
 const HANDOWS_FILES = [
   "./",
